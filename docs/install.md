@@ -35,6 +35,8 @@ python -m pip check
 Building `awen-native` fetches its build backend (maturin) from PyPI in an isolated build environment; that build
 tool is not covered by the lockfile hashes.
 
+## Launch Studio from a source checkout
+
 From the repository root, build and serve the Studio frontend:
 
 ```bash
