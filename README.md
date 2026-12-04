@@ -102,7 +102,7 @@ comparisons, Lab Agent experiment history and report export. It runs on
 ```bash
 python -m pip install ./awen-native ./awen-models ./awen-qphotonic ./awen-lab ./awen-studio
 (cd awen-studio/frontend && npm ci && npm run build)
-awen-studio            # http://127.0.0.1:8765
+awen-studio --static awen-studio/frontend/dist  # http://127.0.0.1:8765
 ```
 
 ## Technical overview

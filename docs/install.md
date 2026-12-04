@@ -35,7 +35,15 @@ python -m pip check
 Building `awen-native` fetches its build backend (maturin) from PyPI in an isolated build environment; that build
 tool is not covered by the lockfile hashes.
 
-For the Studio frontend: `(cd awen-studio/frontend && npm ci && npm run build)`; `package-lock.json` pins it.
+From the repository root, build and serve the Studio frontend:
+
+```bash
+(cd awen-studio/frontend && npm ci && npm run build)
+awen-studio --static awen-studio/frontend/dist
+```
+
+`package-lock.json` pins frontend dependencies. The source install above does not bundle the frontend; the
+`--static` flag points the installed CLI at the checkout's build. The CLI binds to `127.0.0.1:8765` by default.
 
 ## Verify the install
 
