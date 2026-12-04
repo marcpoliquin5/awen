@@ -2,7 +2,7 @@
 
 use anyhow::Result;
 use rand::rngs::StdRng;
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -277,7 +277,7 @@ impl StateEvolver for ReferenceStateEvolver {
         let normalized: Vec<f64> = probs.iter().map(|p| p / total).collect();
 
         // Sample outcome index via categorical distribution
-        let r = rng.gen::<f64>();
+        let r = rng.random::<f64>();
         let mut cum_prob = 0.0;
         let mut outcome_idx = 0u32;
         for (i, &p) in normalized.iter().enumerate() {

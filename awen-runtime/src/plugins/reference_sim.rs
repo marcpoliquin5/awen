@@ -1,6 +1,6 @@
 use crate::ir::Graph;
 use anyhow::Result;
-use rand::{rngs::StdRng, Rng, SeedableRng};
+use rand::{rngs::StdRng, RngExt, SeedableRng};
 use serde::Serialize;
 
 /// Extended node simulation result includes measurement outcomes and loss tracking.
@@ -55,7 +55,7 @@ pub fn run_reference_simulator(graph: &Graph, seed: Option<u64>) -> Result<Simul
         match node_type.as_str() {
             "mzi" => {
                 let phi = node.params.get("phase").cloned().unwrap_or(0.0_f64);
-                phase_noise = rng.gen_range(-1e-3..1e-3);
+                phase_noise = rng.random_range(-1e-3..1e-3);
                 let total_phase = phi + phase_noise;
                 let (re, im) = current;
                 let cos = total_phase.cos();
@@ -71,7 +71,7 @@ pub fn run_reference_simulator(graph: &Graph, seed: Option<u64>) -> Result<Simul
                 // Very small approximation: apply an extra phase shift scaled by `coupling` and `detuning`
                 let coupling = node.params.get("coupling").cloned().unwrap_or(0.1);
                 let detuning = node.params.get("detuning").cloned().unwrap_or(0.0);
-                phase_noise = rng.gen_range(-2e-3..2e-3);
+                phase_noise = rng.random_range(-2e-3..2e-3);
                 let effective = (coupling * (1.0 / (1.0 + detuning.abs()))) + phase_noise;
                 let (re, im) = current;
                 let cos = effective.cos();
@@ -97,7 +97,7 @@ pub fn run_reference_simulator(graph: &Graph, seed: Option<u64>) -> Result<Simul
                 let outcome = if node.params.get("quantum").cloned().unwrap_or(0.0) > 0.5 {
                     // sample 0/1 with probability proportional to power (clamped)
                     let p = power.min(1.0);
-                    if rng.gen_bool(p) {
+                    if rng.random_bool(p) {
                         Some(1u64)
                     } else {
                         Some(0u64)
