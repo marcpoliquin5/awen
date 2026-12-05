@@ -1168,7 +1168,7 @@ fn run_plugin_action(action: PluginAction) -> anyhow::Result<()> {
     use awen_runtime::plugins::signing;
     match action {
         PluginAction::Keygen { prefix } => {
-            let key = signing::generate_signing_key();
+            let key = signing::try_generate_signing_key()?;
             let secret = format!("{}\n", signing::encode_key(&key.to_bytes()));
             let public = format!("{}\n", signing::encode_key(&key.verifying_key().to_bytes()));
             let secret_path = format!("{prefix}.key");
