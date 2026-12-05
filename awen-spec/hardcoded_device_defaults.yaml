@@ -116,11 +116,12 @@ blocks:
   - {id: isa_interp_run, file: awen-compiler/src/isa/interp.rs, context: run}
   - {id: lowering_output_dynamic_range, file: awen-compiler/src/lowering.rs, context: output_dynamic_range}
   - {id: noise_predicted_sigmas, file: awen-compiler/src/noise.rs, context: 'impl PhotonicNoiseContract::predicted_sigmas'}
-  - {id: noise_photonic_gemm, file: awen-compiler/src/noise.rs, context: photonic_gemm}
+  - {id: noise_photonic_gemm, file: awen-compiler/src/noise.rs, context: photonic_gemm_impl}
   - {id: noise_quantize_signed, file: awen-compiler/src/noise.rs, context: quantize_signed}
   - {id: precision_default_quantization, file: awen-compiler/src/precision.rs, context: default_quantization}
   - {id: precision_error_attribution_checked, file: awen-compiler/src/precision.rs, context: 'impl ErrorAttribution::checked'}
   - {id: simulator_compare, file: awen-compiler/src/simulator.rs, context: compare}
+  - {id: rt_phase_response_estimate_mzi_phase, file: awen-runtime/src/calibration/phase_response.rs, context: estimate_mzi_phase}
   - {id: rt_mod_drift_detector_threshold_drift_detector_detect_drift, file: awen-runtime/src/calibration/mod.rs, context: 'impl DriftDetector for ThresholdDriftDetector::detect_drift'}
   - {id: rt_mod_reference_calibration_executor_evaluate_cost_function, file: awen-runtime/src/calibration/mod.rs, context: 'impl ReferenceCalibrationExecutor::evaluate_cost_function'}
   - {id: rt_mod_engine_run_graph, file: awen-runtime/src/engine/mod.rs, context: 'impl Engine::run_graph'}
@@ -303,6 +304,7 @@ entries:
   - {block: precision_default_quantization, field: 'expr:max', value: 1.0, unit: levels, assumption: null, status: numeric_guard, notes: divide-by-zero guard on quantization levels}
   - {block: precision_error_attribution_checked, field: 'expr:min', value: 1.0, unit: fraction, assumption: null, status: numeric_guard, notes: cap on total error fraction at 1}
   - {block: simulator_compare, field: 'expr:max', value: 1e-12, unit: magnitude, assumption: null, status: numeric_guard, notes: divide-by-zero guard for relative error}
+  - {block: rt_phase_response_estimate_mzi_phase, field: 'expr:min', value: 1.0, unit: fraction, assumption: null, status: numeric_guard, notes: caps returned normalized visibility at 1 after separately rejecting inconsistent samples}
   - {block: rt_mod_drift_detector_threshold_drift_detector_detect_drift, field: 'expr:max', value: 1e-10, unit: 'magnitude', assumption: null, status: numeric_guard, notes: 'divide-by-zero guard for relative drift (calibration/mod.rs L273)'}
   - {block: rt_mod_reference_calibration_executor_evaluate_cost_function, field: 'expr:unwrap_or', value: 0.0, unit: 'value', assumption: null, status: definitional, notes: 'missing cost-function target defaults to 0 (mock quadratic cost, L357)'}
   - {block: rt_mod_engine_run_graph, field: 'expr:unwrap_or', value: 0.785, unit: 'rad', assumption: null, status: unsourced, notes: 'phase used when a node has no phase parameter (0.785, about pi/4; engine/mod.rs L110); no source'}
