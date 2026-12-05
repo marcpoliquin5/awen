@@ -154,6 +154,48 @@ impl StaticScheduler {
         StaticScheduler
     }
 
+    /// Build a stable, validated dependency order before doing any timing work.
+    fn dependency_order(graph: &Graph) -> Result<Vec<usize>> {
+        let mut by_id = HashMap::new();
+        for (i, node) in graph.nodes.iter().enumerate() {
+            if by_id.insert(node.id.as_str(), i).is_some() {
+                return Err(anyhow!("Duplicate node in dependency graph: {}", node.id));
+            }
+        }
+        let mut pending = vec![0usize; graph.nodes.len()];
+        let mut children = vec![Vec::new(); graph.nodes.len()];
+        for edge in &graph.edges {
+            let src = *by_id
+                .get(edge.src_node.as_str())
+                .ok_or_else(|| anyhow!("Unknown dependency source: {}", edge.src_node))?;
+            let dst = *by_id
+                .get(edge.dst_node.as_str())
+                .ok_or_else(|| anyhow!("Unknown dependency destination: {}", edge.dst_node))?;
+            children[src].push(dst);
+            pending[dst] += 1;
+        }
+        let mut ready = std::collections::BTreeSet::new();
+        for (i, &count) in pending.iter().enumerate() {
+            if count == 0 {
+                ready.insert((graph.nodes[i].id.as_str(), i));
+            }
+        }
+        let mut order = Vec::with_capacity(graph.nodes.len());
+        while let Some((_, i)) = ready.pop_first() {
+            order.push(i);
+            for &dst in &children[i] {
+                pending[dst] -= 1;
+                if pending[dst] == 0 {
+                    ready.insert((graph.nodes[dst].id.as_str(), dst));
+                }
+            }
+        }
+        if order.len() != graph.nodes.len() {
+            return Err(anyhow!("Dependency graph contains a cycle"));
+        }
+        Ok(order)
+    }
+
     /// Compute critical path (longest dependency chain)
     fn compute_critical_path(&self, graph: &Graph) -> Result<Vec<String>> {
         // Build dependency graph
@@ -187,12 +229,13 @@ impl StaticScheduler {
 
         // Find nodes on critical path (max depth)
         let max_depth = node_depths.values().max().copied().unwrap_or(0);
-        let critical_nodes: Vec<String> = node_depths
+        let mut critical_nodes: Vec<String> = node_depths
             .iter()
             .filter(|(_, &depth)| depth == max_depth)
             .map(|(id, _)| id.clone())
             .collect();
 
+        critical_nodes.sort_unstable();
         Ok(critical_nodes)
     }
 
@@ -321,6 +364,8 @@ impl Scheduler for StaticScheduler {
         constraints: &SchedulingConstraints,
         seed: u64,
     ) -> Result<ExecutionPlan> {
+        let order = Self::dependency_order(graph)?;
+
         // Phase 1: Dependency analysis
         let critical_path = self.compute_critical_path(graph)?;
 
@@ -347,7 +392,8 @@ impl Scheduler for StaticScheduler {
         };
 
         // Phase 3: Schedule nodes in topological order
-        for node in &graph.nodes {
+        for index in order {
+            let node = &graph.nodes[index];
             // Compute earliest start time based on dependencies
             let mut earliest_start = 0u64;
             for edge in &graph.edges {
