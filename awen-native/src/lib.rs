@@ -3,6 +3,7 @@
 //! Everything exposed here is simulation. Results carry the fidelity label of
 //! the model that produced them and are never hardware measurements.
 
+use awen_compiler::dark_current::{DarkCurrentOptions, DARK_CURRENT_VERSION};
 use awen_compiler::ir::GemmShape;
 use awen_compiler::noise::{self, PhotonicNoiseContract};
 use awen_compiler::{CompileOptions, DeviceCapabilities, TensorProgram};
@@ -68,7 +69,7 @@ fn shot_limited_effective_bits(full_scale_photoelectrons: f64) -> f64 {
 ///
 /// Returns `(Y, report_json)`.
 #[pyfunction]
-#[pyo3(signature = (x, w, contract_json = None, tile_k = 64, seed = 0))]
+#[pyo3(signature = (x, w, contract_json = None, tile_k = 64, seed = 0, *, dark_current_json = None))]
 fn photonic_gemm<'py>(
     py: Python<'py>,
     x: PyReadonlyArray2<'py, f64>,
@@ -76,8 +77,13 @@ fn photonic_gemm<'py>(
     contract_json: Option<&str>,
     tile_k: usize,
     seed: u64,
+    dark_current_json: Option<&str>,
 ) -> PyResult<(Bound<'py, PyArray2<f64>>, String)> {
     let contract = parse_contract(contract_json)?;
+    let dark = dark_current_json
+        .map(serde_json::from_str::<DarkCurrentOptions>)
+        .transpose()
+        .map_err(value_error)?;
     let (m, k) = (x.shape()[0], x.shape()[1]);
     let (n, kw) = (w.shape()[0], w.shape()[1]);
     if k != kw {
@@ -95,11 +101,30 @@ fn photonic_gemm<'py>(
         .unwrap_or_else(|_| w.as_array().iter().copied().collect());
     let shape = GemmShape { m, k, n };
     let (y, report) = py
-        .detach(|| noise::photonic_gemm(&xs, &ws, shape, &contract, tile_k, seed))
+        .detach(|| match dark {
+            Some(opts) => noise::photonic_gemm_with_dark_current(
+                &xs, &ws, shape, &contract, tile_k, seed, opts,
+            ),
+            None => noise::photonic_gemm(&xs, &ws, shape, &contract, tile_k, seed),
+        })
         .map_err(value_error)?;
     let rows: Vec<Vec<f64>> = y.chunks(n).map(<[f64]>::to_vec).collect();
     let array = PyArray2::from_vec2(py, &rows).map_err(value_error)?;
-    Ok((array, serde_json::to_string(&report).map_err(value_error)?))
+    let report_json = match dark {
+        None => serde_json::to_string(&report).map_err(value_error)?,
+        Some(opts) => {
+            let mut value = serde_json::to_value(&report).map_err(value_error)?;
+            value["dark_current"] = serde_json::json!({
+                "version": DARK_CURRENT_VERSION,
+                "stage": "normalized_tile_readout_before_adc",
+                "seed": opts.seed,
+                "expected_electrons_per_read": opts.config.expected_electrons().map_err(value_error)?,
+                "config": opts.config,
+            });
+            serde_json::to_string(&value).map_err(value_error)?
+        }
+    };
+    Ok((array, report_json))
 }
 
 /// Compile a `TensorProgram` (JSON) for `DeviceCapabilities` (JSON).
@@ -150,6 +175,10 @@ fn run_op_json(py: Python<'_>, request_json: &str) -> PyResult<String> {
 fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add("NOISE_CONTRACT_VERSION", noise::NOISE_CONTRACT_VERSION)?;
+    m.add(
+        "INDEPENDENT_NOISE_CONTRACT_VERSION",
+        noise::INDEPENDENT_NOISE_CONTRACT_VERSION,
+    )?;
     m.add_function(wrap_pyfunction!(default_contract_json, m)?)?;
     m.add_function(wrap_pyfunction!(ideal_contract_json, m)?)?;
     m.add_function(wrap_pyfunction!(validate_contract, m)?)?;

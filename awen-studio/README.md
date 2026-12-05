@@ -24,12 +24,15 @@ timings are **measured** on the host. No photonic hardware is attached.
 ```bash
 pip install ./awen-native ./awen-models ./awen-qphotonic ./awen-lab ./awen-studio
 cd awen-studio/frontend && npm ci && npm run build && cd ../..
-awen-studio --workspace ~/.awen-studio      # http://127.0.0.1:8765
+awen-studio --workspace ~/.awen-studio --static awen-studio/frontend/dist  # http://127.0.0.1:8765
 ```
 
 Run from the repository root (or set `AWEN_REPO`) so the bundled example
-programs are found. Without a frontend build the server runs API-only; the
-OpenAPI docs are at `/docs`. For frontend development, run `awen-studio` and
+programs are found. When installing from a checkout with `pip install ./awen-studio`,
+pass `--static` to point the installed CLI at the checkout's built frontend. Wheels
+built by `scripts/build_release_artifacts.sh` bundle the frontend and do not need
+`--static`. Without a frontend the server runs API-only; OpenAPI docs are at
+`/docs`. For frontend development, run `awen-studio` and
 `npm run dev` (Vite proxies `/api` to port 8765).
 
 `--host` other than loopback is refused unless `--allow-remote` is given,

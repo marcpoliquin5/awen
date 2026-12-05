@@ -14,6 +14,7 @@ pub mod calibration;
 pub mod capability;
 pub mod compiler;
 pub mod cost;
+pub mod dark_current;
 pub mod executable;
 pub mod ir;
 pub mod isa;

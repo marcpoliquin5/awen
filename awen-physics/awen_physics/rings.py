@@ -16,10 +16,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Iterable
 
 import numpy as np
 
 from .fidelity import Fidelity
+from .wavelength_trace import WavelengthTrace
 
 
 def _check(r: float, a: float) -> None:
@@ -70,6 +72,48 @@ def all_pass_round_trips(phi, r: float, a: float, tol: float = 1e-13, max_trips:
         if np.max(np.abs(ring)) < tol:
             break
     return RoundTripResult(np.abs(out) ** 2, trips)
+
+
+@dataclass(frozen=True)
+class WavelengthReplayResult:
+    elapsed_s: tuple[float, ...]
+    wavelength_nm: tuple[float, ...]
+    through_power_fraction: tuple[float, ...]
+    optical_path_um: float
+    r: float
+    a: float
+    trace_sha256: str
+    round_trips: int
+    fidelity: Fidelity = Fidelity.NUMERICAL_PROPAGATION
+
+
+def replay_all_pass_wavelength_trace(
+    trace: WavelengthTrace, elapsed_s: Iterable[float], optical_path_um: float, r: float, a: float
+) -> WavelengthReplayResult:
+    """Interpolate an explicit trace and replay quasistatic through-port power.
+
+    Elapsed time is relative to the same origin as the trace. The optical
+    path is n_eff times ring length in µm, assumed constant across the trace.
+    Each query is a steady-state simulation, not time-domain propagation or
+    an acquisition, control, or calibration apply operation on hardware.
+    """
+    path = float(optical_path_um)
+    if not math.isfinite(path) or path <= 0:
+        raise ValueError("optical_path_um must be finite and positive")
+    ts = tuple(float(t) for t in elapsed_s)
+    if not ts:
+        raise ValueError("need at least one elapsed time")
+    wls = tuple(trace.at_nm(t) for t in ts)
+    phi = tuple(math.tau * (path / (nm / 1000)) if nm / 1000 else math.inf for nm in wls)
+    if not all(math.isfinite(p) for p in phi):
+        raise ValueError("wavelength and optical path produce a nonfinite phase")
+    max_trips = 10_000
+    result = all_pass_round_trips(phi, r, a, max_trips=max_trips)
+    if result.round_trips >= max_trips:
+        raise ValueError("ring replay did not converge within the round-trip limit")
+    return WavelengthReplayResult(
+        ts, wls, tuple(map(float, result.transmission)), path, r, a, trace.sha256(), result.round_trips
+    )
 
 
 def amplitude_from_loss(loss_db_per_cm: float, length_um: float) -> float:

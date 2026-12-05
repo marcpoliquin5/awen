@@ -6,6 +6,10 @@ use awen_compiler::noise::{
 use awen_compiler::{ExecutableCommand, ExecutablePackage};
 use serde::{Deserialize, Serialize};
 
+#[path = "executable_scratch.rs"]
+mod scratch;
+pub use scratch::{HostScratchPool, HostScratchStats};
+
 pub const EXECUTION_INPUTS_VERSION: &str = "awen.execution-inputs.v1";
 pub const EXECUTION_RESULT_VERSION: &str = "awen.execution-result.v1";
 
@@ -78,7 +82,8 @@ impl HostTensor {
             self.shape.iter().all(|d| *d > 0),
             "{name} has a zero dimension"
         );
-        let expected: usize = self.shape.iter().product();
+        let expected = element_count(&self.shape)
+            .with_context(|| format!("{name} shape element count overflow"))?;
         ensure!(
             self.data.len() == expected,
             "{name} has {} values but shape {:?} needs {expected}",
@@ -150,6 +155,28 @@ pub fn execute_prepared(
     contract: &PhotonicNoiseContract,
     seed: u64,
 ) -> Result<ExecutionResult> {
+    execute_prepared_inner(executable, inputs, contract, seed, None)
+}
+
+/// Run the same compact-model dispatcher with an opt-in, caller-owned host
+/// scratch pool. Returned tensors never alias its retained allocations.
+pub fn execute_prepared_with_host_scratch(
+    executable: &PreparedExecutable,
+    inputs: &ExecutionInputs,
+    contract: &PhotonicNoiseContract,
+    seed: u64,
+    pool: &mut HostScratchPool,
+) -> Result<ExecutionResult> {
+    execute_prepared_inner(executable, inputs, contract, seed, Some(pool))
+}
+
+fn execute_prepared_inner(
+    executable: &PreparedExecutable,
+    inputs: &ExecutionInputs,
+    contract: &PhotonicNoiseContract,
+    seed: u64,
+    mut pool: Option<&mut HostScratchPool>,
+) -> Result<ExecutionResult> {
     ensure!(
         inputs.version == EXECUTION_INPUTS_VERSION,
         "execution inputs version must be {EXECUTION_INPUTS_VERSION}, got {}",
@@ -168,8 +195,15 @@ pub fn execute_prepared(
         .zip(&inputs.dispatches)
         .enumerate()
         .map(|(index, (dispatch, operands))| {
-            execute_dispatch(index, dispatch, operands, contract, seed)
-                .with_context(|| format!("dispatch {index}"))
+            execute_dispatch(
+                index,
+                dispatch,
+                operands,
+                contract,
+                seed,
+                pool.as_deref_mut(),
+            )
+            .with_context(|| format!("dispatch {index}"))
         })
         .collect::<Result<Vec<_>>>()?;
     Ok(ExecutionResult {
@@ -193,20 +227,23 @@ fn batch_dims(shape: &[usize]) -> (usize, usize, usize) {
     }
 }
 
-/// Copy matrix `index` of a batch into row-major order.
-fn matrix_row_major(t: &HostTensor, index: usize, column_major: bool) -> Vec<f64> {
+fn element_count(shape: &[usize]) -> Option<usize> {
+    shape.iter().try_fold(1_usize, |n, d| n.checked_mul(*d))
+}
+
+/// Copy matrix `index` of a batch into caller-provided row-major scratch.
+fn matrix_row_major(t: &HostTensor, index: usize, column_major: bool, out: &mut [f64]) {
     let (_, rows, cols) = batch_dims(&t.shape);
     let block = &t.data[index * rows * cols..(index + 1) * rows * cols];
     if !column_major {
-        return block.to_vec();
+        out.copy_from_slice(block);
+        return;
     }
-    let mut out = vec![0.0; rows * cols];
     for r in 0..rows {
         for c in 0..cols {
             out[r * cols + c] = block[c * rows + r];
         }
     }
-    out
 }
 
 fn store_matrix(out: &mut [f64], values: &[f64], rows: usize, cols: usize, column_major: bool) {
@@ -228,6 +265,7 @@ fn execute_dispatch(
     operands: &DispatchInputs,
     contract: &PhotonicNoiseContract,
     seed: u64,
+    mut pool: Option<&mut HostScratchPool>,
 ) -> Result<DispatchExecution> {
     operands.lhs.validate("lhs")?;
     operands.rhs.validate("rhs")?;
@@ -265,45 +303,55 @@ fn execute_dispatch(
         result_shape
     );
     let tile_k = (dispatch.tile[2] as usize).max(1);
-    let mut result = vec![0.0; lb * m * n];
-    let mut reference = vec![0.0; lb * m * n];
+    let output_len = element_count(&result_shape).context("result shape element count overflow")?;
+    let mut result = vec![0.0; output_len];
+    let mut reference = vec![0.0; output_len];
     let mut simulations = Vec::with_capacity(lb);
     for b in 0..lb {
-        let x = matrix_row_major(&operands.lhs, b, column_major);
-        let rhs = matrix_row_major(&operands.rhs, b, column_major);
-        // photonic_gemm takes W as [n, k].
-        let mut w = vec![0.0; n * k];
-        for kk in 0..k {
-            for nn in 0..n {
-                w[nn * k + kk] = rhs[kk * n + nn];
-            }
-        }
         let batch_seed = seed
             .wrapping_add((index as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15))
             .wrapping_add(b as u64);
-        let (y, report) =
-            photonic_gemm(&x, &w, GemmShape { m, k, n }, contract, tile_k, batch_seed)?;
-        let mut exact = vec![0.0; m * n];
-        for r in 0..m {
-            for c in 0..n {
-                exact[r * n + c] = (0..k).map(|i| x[r * k + i] * rhs[i * n + c]).sum();
-            }
-        }
         let span = m * n;
-        store_matrix(
-            &mut result[b * span..(b + 1) * span],
-            &y,
-            m,
-            n,
-            column_major,
-        );
-        store_matrix(
-            &mut reference[b * span..(b + 1) * span],
-            &exact,
-            m,
-            n,
-            column_major,
-        );
+        let lengths = [m * k, k * n, n * k, span];
+        let mut run = |[x, rhs, w, exact]: [&mut [f64]; 4]| -> Result<GemmSimulationReport> {
+            matrix_row_major(&operands.lhs, b, column_major, x);
+            matrix_row_major(&operands.rhs, b, column_major, rhs);
+            // photonic_gemm takes W as [n, k].
+            for kk in 0..k {
+                for nn in 0..n {
+                    w[nn * k + kk] = rhs[kk * n + nn];
+                }
+            }
+            let (y, report) =
+                photonic_gemm(x, w, GemmShape { m, k, n }, contract, tile_k, batch_seed)?;
+            for r in 0..m {
+                for c in 0..n {
+                    exact[r * n + c] = (0..k).map(|i| x[r * k + i] * rhs[i * n + c]).sum();
+                }
+            }
+            store_matrix(
+                &mut result[b * span..(b + 1) * span],
+                &y,
+                m,
+                n,
+                column_major,
+            );
+            store_matrix(
+                &mut reference[b * span..(b + 1) * span],
+                exact,
+                m,
+                n,
+                column_major,
+            );
+            Ok(report)
+        };
+        let report = match pool.as_deref_mut() {
+            Some(pool) => pool.with_batch(lengths, run),
+            None => {
+                let mut scratch = lengths.map(|len| vec![0.0; len]);
+                run(scratch.each_mut().map(Vec::as_mut_slice))
+            }
+        }?;
         simulations.push(report);
     }
     let errors: Vec<f64> = result.iter().zip(&reference).map(|(a, e)| a - e).collect();

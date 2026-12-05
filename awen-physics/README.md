@@ -69,3 +69,23 @@ is in `results/notebooks/`.
 pip install "./awen-physics[test]" ./awen-native
 python -m pytest awen-physics/tests
 ```
+
+### Timestamped wavelength trace replay
+
+For deterministic software replay of a wavelength trace against the all-pass
+ring solver, use elapsed seconds, vacuum wavelength in nanometres, and a
+constant optical path (effective index times physical path) in micrometres:
+
+```python
+from awen_physics.rings import replay_all_pass_wavelength_trace
+from awen_physics.wavelength_trace import WavelengthTrace
+
+trace = WavelengthTrace(samples_s_nm=((0.0, 1549.95), (1.0, 1550.05)), maximum_gap_s=1.0)
+result = replay_all_pass_wavelength_trace(trace, (0.0, 0.5, 1.0), optical_path_um=1550.0, r=0.88, a=0.93)
+```
+
+The result records the sampled times and wavelengths, trace SHA-256, ring
+parameters, and simulated through-port power fractions. The trace rejects
+extrapolation and interpolation across gaps larger than the specified limit.
+Each point is a separate steady-state ring calculation; this is not a live
+detector acquisition, hardware calibration, or time-domain simulation.
