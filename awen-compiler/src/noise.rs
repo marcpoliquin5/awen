@@ -29,6 +29,7 @@ use anyhow::{bail, Result};
 use serde::{Deserialize, Serialize};
 
 pub const NOISE_CONTRACT_VERSION: &str = "awen.photonic-noise-contract.v1";
+pub const INDEPENDENT_NOISE_CONTRACT_VERSION: &str = "awen.photonic-noise-contract.v2";
 pub const GEMM_SIMULATION_REPORT_VERSION: &str = "awen.photonic-gemm-simulation.v1";
 
 /// How a numerical result was obtained. Shared by every physical model.
@@ -118,8 +119,10 @@ impl PhotonicNoiseContract {
     }
 
     pub fn validate(&self) -> Result<()> {
-        if self.version != NOISE_CONTRACT_VERSION {
-            bail!("noise contract version must be {NOISE_CONTRACT_VERSION}");
+        if self.version != NOISE_CONTRACT_VERSION
+            && self.version != INDEPENDENT_NOISE_CONTRACT_VERSION
+        {
+            bail!("noise contract version must be {NOISE_CONTRACT_VERSION} or {INDEPENDENT_NOISE_CONTRACT_VERSION}");
         }
         let finite = [
             self.quantum_efficiency,
@@ -268,19 +271,36 @@ pub fn shot_limited_effective_bits(full_scale_photoelectrons: f64) -> f64 {
 #[derive(Debug, Clone)]
 pub struct NoiseRng {
     state: u64,
+    stride: u64,
     spare: Option<f64>,
 }
 
 impl NoiseRng {
+    const GAMMA: u64 = 0x9E37_79B9_7F4A_7C15;
     pub fn new(seed: u64) -> Self {
         Self {
-            state: seed ^ 0x9E37_79B9_7F4A_7C15,
+            state: seed ^ Self::GAMMA,
+            stride: Self::GAMMA,
+            spare: None,
+        }
+    }
+
+    // Each lane l uses one residue class of counter positions l+1, l+5, ...
+    fn for_v2_lane(seed: u64, lane: u64) -> Self {
+        debug_assert!(lane < 4);
+        Self {
+            state: (seed ^ Self::GAMMA).wrapping_add(
+                Self::GAMMA
+                    .wrapping_mul(lane)
+                    .wrapping_sub(Self::GAMMA.wrapping_mul(3)),
+            ),
+            stride: Self::GAMMA.wrapping_mul(4),
             spare: None,
         }
     }
 
     pub fn next_u64(&mut self) -> u64 {
-        self.state = self.state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        self.state = self.state.wrapping_add(self.stride);
         let mut z = self.state;
         z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
         z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
@@ -305,6 +325,35 @@ impl NoiseRng {
     }
 }
 
+#[derive(Clone, Copy)]
+#[repr(usize)]
+enum NoiseMechanism {
+    Phase,
+    Rin,
+    Shot,
+    Thermal,
+}
+enum GemmNoiseRng {
+    Legacy(NoiseRng),
+    Independent([NoiseRng; 4]),
+}
+impl GemmNoiseRng {
+    fn new(seed: u64, version: &str) -> Self {
+        if version == INDEPENDENT_NOISE_CONTRACT_VERSION {
+            Self::Independent(std::array::from_fn(|lane| {
+                NoiseRng::for_v2_lane(seed, lane as u64)
+            }))
+        } else {
+            Self::Legacy(NoiseRng::new(seed))
+        }
+    }
+    fn normal(&mut self, mechanism: NoiseMechanism) -> f64 {
+        match self {
+            Self::Legacy(rng) => rng.normal(),
+            Self::Independent(lanes) => lanes[mechanism as usize].normal(),
+        }
+    }
+}
 /// Result of a simulated photonic GEMM.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct GemmSimulationReport {
@@ -345,6 +394,41 @@ pub fn photonic_gemm(
     tile_k: usize,
     seed: u64,
 ) -> Result<(Vec<f64>, GemmSimulationReport)> {
+    photonic_gemm_impl(x, w, shape, contract, tile_k, seed, None)
+}
+
+/// Add Poisson dark electrons to each normalized tile readout before ADC
+/// quantization. The optional bias subtraction centers in expectation only.
+/// Separate RNG state preserves the existing noise streams' draw order.
+pub fn photonic_gemm_with_dark_current(
+    x: &[f64],
+    w: &[f64],
+    shape: GemmShape,
+    contract: &PhotonicNoiseContract,
+    tile_k: usize,
+    seed: u64,
+    options: crate::dark_current::DarkCurrentOptions,
+) -> Result<(Vec<f64>, GemmSimulationReport)> {
+    let expected = options.config.expected_electrons()?;
+    if expected == 0.0 {
+        return photonic_gemm(x, w, shape, contract, tile_k, seed);
+    }
+    if seed == options.seed {
+        bail!("dark-current seed must differ from the GEMM seed");
+    }
+    let readout = crate::dark_current::DarkCurrentReadout::new(options.config, options.seed)?;
+    photonic_gemm_impl(x, w, shape, contract, tile_k, seed, Some(readout))
+}
+
+fn photonic_gemm_impl(
+    x: &[f64],
+    w: &[f64],
+    shape: GemmShape,
+    contract: &PhotonicNoiseContract,
+    tile_k: usize,
+    seed: u64,
+    mut dark: Option<crate::dark_current::DarkCurrentReadout>,
+) -> Result<(Vec<f64>, GemmSimulationReport)> {
     let GemmShape {
         m: rows,
         k: inner,
@@ -360,7 +444,7 @@ pub fn photonic_gemm(
     if x.iter().chain(w.iter()).any(|v| !v.is_finite()) {
         bail!("GEMM operands must be finite");
     }
-    let mut rng = NoiseRng::new(seed);
+    let mut rng = GemmNoiseRng::new(seed, &contract.version);
     let tiles = inner.div_ceil(tile_k);
     let crosstalk = contract.crosstalk_db.map(|db| 10f64.powf(db / 10.0));
     let phase_sigma = contract.total_phase_sigma();
@@ -400,8 +484,10 @@ pub fn photonic_gemm(
                 let n = if s > 0.0 { v / s } else { 0.0 };
                 let q = contract.dac_bits.map_or(n, |b| quantize_signed(n, b));
                 if phase_sigma > 0.0 {
-                    (q + (1.0 - q * q).max(0.0).sqrt() * phase_sigma * rng.normal())
-                        .clamp(-1.0, 1.0)
+                    (q + (1.0 - q * q).max(0.0).sqrt()
+                        * phase_sigma
+                        * rng.normal(NoiseMechanism::Phase))
+                    .clamp(-1.0, 1.0)
                 } else {
                     q
                 }
@@ -431,15 +517,18 @@ pub fn photonic_gemm(
             for (o, value) in z.iter_mut().enumerate() {
                 let mut v = *value;
                 if let Some(rel) = rin_rel {
-                    v += v.abs() * rel * rng.normal();
+                    v += v.abs() * rel * rng.normal(NoiseMechanism::Rin);
                 }
                 if let Some(s) = shot_sigma {
-                    v += s * rng.normal();
+                    v += s * rng.normal(NoiseMechanism::Shot);
                 }
                 if let Some(s) = thermal_sigma {
                     if s > 0.0 {
-                        v += s * rng.normal();
+                        v += s * rng.normal(NoiseMechanism::Thermal);
                     }
+                }
+                if let Some(ref mut readout) = dark {
+                    v = readout.read(v)?.normalized_output;
                 }
                 if let Some(b) = contract.adc_bits {
                     v = quantize_signed(v, b);
@@ -483,6 +572,98 @@ pub fn photonic_gemm(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn v1_joint_noise_legacy_golden_unchanged() {
+        let c = only(|c| {
+            c.photons_per_mac = Some(175.0);
+            c.quantum_efficiency = 0.83;
+            c.thermal_noise_electrons = 8.0;
+            c.phase_sigma_rad = 0.02;
+            c.rin_db_per_hz = Some(-105.0);
+            c.detection_bandwidth_hz = 9e7;
+        });
+        let x = [1.0, 0.7, -0.3, 0.6, -1.0, 0.8];
+        let w = [0.35, 1.0, 0.7, 1.0, 0.68, -0.3];
+        let (y, _) = photonic_gemm(&x, &w, GemmShape { m: 2, k: 3, n: 2 }, &c, 2, 113).unwrap();
+        let expected = [
+            0.9434834183630462,
+            1.606693595331017,
+            -0.05504452301831064,
+            -0.2215359275796106,
+        ];
+        for (a, b) in y.iter().zip(expected) {
+            assert!((a - b).abs() < 1e-14);
+        }
+        assert_eq!(c.version, NOISE_CONTRACT_VERSION);
+    }
+
+    #[test]
+    fn v2_mechanism_lanes_have_disjoint_counters_and_toggle_stable_normals() {
+        let mechanisms = [
+            NoiseMechanism::Phase,
+            NoiseMechanism::Rin,
+            NoiseMechanism::Shot,
+            NoiseMechanism::Thermal,
+        ];
+        for seed in [113_u64, 28973, 917529] {
+            let mut base = NoiseRng::new(seed);
+            let mut lanes: [NoiseRng; 4] =
+                std::array::from_fn(|j| NoiseRng::for_v2_lane(seed, j as u64));
+            for _ in 0..250 {
+                for lane in &mut lanes {
+                    assert_eq!(lane.next_u64(), base.next_u64());
+                }
+            }
+            const N: usize = 16_384;
+            let mut full = GemmNoiseRng::new(seed, INDEPENDENT_NOISE_CONTRACT_VERSION);
+            let mut traces: [Vec<f64>; 4] = std::array::from_fn(|_| Vec::with_capacity(N));
+            for _ in 0..N {
+                for (k, mechanism) in mechanisms.iter().enumerate() {
+                    traces[k].push(full.normal(*mechanism));
+                }
+            }
+            for (k, mechanism) in mechanisms.iter().enumerate() {
+                let mut isolated = GemmNoiseRng::new(seed, INDEPENDENT_NOISE_CONTRACT_VERSION);
+                for v in &traces[k] {
+                    assert_eq!(isolated.normal(*mechanism).to_bits(), v.to_bits());
+                }
+            }
+            let mean = traces.each_ref().map(|x| x.iter().sum::<f64>() / N as f64);
+            let sd = traces.each_ref().map(|x| std_dev(x));
+            for j in 0..4 {
+                assert!(mean[j].abs() < 0.06 && (sd[j] - 1.0).abs() < 0.06);
+                for k in 0..j {
+                    let cov = traces[j]
+                        .iter()
+                        .zip(&traces[k])
+                        .map(|(a, b)| (a - mean[j]) * (b - mean[k]))
+                        .sum::<f64>()
+                        / (N - 1) as f64;
+                    assert!((cov / (sd[j] * sd[k])).abs() < 0.035);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn v2_gemm_replays_and_shot_is_invariant_under_rin_toggle() {
+        let shape = GemmShape { m: 16, k: 4, n: 1 };
+        let x = [1.0; 64];
+        let w = [1.0; 4];
+        let mut c = only(|c| {
+            c.version = INDEPENDENT_NOISE_CONTRACT_VERSION.to_string();
+            c.photons_per_mac = Some(50.0);
+        });
+        let off = photonic_gemm(&x, &w, shape, &c, 4, 313).unwrap().0;
+        c.rin_db_per_hz = Some(-100.0);
+        c.detection_bandwidth_hz = 1e8;
+        let on = photonic_gemm(&x, &w, shape, &c, 4, 313).unwrap().0;
+        assert_eq!(on, photonic_gemm(&x, &w, shape, &c, 4, 313).unwrap().0);
+        let mut rin = NoiseRng::for_v2_lane(313, NoiseMechanism::Rin as u64);
+        for (before, after) in off.iter().zip(on) {
+            assert!((after - before - 0.4 * rin.normal()).abs() < 1e-14);
+        }
+    }
 
     fn only(f: impl FnOnce(&mut PhotonicNoiseContract)) -> PhotonicNoiseContract {
         let mut c = PhotonicNoiseContract::ideal();

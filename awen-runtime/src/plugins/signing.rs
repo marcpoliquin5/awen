@@ -20,7 +20,6 @@ use super::registry::{DiscoveryDiagnostic, PluginManifest, PluginRegistry};
 use anyhow::{anyhow, bail, Context, Result};
 use base64::{engine::general_purpose, Engine as _};
 use ed25519_dalek::{Signer, SigningKey, VerifyingKey};
-use rand::RngCore;
 use std::collections::BTreeSet;
 use std::fs;
 use std::path::Path;
@@ -34,10 +33,39 @@ pub fn canonical_manifest_bytes(manifest: &PluginManifest) -> Result<Vec<u8>> {
 }
 
 /// Generate a new signing key from the operating-system CSPRNG.
+///
+/// Panics if the operating system cannot provide entropy, matching the
+/// original API. Use [`try_generate_signing_key`] to handle this error.
 pub fn generate_signing_key() -> SigningKey {
+    try_generate_signing_key().expect("operating-system entropy unavailable")
+}
+
+/// Generate a signing key, returning an error if operating-system entropy fails.
+pub fn try_generate_signing_key() -> Result<SigningKey> {
+    generate_signing_key_with(|seed| {
+        getrandom::fill(seed)
+            .map_err(|error| anyhow!("operating-system entropy unavailable: {error}"))
+    })
+}
+
+fn generate_signing_key_with(fill: impl FnOnce(&mut [u8]) -> Result<()>) -> Result<SigningKey> {
     let mut seed = [0_u8; 32];
-    rand::rngs::OsRng.fill_bytes(&mut seed);
-    SigningKey::from_bytes(&seed)
+    fill(&mut seed)?;
+    Ok(SigningKey::from_bytes(&seed))
+}
+
+#[cfg(test)]
+mod entropy_tests {
+    use super::*;
+
+    #[test]
+    fn key_generation_fails_closed_on_entropy_error_after_partial_write() {
+        let result = generate_signing_key_with(|seed| {
+            seed[0] = 1;
+            Err(anyhow!("synthetic partial entropy failure"))
+        });
+        assert!(result.is_err());
+    }
 }
 
 /// Encode a 32-byte key as single-line standard Base64.

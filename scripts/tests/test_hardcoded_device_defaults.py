@@ -47,16 +47,16 @@ def test_inventory_summary():
     not_yet = " ".join(INVENTORY["not_yet_inventoried"])
     assert not any(name in not_yet for name in ("awen-models,", "awen-physics", "awen-systems", "awen-qphotonic",
                                                   "awen-lab", "awen-studio"))
-    assert len(INVENTORY["entries"]) == 236
+    assert len(INVENTORY["entries"]) == 237
     assert Counter(e["status"] for e in INVENTORY["entries"]) == {
         "unsourced": 149,
-        "numeric_guard": 27,
+        "numeric_guard": 28,
         "definitional": 48,
         "differs_from_assumption": 10,
         "matches_assumption": 2,
     }
-    assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 26
-    assert sum(b["file"].startswith("awen-runtime/") for b in INVENTORY["blocks"]) == 28
+    assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 27
+    assert sum(b["file"].startswith("awen-runtime/") for b in INVENTORY["blocks"]) == 29
 
 
 def test_new_hard_coded_default_is_caught(tmp_path):

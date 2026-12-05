@@ -15,9 +15,11 @@ from . import _native
 
 __version__ = _native.__version__
 NOISE_CONTRACT_VERSION = _native.NOISE_CONTRACT_VERSION
+INDEPENDENT_NOISE_CONTRACT_VERSION = _native.INDEPENDENT_NOISE_CONTRACT_VERSION
 
 __all__ = [
     "NOISE_CONTRACT_VERSION",
+    "INDEPENDENT_NOISE_CONTRACT_VERSION",
     "compile_program",
     "default_contract",
     "effective_bits_from_sigma",
@@ -69,13 +71,26 @@ def photonic_gemm(
     contract: Optional[Mapping[str, Any]] = None,
     tile_k: int = 64,
     seed: int = 0,
+    *,
+    dark_current: Optional[Mapping[str, Any]] = None,
 ) -> Tuple[np.ndarray, dict]:
-    """Simulate ``x @ w.T`` (``x: [m, k]``, ``w: [n, k]``) with the photonic noise model."""
+    """Simulate ``x @ w.T`` with the photonic noise model.
+
+    Optional ``dark_current={"seed": ..., "config": {...}}`` adds synthetic
+    Poisson dark current at the normalized tile readout before ADC. Set
+    ``rate_electrons_per_second``, ``integration_seconds``,
+    ``full_scale_electrons`` and ``subtract_mean`` explicitly in ``config``.
+    For nonzero dark current use a seed distinct from the GEMM seed.
+    Without this option, the versioned legacy contract and output are unchanged.
+    """
     xa = np.ascontiguousarray(x, dtype=np.float64)
     wa = np.ascontiguousarray(w, dtype=np.float64)
     if xa.ndim != 2 or wa.ndim != 2:
         raise ValueError("photonic_gemm expects 2-D operands")
-    y, report = _native.photonic_gemm(xa, wa, _contract_json(contract), int(tile_k), int(seed))
+    y, report = _native.photonic_gemm(
+        xa, wa, _contract_json(contract), int(tile_k), int(seed),
+        dark_current_json=None if dark_current is None else json.dumps(dict(dark_current)),
+    )
     return y, json.loads(report)
 
 
