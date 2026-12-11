@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Research: E-041 reruns all three MNIST noise-training seeds in one pinned CPU environment:
+  nine networks, 72 noisy and nine ideal accuracies, mechanical pass, P1 kept (+46.17 pp primary
+  gain, paired t 95% interval [40.41, 51.92] pp). L1 under the existing illustrative noise contract;
+  the ideal-accuracy tradeoff and lack of hardware-transfer evidence remain explicit. Separate
+  evidence validator with eight synthetic tests; training/evaluation code and defaults unchanged.
+
 - Security: regenerate CPU/CUDA Python locks with filelock 4.5.0 and verified distribution hashes;
   preserve other package versions. Both hashed installs, affected Python suites and dependency audits pass.
 
