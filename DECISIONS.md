@@ -476,3 +476,28 @@ Rejected: appending one new seed to older-environment results; adding the later 
 variant to the E-008 replication; selecting an external teacher or pretrained base;
 interpreting MAC counts/fake quantization as measured energy or GPU-kernel savings.
 Registration and full run are separate PRs. Reversible: a new registration.
+
+## D-050 · Continuous heater holding with explicit residency (E-044)
+Decided by: agent, 2026-12-11 ET, before implementation or run, under Marc's explicit request.
+Use the existing harris2014 P_pi measurement in an opt-in continuous-hold component,
+with a declared one-heater-per-programmed-scalar bank scenario and fixed-time / fixed-rate
+residence models over 27 stored E-040 anchors. Preserve legacy reconfiguration and all
+old default outputs; do not use simulator time as photonic time. Predictions and mechanical
+rules are separate. See `research/experiments/hold-and-laptop-energy/E044-PREREGISTRATION.md`.
+Rejected: charging P_pi*tau as continuous hold; assuming a measured photonic rate; silently
+replacing old totals; presenting the hypothetical bank as a fabricated SVD mesh/device.
+Registration and run are separate PRs. Reversible: a new registration.
+
+## D-051 · Direct laptop GPU-device energy telemetry (E-045)
+Decided by: agent, 2026-12-11 ET, before implementation or workload measurements,
+under Marc's explicit request for any feasible laptop energy measurements.
+Use the available Windows NVML cumulative counter around GPU-synchronized Docker
+workloads: nine GEMM shapes/dtypes, two fixture forward batches and one greedy decode,
+three time-window repetitions each, with idle brackets and raw samples. Whole-laptop /
+CPU energy is unavailable from the currently exposed AC battery / WSL interfaces;
+record null/blocked boundaries rather than guesses. No external base/teacher choice.
+See `research/experiments/hold-and-laptop-energy/E045-PREREGISTRATION.md`.
+Rejected: TDP/peak-FLOPS estimates; interpreting GPU counters as wall energy; pooling
+precisions; silently clipping negative idle-subtracted values; changing power limits,
+installing a privileged sensor driver or assuming telemetry is externally calibrated.
+Registration and run are separate PRs. Reversible: a new registration.
