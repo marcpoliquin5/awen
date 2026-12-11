@@ -153,3 +153,8 @@ The later run PR may add new modules, workers, telemetry wrappers and synthetic
 unit tests. It must not change the pinned algorithms, assumptions, checkpoints,
 legacy results or lockfiles. Preserve all failed points/trials and negative predictions.
 This commit registers only; implementation and full runs are a separate later PR.
+
+## Administrative note before implementation
+
+2026-12-11: reserve D-050 for the earlier MLPerf data PR #331; these experiments
+use D-051 (E-044) and D-052 (E-045). No protocol, input, prediction or result changed.

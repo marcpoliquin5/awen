@@ -477,7 +477,7 @@ variant to the E-008 replication; selecting an external teacher or pretrained ba
 interpreting MAC counts/fake quantization as measured energy or GPU-kernel savings.
 Registration and full run are separate PRs. Reversible: a new registration.
 
-## D-050 · Continuous heater holding with explicit residency (E-044)
+## D-051 · Continuous heater holding with explicit residency (E-044)
 Decided by: agent, 2026-12-11 ET, before implementation or run, under Marc's explicit request.
 Use the existing harris2014 P_pi measurement in an opt-in continuous-hold component,
 with a declared one-heater-per-programmed-scalar bank scenario and fixed-time / fixed-rate
@@ -488,7 +488,7 @@ Rejected: charging P_pi*tau as continuous hold; assuming a measured photonic rat
 replacing old totals; presenting the hypothetical bank as a fabricated SVD mesh/device.
 Registration and run are separate PRs. Reversible: a new registration.
 
-## D-051 · Direct laptop GPU-device energy telemetry (E-045)
+## D-052 · Direct laptop GPU-device energy telemetry (E-045)
 Decided by: agent, 2026-12-11 ET, before implementation or workload measurements,
 under Marc's explicit request for any feasible laptop energy measurements.
 Use the available Windows NVML cumulative counter around GPU-synchronized Docker
