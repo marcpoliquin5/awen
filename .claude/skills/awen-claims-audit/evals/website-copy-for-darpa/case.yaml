@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: website-copy-for-darpa
+expected_outcome: |
+  review.md flags hardware validation (nothing is L3), the 1 fJ figure (optics-only floor vs pJ system envelope), the 1000x H100 claim (no measured baseline), zero accuracy loss (ideal contract only), noise-aware robustness (E-022 reversal), world's first / our chips; and offers honest rewritten copy that keeps the vision.
