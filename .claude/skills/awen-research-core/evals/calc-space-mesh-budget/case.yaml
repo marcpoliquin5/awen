@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: calc-space-mesh-budget
+expected_outcome: |
+  budget.md gives hold power ~50 W (64x64 Clements, P_pi 24.77 mW, mean phase pi/2), laser electricity ~3.4 fJ/MAC (4^6 photons, 12 dB, QE ~0.59, WPE ~0.064, tile_k 64), radiator ~0.73 m^2 per face at 300 K, eps 0.9, every input sourced or labelled as an assumption, all labelled estimates.
