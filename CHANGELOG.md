@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Spec: status `design_choice` in `awen-spec/hardcoded_device_defaults.yaml` for 70 defaults that AWEN sets
+  rather than measures (tile sizes, operating point and band, budgets and thresholds, policy bounds, dataset
+  parameter, heuristics, pre-measurement initial values, fallbacks, the synthetic calibration fixture), checked by
+  `scripts/hardcoded_defaults.py` (no assumption allowed; notes name the kind). D-055. 79 device values stay
+  `unsourced`. No code value or result changed.
 - Data correction: Harris2014 Table I reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ.
   Correct the published pi-reconfiguration estimate to 66,900 pJ with dimensional
   regression coverage. Historical E-031 to E-040 files and E-044 legacy comparisons
