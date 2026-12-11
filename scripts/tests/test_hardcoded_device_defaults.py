@@ -49,11 +49,11 @@ def test_inventory_summary():
                                                   "awen-lab", "awen-studio"))
     assert len(INVENTORY["entries"]) == 237
     assert Counter(e["status"] for e in INVENTORY["entries"]) == {
-        "unsourced": 72,
-        "design_choice": 70,
+        "unsourced": 23,
+        "design_choice": 99,
         "numeric_guard": 28,
-        "definitional": 48,
-        "differs_from_assumption": 17,
+        "definitional": 49,
+        "differs_from_assumption": 36,
         "matches_assumption": 2,
     }
     assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 27
@@ -174,7 +174,7 @@ def test_known_fallbacks_are_inventoried():
     assert entries[("cost_inputs_from_capabilities", "expr:max")]["value"] == 0.001
     assert entries[("cost_inputs_from_snapshot", "expr:map_or")]["value"] == 0.05
     assert entries[("offline_snapshot_health", "expr:map_or")]["value"] == 20.0
-    assert entries[("cost_inputs_from_capabilities", "expr:map_or")]["status"] == "unsourced"
+    assert entries[("cost_inputs_from_capabilities", "expr:map_or")]["status"] == "design_choice"
     assert entries[("offline_snapshot_health", "expr:map_or")]["status"] == "design_choice"
 
 
@@ -350,7 +350,7 @@ def test_physics_and_systems_entries_in_inventory():
         ("fabric.py", "latency_s"): "definitional",
         ("fabric.py", "energy_j_per_bit"): "definitional",
         ("fabric.py", "static_power_w"): "definitional",
-        ("fabric.py", "tx_power_dbm"): "unsourced",
+        ("fabric.py", "tx_power_dbm"): "design_choice",
         ("memory.py", "energy_j"): "definitional",
     }
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Spec: 49 more device defaults resolved (D-057): 29 relabeled `design_choice` and one `definitional` with the
+  kind stated; new sourced or estimated entries for phase spread after calibration, heater crosstalk and
+  end-to-end loss (bandyopadhyay2024), 45 nm digital energies (horowitz2014, estimates), OpenMP launch
+  overhead (wang2021omp), telecom quantum memories (saglamyurek2015, jiang2023), TIA energy per bit, laser
+  coherence time and thermo-optic phase per kelvin (AWEN estimates). Unsourced 72 to 23. Data only.
 - Spec: eight measured sources in `awen-spec/hardware_assumptions.yaml` (D-056): per-MZI insertion loss
   (bandyopadhyay2024), GPU launch overhead and PCIe small-read latency (zhang2020, neugebauer2018), TIA input
   noise and power (takahashi2023, new `receiver` group), SNSPD efficiency, dark count, jitter and maximum
