@@ -1,14 +1,15 @@
 # AWEN status
 
-Updated 2026-12-11 ET. #315 merged (`002bf4a`) after gate 48725587158 passed at `7b85085`.
-Both locks use filelock 4.5.0, other pins unchanged; 594 affected cases, both hashed installs and audits pass;
-all 60 GitHub filelock alerts fixed ([records](benchmarks/results/filelock-security-2026-12-11/README.md)).
-The earlier matrix covers 838 Python cases and 459 Rust tests ([scope](benchmarks/results/laptop-validation-2026-12-10/README.md)).
-Three-seed gaps E-003/E-005/E-008 now have E-042/E-041/E-043 reruns: 51 training runs, all mechanical pass.
-E-041: +46.17 pp noise-accuracy gain, t 95% CI [40.41, 51.92] pp ([L1 limits](awen-models/results/photon-three-seed/README.md)).
-E-042 gated: +0.09145 nats/char; E-043 recursive: +0.10505, costing 3.699x baseline MACs
-([GPU results](awen-models/results/efficiency-three-seed-cuda/README.md)); unfavorable variants are retained.
-GPU determinism warnings are preserved; no device-physics default or prior result changed.
+Updated 2026-12-11 ET. Heater unit correction #334 merged after its full gate passed: 66.9 mW*us = 66.9 nJ, not pJ.
+E-046 passes all 1,620 corrected scenarios; the original dominance predicate is not kept (18/54 pairs fail).
+E-044 remains with an explicit source-error notice ([corrected heater result](awen-models/results/continuous-heater-hold-corrected/README.md)).
+E-045 completed 36 GPU trials / 14,625 samples; mechanical pass, but counter/power disagreement leaves absolute
+GPU energy unvalidated; six negative idle-subtracted estimates and all flags remain ([measurements](benchmarks/results/laptop-energy-e045/README.md)).
+615 CPU model/research/script tests pass, 27 conditional skips; CUDA preflight passes 46 cases. CPU/wall energy remains unavailable.
+#315 fixed both locks to filelock 4.5.0; all 60 GitHub alerts fixed ([security records](benchmarks/results/filelock-security-2026-12-11/README.md)).
+Earlier validation: 838 Python cases and 459 Rust tests ([scope](benchmarks/results/laptop-validation-2026-12-10/README.md)).
+E-041--E-043 cover historical three-seed gaps: 51 training runs, mechanical pass, unfavorable results retained.
+E-041 noise gain +46.17 pp; E-042 gated +0.09145 nats/char; E-043 recursive +0.10505, costing 3.699x MACs ([GPU results](awen-models/results/efficiency-three-seed-cuda/README.md)). No device-physics default or historical output changed.
 Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 Older merge/gate history and `0235668` / `14385b9` truth-table provenance: [history](docs/history/status-2026-11-09.md), section 1.
 
@@ -25,7 +26,7 @@ hard-coded in `awen-compiler`, `awen-runtime`, awen-mlir and `awen-models` are l
 ## Evidence levels
 
 L0 math reference, L1 photonic simulation, L2 hardware-lowerable (device commands
-generated, no device), L3 measured on hardware. **Nothing in AWEN is L3.**
+generated, no device), L3 measured on hardware. **No photonic path is L3.** E-045 is electronic telemetry with unresolved calibration.
 
 ## Truth table (summary)
 
@@ -141,8 +142,7 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
    - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
    - a measured electronic baseline (MLPerf Inference: Power, not TDP / peak FLOPS) to unlock the crossover
      registration that E-040 deferred;
-   - the energy accounting has no continuous thermo-optic hold-power term (E-031 charges P_pi*tau per write only);
-     adding one needs a registered time/rate model.
+   - continuous holding is now opt-in via E-046; physical residency/rate calibration and trustworthy GPU/system instrumentation remain open.
 3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-049; the PACE descriptor draft #138; landing
    the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and
    #303 (carried into #305), #210 (superseded by #302), #206 (main already past that serde_json).

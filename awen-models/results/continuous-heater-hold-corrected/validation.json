@@ -1,0 +1,15 @@
+{
+  "verdict": "pass",
+  "points": 1620,
+  "baselines": 27,
+  "failures": [],
+  "formatted_calculator_power_W": 201.3,
+  "formula_power_W": 201.33056,
+  "relative_formatted_difference": 0.0001517901703546043,
+  "predictions": {
+    "P1": true,
+    "P2": false,
+    "P3": true
+  },
+  "P2_failing_point_transmitter_pairs": 18
+}

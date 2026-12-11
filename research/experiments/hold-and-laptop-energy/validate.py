@@ -25,7 +25,7 @@ def validate_stream(samples):
 
 def checksums(folder):
     paths = sorted(p for p in folder.iterdir() if p.is_file() and p.name != "SHA256SUMS")
-    (folder / "SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n" for p in paths))
+    (folder / "SHA256SUMS").write_bytes("".join(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n" for p in paths).encode("utf-8"))
 
 
 def validate_laptop(folder):
@@ -77,7 +77,7 @@ def main():
         print(json.dumps({"heater": "pass", "points": len(result["points"])}))
     if args.laptop:
         verdict = validate_laptop(args.laptop)
-        (args.laptop / "validation.json").write_text(json.dumps(verdict, indent=2) + "\n")
+        (args.laptop / "validation.json").write_bytes((json.dumps(verdict, indent=2) + "\n").encode("utf-8"))
         checksums(args.laptop)
         print(json.dumps(verdict))
 

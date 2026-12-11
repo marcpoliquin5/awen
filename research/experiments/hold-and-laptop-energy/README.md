@@ -78,8 +78,8 @@ The E-046 arithmetic tests passed on Windows using the actual pure modules with
 pytest's conftest disabled (the host has no Torch). An initial normal pytest
 invocation could not import Torch and a checkpoint commit was created before
 that test passed. This development-order deviation produced no grid outcomes;
-normal locked-CPU package tests and a final committed verification record are
-required before the full corrected run.
+normal locked-CPU package tests subsequently passed (615 cases, 27 conditional
+skips), and the final verification record was committed before the full corrected run.
 
 The final read-only telemetry audit also checks cumulative-counter continuity
 across gaps between named windows. This supplements the precommitted within-window

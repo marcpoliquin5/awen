@@ -1,0 +1,4560 @@
+{
+  "analysis": {
+    "average_W": 362.00203349831355,
+    "background_utilization_above_10pct": false,
+    "duration_s": 10.00325320000411,
+    "gross_J": 3621.198,
+    "positive_energy_steps_mJ": [
+      5338,
+      6051,
+      6461,
+      7119,
+      7974,
+      10008,
+      15342,
+      16239,
+      17763,
+      18505,
+      18678,
+      18738,
+      19136,
+      19476,
+      19646,
+      19922,
+      20038,
+      20757,
+      20763,
+      21104,
+      21211,
+      21638,
+      21738,
+      21858,
+      22471,
+      22532,
+      22551,
+      23274,
+      23353,
+      23508,
+      24319,
+      24557,
+      24695,
+      24701,
+      25004,
+      25661,
+      25919,
+      26083,
+      26495,
+      26497,
+      26681,
+      26959,
+      27497,
+      27518,
+      28722,
+      28777,
+      29107,
+      29712,
+      29933,
+      32274,
+      32499,
+      32746,
+      33026,
+      35363,
+      36556,
+      36960,
+      37501,
+      39699,
+      39726,
+      39957,
+      40301,
+      40395,
+      40467,
+      40719,
+      43156,
+      43270,
+      43857,
+      43876,
+      44311,
+      44452,
+      44852,
+      45014,
+      45654,
+      46163,
+      47580,
+      48105,
+      49408,
+      49482,
+      51626,
+      52106,
+      52755,
+      53069,
+      55739,
+      56853,
+      57039,
+      58126,
+      58227,
+      59444,
+      61427,
+      62199,
+      63669,
+      65724,
+      67607,
+      67788,
+      70126,
+      70719,
+      71331,
+      72729,
+      75170,
+      78327
+    ],
+    "secondary_power_integral_J": 121.77929974656944,
+    "secondary_power_time_span_s": 10.001814299990656,
+    "stale_energy_pairs": 0
+  },
+  "completion": null,
+  "samples": [
+    {
+      "energy_mJ": {
+        "end_ns": 240942107168300,
+        "start_ns": 240942103815100,
+        "status": 0,
+        "value": 306172375
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942107685600,
+        "start_ns": 240942107477100,
+        "status": 0,
+        "value": 502
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942107691600,
+        "start_ns": 240942107687100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942107273500,
+        "start_ns": 240942107171900,
+        "status": 0,
+        "value": 16388
+      },
+      "sample_end_ns": 240942107733300,
+      "sample_start_ns": 240942103794300,
+      "temperature_C": {
+        "end_ns": 240942107475400,
+        "start_ns": 240942107275500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.215685+00:00",
+      "utilization": {
+        "end_ns": 240942107731300,
+        "start_ns": 240942107692400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942209035900,
+        "start_ns": 240942208306000,
+        "status": 0,
+        "value": 306202087
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942209078700,
+        "start_ns": 240942209072700,
+        "status": 0,
+        "value": 502
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942209082400,
+        "start_ns": 240942209080200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942209062500,
+        "start_ns": 240942209041200,
+        "status": 0,
+        "value": 16388
+      },
+      "sample_end_ns": 240942209093000,
+      "sample_start_ns": 240942208274100,
+      "temperature_C": {
+        "end_ns": 240942209071300,
+        "start_ns": 240942209064300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.320241+00:00",
+      "utilization": {
+        "end_ns": 240942209089500,
+        "start_ns": 240942209083800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942317748500,
+        "start_ns": 240942317158500,
+        "status": 0,
+        "value": 306241786
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942317788400,
+        "start_ns": 240942317782400,
+        "status": 0,
+        "value": 502
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942317792800,
+        "start_ns": 240942317790000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942317771300,
+        "start_ns": 240942317753500,
+        "status": 0,
+        "value": 16388
+      },
+      "sample_end_ns": 240942317801500,
+      "sample_start_ns": 240942317129000,
+      "temperature_C": {
+        "end_ns": 240942317781100,
+        "start_ns": 240942317773600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.428935+00:00",
+      "utilization": {
+        "end_ns": 240942317799000,
+        "start_ns": 240942317793900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942412933600,
+        "start_ns": 240942412398000,
+        "status": 0,
+        "value": 306316956
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942412963600,
+        "start_ns": 240942412958800,
+        "status": 0,
+        "value": 660
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942412966600,
+        "start_ns": 240942412964800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942412950900,
+        "start_ns": 240942412938300,
+        "status": 0,
+        "value": 13220
+      },
+      "sample_end_ns": 240942412973300,
+      "sample_start_ns": 240942412367300,
+      "temperature_C": {
+        "end_ns": 240942412958000,
+        "start_ns": 240942412952300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.524340+00:00",
+      "utilization": {
+        "end_ns": 240942412971500,
+        "start_ns": 240942412967400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942525966000,
+        "start_ns": 240942523575900,
+        "status": 0,
+        "value": 306369711
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942525997800,
+        "start_ns": 240942525994300,
+        "status": 0,
+        "value": 660
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942526000200,
+        "start_ns": 240942525999000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942525987900,
+        "start_ns": 240942525973400,
+        "status": 0,
+        "value": 13220
+      },
+      "sample_end_ns": 240942526005800,
+      "sample_start_ns": 240942523547300,
+      "temperature_C": {
+        "end_ns": 240942525993700,
+        "start_ns": 240942525989000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.635517+00:00",
+      "utilization": {
+        "end_ns": 240942526003500,
+        "start_ns": 240942526000600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942617671200,
+        "start_ns": 240942617091500,
+        "status": 0,
+        "value": 306385950
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942617706800,
+        "start_ns": 240942617701000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942617711000,
+        "start_ns": 240942617708400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942617690000,
+        "start_ns": 240942617676200,
+        "status": 0,
+        "value": 15444
+      },
+      "sample_end_ns": 240942617718900,
+      "sample_start_ns": 240942617046300,
+      "temperature_C": {
+        "end_ns": 240942617699800,
+        "start_ns": 240942617692600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.729012+00:00",
+      "utilization": {
+        "end_ns": 240942617716500,
+        "start_ns": 240942617711800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942711949000,
+        "start_ns": 240942711317400,
+        "status": 0,
+        "value": 306457281
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942711972500,
+        "start_ns": 240942711968500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942711977900,
+        "start_ns": 240942711976600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942711961900,
+        "start_ns": 240942711952000,
+        "status": 0,
+        "value": 15444
+      },
+      "sample_end_ns": 240942711983100,
+      "sample_start_ns": 240942711284600,
+      "temperature_C": {
+        "end_ns": 240942711967600,
+        "start_ns": 240942711962900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.823212+00:00",
+      "utilization": {
+        "end_ns": 240942711981700,
+        "start_ns": 240942711978500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942820480500,
+        "start_ns": 240942819754700,
+        "status": 0,
+        "value": 306501592
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942820533200,
+        "start_ns": 240942820528100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942820536600,
+        "start_ns": 240942820534600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942820518400,
+        "start_ns": 240942820489500,
+        "status": 0,
+        "value": 15444
+      },
+      "sample_end_ns": 240942820544400,
+      "sample_start_ns": 240942819725600,
+      "temperature_C": {
+        "end_ns": 240942820526900,
+        "start_ns": 240942820519900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:44.931674+00:00",
+      "utilization": {
+        "end_ns": 240942820542100,
+        "start_ns": 240942820537600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240942912388800,
+        "start_ns": 240942911919000,
+        "status": 0,
+        "value": 306544748
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240942912413200,
+        "start_ns": 240942912409600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240942912415700,
+        "start_ns": 240942912414300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240942912402300,
+        "start_ns": 240942912391900,
+        "status": 0,
+        "value": 13887
+      },
+      "sample_end_ns": 240942912421500,
+      "sample_start_ns": 240942911897800,
+      "temperature_C": {
+        "end_ns": 240942912408700,
+        "start_ns": 240942912403400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.023886+00:00",
+      "utilization": {
+        "end_ns": 240942912419600,
+        "start_ns": 240942912416200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943022977200,
+        "start_ns": 240943022484800,
+        "status": 0,
+        "value": 306608417
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943022999100,
+        "start_ns": 240943022995200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943023001400,
+        "start_ns": 240943023000100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943022988700,
+        "start_ns": 240943022980400,
+        "status": 0,
+        "value": 13887
+      },
+      "sample_end_ns": 240943023006800,
+      "sample_start_ns": 240943022463400,
+      "temperature_C": {
+        "end_ns": 240943022994400,
+        "start_ns": 240943022989900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.134457+00:00",
+      "utilization": {
+        "end_ns": 240943023005000,
+        "start_ns": 240943023001900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943116878500,
+        "start_ns": 240943116386400,
+        "status": 0,
+        "value": 306670616
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943116900800,
+        "start_ns": 240943116897200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943116903100,
+        "start_ns": 240943116901900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943116890800,
+        "start_ns": 240943116881700,
+        "status": 0,
+        "value": 13144
+      },
+      "sample_end_ns": 240943116908200,
+      "sample_start_ns": 240943116363300,
+      "temperature_C": {
+        "end_ns": 240943116896600,
+        "start_ns": 240943116892400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.228334+00:00",
+      "utilization": {
+        "end_ns": 240943116906600,
+        "start_ns": 240943116903700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943215339500,
+        "start_ns": 240943212406000,
+        "status": 0,
+        "value": 306703642
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943215368000,
+        "start_ns": 240943215364500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943215370100,
+        "start_ns": 240943215369000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943215357700,
+        "start_ns": 240943215344000,
+        "status": 0,
+        "value": 13144
+      },
+      "sample_end_ns": 240943215375500,
+      "sample_start_ns": 240943212376100,
+      "temperature_C": {
+        "end_ns": 240943215363500,
+        "start_ns": 240943215358800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.324347+00:00",
+      "utilization": {
+        "end_ns": 240943215373500,
+        "start_ns": 240943215370600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943322094400,
+        "start_ns": 240943321519800,
+        "status": 0,
+        "value": 306729303
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943322117600,
+        "start_ns": 240943322114000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943322119800,
+        "start_ns": 240943322118600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943322107400,
+        "start_ns": 240943322098100,
+        "status": 0,
+        "value": 13144
+      },
+      "sample_end_ns": 240943322125000,
+      "sample_start_ns": 240943321484200,
+      "temperature_C": {
+        "end_ns": 240943322113100,
+        "start_ns": 240943322108400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.433437+00:00",
+      "utilization": {
+        "end_ns": 240943322123600,
+        "start_ns": 240943322120300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943415355600,
+        "start_ns": 240943414794800,
+        "status": 0,
+        "value": 306785042
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943415393900,
+        "start_ns": 240943415387600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943415398600,
+        "start_ns": 240943415395600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943415375500,
+        "start_ns": 240943415360500,
+        "status": 0,
+        "value": 13173
+      },
+      "sample_end_ns": 240943415406900,
+      "sample_start_ns": 240943414765100,
+      "temperature_C": {
+        "end_ns": 240943415386400,
+        "start_ns": 240943415377700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.526736+00:00",
+      "utilization": {
+        "end_ns": 240943415404600,
+        "start_ns": 240943415399600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943513070600,
+        "start_ns": 240943509462600,
+        "status": 0,
+        "value": 306811723
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943513162900,
+        "start_ns": 240943513123700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943513168600,
+        "start_ns": 240943513166400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943513094400,
+        "start_ns": 240943513076100,
+        "status": 0,
+        "value": 13173
+      },
+      "sample_end_ns": 240943513175300,
+      "sample_start_ns": 240943509401700,
+      "temperature_C": {
+        "end_ns": 240943513104600,
+        "start_ns": 240943513096200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:45.621357+00:00",
+      "utilization": {
+        "end_ns": 240943513173500,
+        "start_ns": 240943513169400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943619703500,
+        "start_ns": 240943619080000,
+        "status": 0,
+        "value": 306827065
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943619742400,
+        "start_ns": 240943619735800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943619747300,
+        "start_ns": 240943619744100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943619723400,
+        "start_ns": 240943619708000,
+        "status": 0,
+        "value": 15327
+      },
+      "sample_end_ns": 240943619755400,
+      "sample_start_ns": 240943619040600,
+      "temperature_C": {
+        "end_ns": 240943619734600,
+        "start_ns": 240943619725500,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:45.730999+00:00",
+      "utilization": {
+        "end_ns": 240943619752900,
+        "start_ns": 240943619748200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943715301300,
+        "start_ns": 240943712749000,
+        "status": 0,
+        "value": 306870941
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943715323300,
+        "start_ns": 240943715319600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943715325600,
+        "start_ns": 240943715324300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943715313400,
+        "start_ns": 240943715304600,
+        "status": 0,
+        "value": 15327
+      },
+      "sample_end_ns": 240943715330800,
+      "sample_start_ns": 240943712725700,
+      "temperature_C": {
+        "end_ns": 240943715319100,
+        "start_ns": 240943715314500,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:45.824706+00:00",
+      "utilization": {
+        "end_ns": 240943715329400,
+        "start_ns": 240943715326100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943821164500,
+        "start_ns": 240943820579300,
+        "status": 0,
+        "value": 306895642
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943821206900,
+        "start_ns": 240943821200200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943821211500,
+        "start_ns": 240943821208400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943821184100,
+        "start_ns": 240943821169100,
+        "status": 0,
+        "value": 15327
+      },
+      "sample_end_ns": 240943821221500,
+      "sample_start_ns": 240943820549500,
+      "temperature_C": {
+        "end_ns": 240943821199000,
+        "start_ns": 240943821190400,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:45.932533+00:00",
+      "utilization": {
+        "end_ns": 240943821217500,
+        "start_ns": 240943821212500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240943914322300,
+        "start_ns": 240943913758500,
+        "status": 0,
+        "value": 306945124
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240943914351100,
+        "start_ns": 240943914347100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240943914353500,
+        "start_ns": 240943914352000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240943914340200,
+        "start_ns": 240943914325900,
+        "status": 0,
+        "value": 13861
+      },
+      "sample_end_ns": 240943914360000,
+      "sample_start_ns": 240943913725100,
+      "temperature_C": {
+        "end_ns": 240943914346400,
+        "start_ns": 240943914341600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.025632+00:00",
+      "utilization": {
+        "end_ns": 240943914358200,
+        "start_ns": 240943914353900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944023785000,
+        "start_ns": 240944022974800,
+        "status": 0,
+        "value": 306985591
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944023820700,
+        "start_ns": 240944023814900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944023825600,
+        "start_ns": 240944023822500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944023804700,
+        "start_ns": 240944023789100,
+        "status": 0,
+        "value": 13861
+      },
+      "sample_end_ns": 240944023834100,
+      "sample_start_ns": 240944022946700,
+      "temperature_C": {
+        "end_ns": 240944023813700,
+        "start_ns": 240944023806500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.134843+00:00",
+      "utilization": {
+        "end_ns": 240944023831900,
+        "start_ns": 240944023826700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944116345400,
+        "start_ns": 240944115782500,
+        "status": 0,
+        "value": 307063918
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944116369600,
+        "start_ns": 240944116366000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944116371800,
+        "start_ns": 240944116370400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944116360300,
+        "start_ns": 240944116348600,
+        "status": 0,
+        "value": 12944
+      },
+      "sample_end_ns": 240944116376800,
+      "sample_start_ns": 240944115759000,
+      "temperature_C": {
+        "end_ns": 240944116365400,
+        "start_ns": 240944116361300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.227730+00:00",
+      "utilization": {
+        "end_ns": 240944116375300,
+        "start_ns": 240944116372400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944216279700,
+        "start_ns": 240944209763700,
+        "status": 0,
+        "value": 307111498
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944216317700,
+        "start_ns": 240944216313000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944216321100,
+        "start_ns": 240944216318900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944216305100,
+        "start_ns": 240944216285000,
+        "status": 0,
+        "value": 12944
+      },
+      "sample_end_ns": 240944216327500,
+      "sample_start_ns": 240944209731200,
+      "temperature_C": {
+        "end_ns": 240944216312000,
+        "start_ns": 240944216306500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.321693+00:00",
+      "utilization": {
+        "end_ns": 240944216325500,
+        "start_ns": 240944216321900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944325185300,
+        "start_ns": 240944319623500,
+        "status": 0,
+        "value": 307121506
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944325225600,
+        "start_ns": 240944325221000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944325228000,
+        "start_ns": 240944325226700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944325211300,
+        "start_ns": 240944325192400,
+        "status": 0,
+        "value": 12944
+      },
+      "sample_end_ns": 240944325233800,
+      "sample_start_ns": 240944319594500,
+      "temperature_C": {
+        "end_ns": 240944325220100,
+        "start_ns": 240944325215200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.431556+00:00",
+      "utilization": {
+        "end_ns": 240944325231800,
+        "start_ns": 240944325228600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944413510800,
+        "start_ns": 240944412937600,
+        "status": 0,
+        "value": 307129480
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944413533900,
+        "start_ns": 240944413530200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944413536200,
+        "start_ns": 240944413534900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944413524000,
+        "start_ns": 240944413514300,
+        "status": 0,
+        "value": 11777
+      },
+      "sample_end_ns": 240944413541300,
+      "sample_start_ns": 240944412905800,
+      "temperature_C": {
+        "end_ns": 240944413529600,
+        "start_ns": 240944413525200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.524874+00:00",
+      "utilization": {
+        "end_ns": 240944413539800,
+        "start_ns": 240944413536700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944521293600,
+        "start_ns": 240944520659800,
+        "status": 0,
+        "value": 307169875
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944521342400,
+        "start_ns": 240944521335700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944521348000,
+        "start_ns": 240944521344300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944521317400,
+        "start_ns": 240944521300100,
+        "status": 0,
+        "value": 11777
+      },
+      "sample_end_ns": 240944521357000,
+      "sample_start_ns": 240944520628300,
+      "temperature_C": {
+        "end_ns": 240944521334200,
+        "start_ns": 240944521319500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.632541+00:00",
+      "utilization": {
+        "end_ns": 240944521354600,
+        "start_ns": 240944521349100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944617013000,
+        "start_ns": 240944616388500,
+        "status": 0,
+        "value": 307242604
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944617048500,
+        "start_ns": 240944617042700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944617052900,
+        "start_ns": 240944617050000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944617032400,
+        "start_ns": 240944617017700,
+        "status": 0,
+        "value": 11822
+      },
+      "sample_end_ns": 240944617060900,
+      "sample_start_ns": 240944616358300,
+      "temperature_C": {
+        "end_ns": 240944617041600,
+        "start_ns": 240944617034300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.728312+00:00",
+      "utilization": {
+        "end_ns": 240944617058500,
+        "start_ns": 240944617053800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944726679400,
+        "start_ns": 240944722571500,
+        "status": 0,
+        "value": 307310211
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944726723400,
+        "start_ns": 240944726719500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944726729300,
+        "start_ns": 240944726727800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944726713200,
+        "start_ns": 240944726687900,
+        "status": 0,
+        "value": 11822
+      },
+      "sample_end_ns": 240944726735900,
+      "sample_start_ns": 240944722540800,
+      "temperature_C": {
+        "end_ns": 240944726718700,
+        "start_ns": 240944726714200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.834499+00:00",
+      "utilization": {
+        "end_ns": 240944726733100,
+        "start_ns": 240944726730000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944816758700,
+        "start_ns": 240944816183500,
+        "status": 0,
+        "value": 307336130
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944816784100,
+        "start_ns": 240944816779500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944816787000,
+        "start_ns": 240944816785200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944816772300,
+        "start_ns": 240944816762100,
+        "status": 0,
+        "value": 11822
+      },
+      "sample_end_ns": 240944816793500,
+      "sample_start_ns": 240944816153100,
+      "temperature_C": {
+        "end_ns": 240944816778800,
+        "start_ns": 240944816773400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:46.928102+00:00",
+      "utilization": {
+        "end_ns": 240944816791600,
+        "start_ns": 240944816787800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240944910281700,
+        "start_ns": 240944909710300,
+        "status": 0,
+        "value": 307401854
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240944910303200,
+        "start_ns": 240944910299600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240944910305300,
+        "start_ns": 240944910304000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240944910293600,
+        "start_ns": 240944910285000,
+        "status": 0,
+        "value": 11519
+      },
+      "sample_end_ns": 240944910310700,
+      "sample_start_ns": 240944909677200,
+      "temperature_C": {
+        "end_ns": 240944910299000,
+        "start_ns": 240944910294700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.021625+00:00",
+      "utilization": {
+        "end_ns": 240944910309200,
+        "start_ns": 240944910305800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945019741100,
+        "start_ns": 240945018128800,
+        "status": 0,
+        "value": 307472573
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945019775400,
+        "start_ns": 240945019769900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945019779700,
+        "start_ns": 240945019777200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945019760200,
+        "start_ns": 240945019745800,
+        "status": 0,
+        "value": 11519
+      },
+      "sample_end_ns": 240945019787700,
+      "sample_start_ns": 240945018098400,
+      "temperature_C": {
+        "end_ns": 240945019768800,
+        "start_ns": 240945019762000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.130071+00:00",
+      "utilization": {
+        "end_ns": 240945019785400,
+        "start_ns": 240945019780600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945111566100,
+        "start_ns": 240945111020700,
+        "status": 0,
+        "value": 307499068
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945111595200,
+        "start_ns": 240945111590500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945111598800,
+        "start_ns": 240945111596600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945111581200,
+        "start_ns": 240945111569700,
+        "status": 0,
+        "value": 11619
+      },
+      "sample_end_ns": 240945111610900,
+      "sample_start_ns": 240945110998200,
+      "temperature_C": {
+        "end_ns": 240945111589500,
+        "start_ns": 240945111582900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.222968+00:00",
+      "utilization": {
+        "end_ns": 240945111608900,
+        "start_ns": 240945111599600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945220024700,
+        "start_ns": 240945219462800,
+        "status": 0,
+        "value": 307534431
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945220050800,
+        "start_ns": 240945220046400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945220053200,
+        "start_ns": 240945220051700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945220037000,
+        "start_ns": 240945220027900,
+        "status": 0,
+        "value": 11619
+      },
+      "sample_end_ns": 240945220058200,
+      "sample_start_ns": 240945219441300,
+      "temperature_C": {
+        "end_ns": 240945220045700,
+        "start_ns": 240945220041000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.331425+00:00",
+      "utilization": {
+        "end_ns": 240945220056500,
+        "start_ns": 240945220053700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945312642100,
+        "start_ns": 240945312131100,
+        "status": 0,
+        "value": 307567177
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945312657900,
+        "start_ns": 240945312654900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945312660100,
+        "start_ns": 240945312658900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945312650200,
+        "start_ns": 240945312644000,
+        "status": 0,
+        "value": 11619
+      },
+      "sample_end_ns": 240945312664000,
+      "sample_start_ns": 240945312102000,
+      "temperature_C": {
+        "end_ns": 240945312654400,
+        "start_ns": 240945312650900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.424024+00:00",
+      "utilization": {
+        "end_ns": 240945312662900,
+        "start_ns": 240945312660500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945421808600,
+        "start_ns": 240945421198100,
+        "status": 0,
+        "value": 307613340
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945421838300,
+        "start_ns": 240945421832900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945421841900,
+        "start_ns": 240945421839700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945421824100,
+        "start_ns": 240945421812500,
+        "status": 0,
+        "value": 11548
+      },
+      "sample_end_ns": 240945421849800,
+      "sample_start_ns": 240945421170600,
+      "temperature_C": {
+        "end_ns": 240945421832100,
+        "start_ns": 240945421825300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.533128+00:00",
+      "utilization": {
+        "end_ns": 240945421847800,
+        "start_ns": 240945421842800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945517093200,
+        "start_ns": 240945515200800,
+        "status": 0,
+        "value": 307657792
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945517130800,
+        "start_ns": 240945517126100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945517133500,
+        "start_ns": 240945517132200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945517117500,
+        "start_ns": 240945517098500,
+        "status": 0,
+        "value": 11548
+      },
+      "sample_end_ns": 240945517140500,
+      "sample_start_ns": 240945515163600,
+      "temperature_C": {
+        "end_ns": 240945517125400,
+        "start_ns": 240945517119000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.627119+00:00",
+      "utilization": {
+        "end_ns": 240945517138100,
+        "start_ns": 240945517134300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945617169900,
+        "start_ns": 240945610891100,
+        "status": 0,
+        "value": 307682487
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945617191100,
+        "start_ns": 240945617187800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945617193300,
+        "start_ns": 240945617192100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945617181700,
+        "start_ns": 240945617173200,
+        "status": 0,
+        "value": 11666
+      },
+      "sample_end_ns": 240945617198100,
+      "sample_start_ns": 240945610862700,
+      "temperature_C": {
+        "end_ns": 240945617187200,
+        "start_ns": 240945617182900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.722821+00:00",
+      "utilization": {
+        "end_ns": 240945617196600,
+        "start_ns": 240945617193900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945722084900,
+        "start_ns": 240945721489400,
+        "status": 0,
+        "value": 307707491
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945722110900,
+        "start_ns": 240945722106900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945722114100,
+        "start_ns": 240945722112100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945722099400,
+        "start_ns": 240945722089200,
+        "status": 0,
+        "value": 11666
+      },
+      "sample_end_ns": 240945722120600,
+      "sample_start_ns": 240945721463200,
+      "temperature_C": {
+        "end_ns": 240945722106200,
+        "start_ns": 240945722100700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.833441+00:00",
+      "utilization": {
+        "end_ns": 240945722118500,
+        "start_ns": 240945722114900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945815251300,
+        "start_ns": 240945814656800,
+        "status": 0,
+        "value": 307752343
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945815289400,
+        "start_ns": 240945815282900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945815294100,
+        "start_ns": 240945815291100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945815270800,
+        "start_ns": 240945815256000,
+        "status": 0,
+        "value": 11666
+      },
+      "sample_end_ns": 240945815303000,
+      "sample_start_ns": 240945814626400,
+      "temperature_C": {
+        "end_ns": 240945815281800,
+        "start_ns": 240945815273000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:47.926604+00:00",
+      "utilization": {
+        "end_ns": 240945815300300,
+        "start_ns": 240945815295300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240945909340500,
+        "start_ns": 240945908768300,
+        "status": 0,
+        "value": 307805412
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240945909364400,
+        "start_ns": 240945909361200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240945909370500,
+        "start_ns": 240945909365300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240945909355500,
+        "start_ns": 240945909343800,
+        "status": 0,
+        "value": 11622
+      },
+      "sample_end_ns": 240945909375600,
+      "sample_start_ns": 240945908737400,
+      "temperature_C": {
+        "end_ns": 240945909360600,
+        "start_ns": 240945909356500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.020687+00:00",
+      "utilization": {
+        "end_ns": 240945909374300,
+        "start_ns": 240945909371200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946018882000,
+        "start_ns": 240946018292000,
+        "status": 0,
+        "value": 307837911
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946018917400,
+        "start_ns": 240946018911800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946018922300,
+        "start_ns": 240946018919300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946018900600,
+        "start_ns": 240946018886600,
+        "status": 0,
+        "value": 11622
+      },
+      "sample_end_ns": 240946018930900,
+      "sample_start_ns": 240946018260700,
+      "temperature_C": {
+        "end_ns": 240946018910800,
+        "start_ns": 240946018902700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.130227+00:00",
+      "utilization": {
+        "end_ns": 240946018928400,
+        "start_ns": 240946018923300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946112135100,
+        "start_ns": 240946111530900,
+        "status": 0,
+        "value": 307908037
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946112176400,
+        "start_ns": 240946112170600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946112180900,
+        "start_ns": 240946112177900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946112154100,
+        "start_ns": 240946112139900,
+        "status": 0,
+        "value": 11533
+      },
+      "sample_end_ns": 240946112189400,
+      "sample_start_ns": 240946111501300,
+      "temperature_C": {
+        "end_ns": 240946112164000,
+        "start_ns": 240946112156300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.223460+00:00",
+      "utilization": {
+        "end_ns": 240946112186600,
+        "start_ns": 240946112181900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946226163300,
+        "start_ns": 240946222854500,
+        "status": 0,
+        "value": 307953691
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946226205700,
+        "start_ns": 240946226200000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946226210200,
+        "start_ns": 240946226207300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946226189500,
+        "start_ns": 240946226168900,
+        "status": 0,
+        "value": 11533
+      },
+      "sample_end_ns": 240946226218800,
+      "sample_start_ns": 240946222823100,
+      "temperature_C": {
+        "end_ns": 240946226199000,
+        "start_ns": 240946226191500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.334780+00:00",
+      "utilization": {
+        "end_ns": 240946226216100,
+        "start_ns": 240946226211300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946316769000,
+        "start_ns": 240946316218500,
+        "status": 0,
+        "value": 307978010
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946316790600,
+        "start_ns": 240946316787400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946316792500,
+        "start_ns": 240946316791500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946316781900,
+        "start_ns": 240946316772500,
+        "status": 0,
+        "value": 11533
+      },
+      "sample_end_ns": 240946316797800,
+      "sample_start_ns": 240946316193900,
+      "temperature_C": {
+        "end_ns": 240946316786700,
+        "start_ns": 240946316782800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.428144+00:00",
+      "utilization": {
+        "end_ns": 240946316796300,
+        "start_ns": 240946316793000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946415481200,
+        "start_ns": 240946409914200,
+        "status": 0,
+        "value": 308007117
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946415506900,
+        "start_ns": 240946415503400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946415509000,
+        "start_ns": 240946415507900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946415497400,
+        "start_ns": 240946415485000,
+        "status": 0,
+        "value": 11538
+      },
+      "sample_end_ns": 240946415514600,
+      "sample_start_ns": 240946409882400,
+      "temperature_C": {
+        "end_ns": 240946415502800,
+        "start_ns": 240946415498500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.521854+00:00",
+      "utilization": {
+        "end_ns": 240946415512900,
+        "start_ns": 240946415509700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946520347800,
+        "start_ns": 240946519701000,
+        "status": 0,
+        "value": 308030625
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946520387600,
+        "start_ns": 240946520382100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946520392500,
+        "start_ns": 240946520389600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946520371500,
+        "start_ns": 240946520353100,
+        "status": 0,
+        "value": 11538
+      },
+      "sample_end_ns": 240946520400900,
+      "sample_start_ns": 240946519670600,
+      "temperature_C": {
+        "end_ns": 240946520380900,
+        "start_ns": 240946520373400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.631633+00:00",
+      "utilization": {
+        "end_ns": 240946520398200,
+        "start_ns": 240946520393700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946619613200,
+        "start_ns": 240946613264900,
+        "status": 0,
+        "value": 308071344
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946619646200,
+        "start_ns": 240946619642500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946619650200,
+        "start_ns": 240946619648200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946619635400,
+        "start_ns": 240946619622400,
+        "status": 0,
+        "value": 11549
+      },
+      "sample_end_ns": 240946619655300,
+      "sample_start_ns": 240946613241400,
+      "temperature_C": {
+        "end_ns": 240946619641800,
+        "start_ns": 240946619636700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.725217+00:00",
+      "utilization": {
+        "end_ns": 240946619653600,
+        "start_ns": 240946619650700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946724740700,
+        "start_ns": 240946721527200,
+        "status": 0,
+        "value": 308078463
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946724770500,
+        "start_ns": 240946724765600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946724774100,
+        "start_ns": 240946724772000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946724757300,
+        "start_ns": 240946724744100,
+        "status": 0,
+        "value": 11549
+      },
+      "sample_end_ns": 240946724780800,
+      "sample_start_ns": 240946721497500,
+      "temperature_C": {
+        "end_ns": 240946724764600,
+        "start_ns": 240946724758800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.833464+00:00",
+      "utilization": {
+        "end_ns": 240946724778800,
+        "start_ns": 240946724774900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946814709200,
+        "start_ns": 240946814086900,
+        "status": 0,
+        "value": 308101816
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946814742900,
+        "start_ns": 240946814737400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946814747500,
+        "start_ns": 240946814744400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946814726900,
+        "start_ns": 240946814713400,
+        "status": 0,
+        "value": 11549
+      },
+      "sample_end_ns": 240946814755200,
+      "sample_start_ns": 240946814061100,
+      "temperature_C": {
+        "end_ns": 240946814736200,
+        "start_ns": 240946814728800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:48.926042+00:00",
+      "utilization": {
+        "end_ns": 240946814752900,
+        "start_ns": 240946814748400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240946924061400,
+        "start_ns": 240946923506700,
+        "status": 0,
+        "value": 308160043
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240946924086800,
+        "start_ns": 240946924083400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240946924088900,
+        "start_ns": 240946924087800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240946924077200,
+        "start_ns": 240946924064800,
+        "status": 0,
+        "value": 11569
+      },
+      "sample_end_ns": 240946924094100,
+      "sample_start_ns": 240946923482700,
+      "temperature_C": {
+        "end_ns": 240946924082700,
+        "start_ns": 240946924078200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.035475+00:00",
+      "utilization": {
+        "end_ns": 240946924092800,
+        "start_ns": 240946924089500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947019833400,
+        "start_ns": 240947015923800,
+        "status": 0,
+        "value": 308197544
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947019892500,
+        "start_ns": 240947019885900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947019897700,
+        "start_ns": 240947019894500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947019866600,
+        "start_ns": 240947019840300,
+        "status": 0,
+        "value": 11569
+      },
+      "sample_end_ns": 240947019907700,
+      "sample_start_ns": 240947015892800,
+      "temperature_C": {
+        "end_ns": 240947019877000,
+        "start_ns": 240947019868600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.127857+00:00",
+      "utilization": {
+        "end_ns": 240947019904700,
+        "start_ns": 240947019899000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947110410800,
+        "start_ns": 240947109873100,
+        "status": 0,
+        "value": 308222101
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947110441900,
+        "start_ns": 240947110437400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947110445300,
+        "start_ns": 240947110443200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947110428700,
+        "start_ns": 240947110414700,
+        "status": 0,
+        "value": 11384
+      },
+      "sample_end_ns": 240947110451600,
+      "sample_start_ns": 240947109842700,
+      "temperature_C": {
+        "end_ns": 240947110436400,
+        "start_ns": 240947110430200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.221787+00:00",
+      "utilization": {
+        "end_ns": 240947110449400,
+        "start_ns": 240947110446000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947217617600,
+        "start_ns": 240947216998700,
+        "status": 0,
+        "value": 308289889
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947217655600,
+        "start_ns": 240947217649600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947217660500,
+        "start_ns": 240947217657400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947217638100,
+        "start_ns": 240947217621700,
+        "status": 0,
+        "value": 11384
+      },
+      "sample_end_ns": 240947217668500,
+      "sample_start_ns": 240947216964500,
+      "temperature_C": {
+        "end_ns": 240947217648100,
+        "start_ns": 240947217640100,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.328930+00:00",
+      "utilization": {
+        "end_ns": 240947217666100,
+        "start_ns": 240947217661500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947310777700,
+        "start_ns": 240947310179600,
+        "status": 0,
+        "value": 308349333
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947310813700,
+        "start_ns": 240947310808000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947310818300,
+        "start_ns": 240947310815300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947310796600,
+        "start_ns": 240947310781900,
+        "status": 0,
+        "value": 11384
+      },
+      "sample_end_ns": 240947310831900,
+      "sample_start_ns": 240947310155300,
+      "temperature_C": {
+        "end_ns": 240947310806800,
+        "start_ns": 240947310798800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.422121+00:00",
+      "utilization": {
+        "end_ns": 240947310829700,
+        "start_ns": 240947310825000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947423148300,
+        "start_ns": 240947419732700,
+        "status": 0,
+        "value": 308385889
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947423187200,
+        "start_ns": 240947423183200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947423189700,
+        "start_ns": 240947423188200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947423176200,
+        "start_ns": 240947423154300,
+        "status": 0,
+        "value": 11535
+      },
+      "sample_end_ns": 240947423194700,
+      "sample_start_ns": 240947419702800,
+      "temperature_C": {
+        "end_ns": 240947423182500,
+        "start_ns": 240947423177400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.531668+00:00",
+      "utilization": {
+        "end_ns": 240947423193100,
+        "start_ns": 240947423190200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947513661600,
+        "start_ns": 240947513120800,
+        "status": 0,
+        "value": 308409163
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947513686900,
+        "start_ns": 240947513683400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947513689200,
+        "start_ns": 240947513687900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947513676700,
+        "start_ns": 240947513668000,
+        "status": 0,
+        "value": 11535
+      },
+      "sample_end_ns": 240947513694600,
+      "sample_start_ns": 240947513086600,
+      "temperature_C": {
+        "end_ns": 240947513682700,
+        "start_ns": 240947513677800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.625026+00:00",
+      "utilization": {
+        "end_ns": 240947513693000,
+        "start_ns": 240947513689700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947624131500,
+        "start_ns": 240947623453000,
+        "status": 0,
+        "value": 308466016
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947624169300,
+        "start_ns": 240947624163600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947624173600,
+        "start_ns": 240947624170800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947624153200,
+        "start_ns": 240947624136900,
+        "status": 0,
+        "value": 11575
+      },
+      "sample_end_ns": 240947624181300,
+      "sample_start_ns": 240947623420800,
+      "temperature_C": {
+        "end_ns": 240947624162400,
+        "start_ns": 240947624155000,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.735382+00:00",
+      "utilization": {
+        "end_ns": 240947624178800,
+        "start_ns": 240947624174500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947721877900,
+        "start_ns": 240947717496000,
+        "status": 0,
+        "value": 308495949
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947721902100,
+        "start_ns": 240947721898800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947721904400,
+        "start_ns": 240947721903100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947721892000,
+        "start_ns": 240947721881800,
+        "status": 0,
+        "value": 11575
+      },
+      "sample_end_ns": 240947721909200,
+      "sample_start_ns": 240947717472500,
+      "temperature_C": {
+        "end_ns": 240947721898000,
+        "start_ns": 240947721893200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.829459+00:00",
+      "utilization": {
+        "end_ns": 240947721907800,
+        "start_ns": 240947721904900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947817305500,
+        "start_ns": 240947812645500,
+        "status": 0,
+        "value": 308518481
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947817334100,
+        "start_ns": 240947817330000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947817336400,
+        "start_ns": 240947817335100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947817323600,
+        "start_ns": 240947817309700,
+        "status": 0,
+        "value": 11575
+      },
+      "sample_end_ns": 240947817342400,
+      "sample_start_ns": 240947812614800,
+      "temperature_C": {
+        "end_ns": 240947817329300,
+        "start_ns": 240947817324600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:49.924589+00:00",
+      "utilization": {
+        "end_ns": 240947817340100,
+        "start_ns": 240947817337000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240947922505800,
+        "start_ns": 240947920747500,
+        "status": 0,
+        "value": 308524942
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240947922541900,
+        "start_ns": 240947922536300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240947922551400,
+        "start_ns": 240947922548300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240947922525500,
+        "start_ns": 240947922510400,
+        "status": 0,
+        "value": 11538
+      },
+      "sample_end_ns": 240947922559900,
+      "sample_start_ns": 240947920716700,
+      "temperature_C": {
+        "end_ns": 240947922534800,
+        "start_ns": 240947922527300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.032687+00:00",
+      "utilization": {
+        "end_ns": 240947922557500,
+        "start_ns": 240947922552500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948014067100,
+        "start_ns": 240948013523100,
+        "status": 0,
+        "value": 308546680
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948014092800,
+        "start_ns": 240948014088800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948014095300,
+        "start_ns": 240948014093900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948014082100,
+        "start_ns": 240948014070500,
+        "status": 0,
+        "value": 11538
+      },
+      "sample_end_ns": 240948014105800,
+      "sample_start_ns": 240948013498400,
+      "temperature_C": {
+        "end_ns": 240948014088100,
+        "start_ns": 240948014083200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.125433+00:00",
+      "utilization": {
+        "end_ns": 240948014099600,
+        "start_ns": 240948014095900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948122816100,
+        "start_ns": 240948122264500,
+        "status": 0,
+        "value": 308604806
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948122853200,
+        "start_ns": 240948122847300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948122858000,
+        "start_ns": 240948122854800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948122835400,
+        "start_ns": 240948122821000,
+        "status": 0,
+        "value": 11522
+      },
+      "sample_end_ns": 240948122866500,
+      "sample_start_ns": 240948122232200,
+      "temperature_C": {
+        "end_ns": 240948122845900,
+        "start_ns": 240948122837400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.234195+00:00",
+      "utilization": {
+        "end_ns": 240948122864000,
+        "start_ns": 240948122859100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948222607100,
+        "start_ns": 240948216370900,
+        "status": 0,
+        "value": 308627357
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948222623700,
+        "start_ns": 240948222620900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948222625700,
+        "start_ns": 240948222624500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948222615600,
+        "start_ns": 240948222609300,
+        "status": 0,
+        "value": 11522
+      },
+      "sample_end_ns": 240948222629600,
+      "sample_start_ns": 240948216345500,
+      "temperature_C": {
+        "end_ns": 240948222620300,
+        "start_ns": 240948222616500,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.328313+00:00",
+      "utilization": {
+        "end_ns": 240948222628600,
+        "start_ns": 240948222626200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948309827000,
+        "start_ns": 240948309203100,
+        "status": 0,
+        "value": 308649828
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948309849600,
+        "start_ns": 240948309846100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948309851700,
+        "start_ns": 240948309850500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948309840500,
+        "start_ns": 240948309829900,
+        "status": 0,
+        "value": 11522
+      },
+      "sample_end_ns": 240948309856400,
+      "sample_start_ns": 240948309169400,
+      "temperature_C": {
+        "end_ns": 240948309845600,
+        "start_ns": 240948309841400,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.421125+00:00",
+      "utilization": {
+        "end_ns": 240948309855200,
+        "start_ns": 240948309852300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948419331200,
+        "start_ns": 240948418716800,
+        "status": 0,
+        "value": 308711255
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948419375100,
+        "start_ns": 240948419369400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948419379600,
+        "start_ns": 240948419376700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948419358800,
+        "start_ns": 240948419344000,
+        "status": 0,
+        "value": 11417
+      },
+      "sample_end_ns": 240948419388500,
+      "sample_start_ns": 240948418690000,
+      "temperature_C": {
+        "end_ns": 240948419368300,
+        "start_ns": 240948419360800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.530669+00:00",
+      "utilization": {
+        "end_ns": 240948419385900,
+        "start_ns": 240948419380600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948516720600,
+        "start_ns": 240948511670600,
+        "status": 0,
+        "value": 308739977
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948516737200,
+        "start_ns": 240948516734600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948516739200,
+        "start_ns": 240948516738100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948516729300,
+        "start_ns": 240948516722700,
+        "status": 0,
+        "value": 11417
+      },
+      "sample_end_ns": 240948516742800,
+      "sample_start_ns": 240948511653300,
+      "temperature_C": {
+        "end_ns": 240948516734000,
+        "start_ns": 240948516730200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.623639+00:00",
+      "utilization": {
+        "end_ns": 240948516741800,
+        "start_ns": 240948516739600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948626176500,
+        "start_ns": 240948621259400,
+        "status": 0,
+        "value": 308760734
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948626263500,
+        "start_ns": 240948626259400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948626265600,
+        "start_ns": 240948626264400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948626207800,
+        "start_ns": 240948626183600,
+        "status": 0,
+        "value": 11655
+      },
+      "sample_end_ns": 240948626270100,
+      "sample_start_ns": 240948621227500,
+      "temperature_C": {
+        "end_ns": 240948626213300,
+        "start_ns": 240948626208900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.733180+00:00",
+      "utilization": {
+        "end_ns": 240948626268800,
+        "start_ns": 240948626266300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948714243900,
+        "start_ns": 240948713620000,
+        "status": 0,
+        "value": 308781838
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948714281200,
+        "start_ns": 240948714275000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948714294300,
+        "start_ns": 240948714290500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948714263000,
+        "start_ns": 240948714248300,
+        "status": 0,
+        "value": 11655
+      },
+      "sample_end_ns": 240948714306500,
+      "sample_start_ns": 240948713594800,
+      "temperature_C": {
+        "end_ns": 240948714273400,
+        "start_ns": 240948714264900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.825562+00:00",
+      "utilization": {
+        "end_ns": 240948714303500,
+        "start_ns": 240948714295500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948822408200,
+        "start_ns": 240948821868400,
+        "status": 0,
+        "value": 308826852
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948822430400,
+        "start_ns": 240948822427200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948822435900,
+        "start_ns": 240948822434500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948822421400,
+        "start_ns": 240948822411500,
+        "status": 0,
+        "value": 11655
+      },
+      "sample_end_ns": 240948822440800,
+      "sample_start_ns": 240948821845600,
+      "temperature_C": {
+        "end_ns": 240948822426500,
+        "start_ns": 240948822422200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:50.933802+00:00",
+      "utilization": {
+        "end_ns": 240948822439300,
+        "start_ns": 240948822436500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240948920795300,
+        "start_ns": 240948916375800,
+        "status": 0,
+        "value": 308853349
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240948920838000,
+        "start_ns": 240948920834300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240948920840100,
+        "start_ns": 240948920838900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240948920827600,
+        "start_ns": 240948920803700,
+        "status": 0,
+        "value": 11620
+      },
+      "sample_end_ns": 240948920845500,
+      "sample_start_ns": 240948916343600,
+      "temperature_C": {
+        "end_ns": 240948920833600,
+        "start_ns": 240948920828900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.028299+00:00",
+      "utilization": {
+        "end_ns": 240948920843800,
+        "start_ns": 240948920840700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949015116400,
+        "start_ns": 240949010342300,
+        "status": 0,
+        "value": 308874560
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949015157400,
+        "start_ns": 240949015152900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949015160900,
+        "start_ns": 240949015158800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949015144600,
+        "start_ns": 240949015121800,
+        "status": 0,
+        "value": 11620
+      },
+      "sample_end_ns": 240949015167900,
+      "sample_start_ns": 240949010317000,
+      "temperature_C": {
+        "end_ns": 240949015152000,
+        "start_ns": 240949015146100,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.122288+00:00",
+      "utilization": {
+        "end_ns": 240949015165900,
+        "start_ns": 240949015161700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949120777700,
+        "start_ns": 240949120164600,
+        "status": 0,
+        "value": 308880611
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949120813900,
+        "start_ns": 240949120808000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949120818300,
+        "start_ns": 240949120815300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949120797700,
+        "start_ns": 240949120782500,
+        "status": 0,
+        "value": 11532
+      },
+      "sample_end_ns": 240949120826300,
+      "sample_start_ns": 240949120133300,
+      "temperature_C": {
+        "end_ns": 240949120807000,
+        "start_ns": 240949120799700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.232093+00:00",
+      "utilization": {
+        "end_ns": 240949120824200,
+        "start_ns": 240949120819300,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949220182500,
+        "start_ns": 240949213832000,
+        "status": 0,
+        "value": 308902249
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949220213100,
+        "start_ns": 240949220209000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949220215300,
+        "start_ns": 240949220214000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949220202300,
+        "start_ns": 240949220186200,
+        "status": 0,
+        "value": 11532
+      },
+      "sample_end_ns": 240949220220900,
+      "sample_start_ns": 240949213808000,
+      "temperature_C": {
+        "end_ns": 240949220208500,
+        "start_ns": 240949220203600,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.325775+00:00",
+      "utilization": {
+        "end_ns": 240949220219100,
+        "start_ns": 240949220215900,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949308977500,
+        "start_ns": 240949308342300,
+        "status": 0,
+        "value": 308923012
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949309021200,
+        "start_ns": 240949309015400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949309025600,
+        "start_ns": 240949309022900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949309004700,
+        "start_ns": 240949308987400,
+        "status": 0,
+        "value": 11532
+      },
+      "sample_end_ns": 240949309034100,
+      "sample_start_ns": 240949308312100,
+      "temperature_C": {
+        "end_ns": 240949309014300,
+        "start_ns": 240949309006700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.419952+00:00",
+      "utilization": {
+        "end_ns": 240949309031800,
+        "start_ns": 240949309026500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949417025700,
+        "start_ns": 240949416427000,
+        "status": 0,
+        "value": 308972420
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949417054200,
+        "start_ns": 240949417049200,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949417057600,
+        "start_ns": 240949417055400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949417040800,
+        "start_ns": 240949417029800,
+        "status": 0,
+        "value": 11566
+      },
+      "sample_end_ns": 240949417069200,
+      "sample_start_ns": 240949416399800,
+      "temperature_C": {
+        "end_ns": 240949417048500,
+        "start_ns": 240949417042200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.528383+00:00",
+      "utilization": {
+        "end_ns": 240949417067100,
+        "start_ns": 240949417058400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949509972400,
+        "start_ns": 240949509406600,
+        "status": 0,
+        "value": 309015690
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949509993400,
+        "start_ns": 240949509989800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949509995500,
+        "start_ns": 240949509994300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949509983700,
+        "start_ns": 240949509975000,
+        "status": 0,
+        "value": 11566
+      },
+      "sample_end_ns": 240949510000700,
+      "sample_start_ns": 240949509384300,
+      "temperature_C": {
+        "end_ns": 240949509989300,
+        "start_ns": 240949509984700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.621355+00:00",
+      "utilization": {
+        "end_ns": 240949509999200,
+        "start_ns": 240949509996100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949618792100,
+        "start_ns": 240949617807900,
+        "status": 0,
+        "value": 309067796
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949618831700,
+        "start_ns": 240949618825800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949618836600,
+        "start_ns": 240949618833500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949618815300,
+        "start_ns": 240949618797100,
+        "status": 0,
+        "value": 11616
+      },
+      "sample_end_ns": 240949618844800,
+      "sample_start_ns": 240949617779500,
+      "temperature_C": {
+        "end_ns": 240949618824700,
+        "start_ns": 240949618817100,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.729738+00:00",
+      "utilization": {
+        "end_ns": 240949618842300,
+        "start_ns": 240949618837600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949711919300,
+        "start_ns": 240949711319600,
+        "status": 0,
+        "value": 309087442
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949711936500,
+        "start_ns": 240949711933700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949711938700,
+        "start_ns": 240949711937200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949711928300,
+        "start_ns": 240949711921600,
+        "status": 0,
+        "value": 11616
+      },
+      "sample_end_ns": 240949711946400,
+      "sample_start_ns": 240949711302300,
+      "temperature_C": {
+        "end_ns": 240949711933100,
+        "start_ns": 240949711929100,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.823303+00:00",
+      "utilization": {
+        "end_ns": 240949711941700,
+        "start_ns": 240949711939200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949827789400,
+        "start_ns": 240949820977500,
+        "status": 0,
+        "value": 309144481
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949827815500,
+        "start_ns": 240949827812300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949827817700,
+        "start_ns": 240949827816400,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949827806100,
+        "start_ns": 240949827793200,
+        "status": 0,
+        "value": 11616
+      },
+      "sample_end_ns": 240949827822400,
+      "sample_start_ns": 240949820945500,
+      "temperature_C": {
+        "end_ns": 240949827811600,
+        "start_ns": 240949827807300,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:51.932871+00:00",
+      "utilization": {
+        "end_ns": 240949827821200,
+        "start_ns": 240949827818400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240949915218000,
+        "start_ns": 240949914556600,
+        "status": 0,
+        "value": 309163957
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240949915259400,
+        "start_ns": 240949915255000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240949915262800,
+        "start_ns": 240949915260800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240949915245400,
+        "start_ns": 240949915226000,
+        "status": 0,
+        "value": 11582
+      },
+      "sample_end_ns": 240949915269800,
+      "sample_start_ns": 240949914529700,
+      "temperature_C": {
+        "end_ns": 240949915253600,
+        "start_ns": 240949915247200,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.026497+00:00",
+      "utilization": {
+        "end_ns": 240949915267600,
+        "start_ns": 240949915263500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950009536300,
+        "start_ns": 240950008955800,
+        "status": 0,
+        "value": 309203914
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950009560500,
+        "start_ns": 240950009555900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950009562900,
+        "start_ns": 240950009561700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950009548700,
+        "start_ns": 240950009539900,
+        "status": 0,
+        "value": 11582
+      },
+      "sample_end_ns": 240950009569400,
+      "sample_start_ns": 240950008915000,
+      "temperature_C": {
+        "end_ns": 240950009555200,
+        "start_ns": 240950009550000,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.120869+00:00",
+      "utilization": {
+        "end_ns": 240950009567400,
+        "start_ns": 240950009563500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950118198400,
+        "start_ns": 240950117623700,
+        "status": 0,
+        "value": 309243640
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950118216100,
+        "start_ns": 240950118213100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950118218300,
+        "start_ns": 240950118217200,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950118208100,
+        "start_ns": 240950118200900,
+        "status": 0,
+        "value": 11577
+      },
+      "sample_end_ns": 240950118226300,
+      "sample_start_ns": 240950117577600,
+      "temperature_C": {
+        "end_ns": 240950118212600,
+        "start_ns": 240950118208900,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.229525+00:00",
+      "utilization": {
+        "end_ns": 240950118221300,
+        "start_ns": 240950118218800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950212192500,
+        "start_ns": 240950211402000,
+        "status": 0,
+        "value": 309280600
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950212215700,
+        "start_ns": 240950212212400,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950212217900,
+        "start_ns": 240950212216600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950212202400,
+        "start_ns": 240950212195100,
+        "status": 0,
+        "value": 11577
+      },
+      "sample_end_ns": 240950212222400,
+      "sample_start_ns": 240950211378800,
+      "temperature_C": {
+        "end_ns": 240950212211700,
+        "start_ns": 240950212207300,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.323333+00:00",
+      "utilization": {
+        "end_ns": 240950212221100,
+        "start_ns": 240950212218400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950325359200,
+        "start_ns": 240950320687600,
+        "status": 0,
+        "value": 309300522
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950325384500,
+        "start_ns": 240950325380700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950325386700,
+        "start_ns": 240950325385300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950325375200,
+        "start_ns": 240950325363300,
+        "status": 0,
+        "value": 11577
+      },
+      "sample_end_ns": 240950325390100,
+      "sample_start_ns": 240950320662000,
+      "temperature_C": {
+        "end_ns": 240950325380100,
+        "start_ns": 240950325376100,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.432643+00:00",
+      "utilization": {
+        "end_ns": 240950325389200,
+        "start_ns": 240950325387100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950414182200,
+        "start_ns": 240950413556500,
+        "status": 0,
+        "value": 309305860
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950414220500,
+        "start_ns": 240950414214300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950414226800,
+        "start_ns": 240950414222900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950414201500,
+        "start_ns": 240950414186700,
+        "status": 0,
+        "value": 11574
+      },
+      "sample_end_ns": 240950414235300,
+      "sample_start_ns": 240950413527500,
+      "temperature_C": {
+        "end_ns": 240950414212700,
+        "start_ns": 240950414203500,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.525493+00:00",
+      "utilization": {
+        "end_ns": 240950414232600,
+        "start_ns": 240950414228000,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950510594500,
+        "start_ns": 240950508462200,
+        "status": 0,
+        "value": 309334637
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950510628800,
+        "start_ns": 240950510625100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950510631200,
+        "start_ns": 240950510629900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950510619300,
+        "start_ns": 240950510602100,
+        "status": 0,
+        "value": 11574
+      },
+      "sample_end_ns": 240950510636100,
+      "sample_start_ns": 240950508432000,
+      "temperature_C": {
+        "end_ns": 240950510624500,
+        "start_ns": 240950510620400,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:52.619688+00:00",
+      "utilization": {
+        "end_ns": 240950510634700,
+        "start_ns": 240950510631800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950618181800,
+        "start_ns": 240950617583200,
+        "status": 0,
+        "value": 309353375
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950618215900,
+        "start_ns": 240950618210700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950618226500,
+        "start_ns": 240950618223800,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950618200200,
+        "start_ns": 240950618186100,
+        "status": 0,
+        "value": 11588
+      },
+      "sample_end_ns": 240950618236000,
+      "sample_start_ns": 240950617555100,
+      "temperature_C": {
+        "end_ns": 240950618209400,
+        "start_ns": 240950618202200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:52.729453+00:00",
+      "utilization": {
+        "end_ns": 240950618232000,
+        "start_ns": 240950618227400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950710741400,
+        "start_ns": 240950710163100,
+        "status": 0,
+        "value": 309393676
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950710763200,
+        "start_ns": 240950710760000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950710765300,
+        "start_ns": 240950710764100,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950710753800,
+        "start_ns": 240950710744800,
+        "status": 0,
+        "value": 11588
+      },
+      "sample_end_ns": 240950710770000,
+      "sample_start_ns": 240950710140000,
+      "temperature_C": {
+        "end_ns": 240950710759300,
+        "start_ns": 240950710754800,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:52.822118+00:00",
+      "utilization": {
+        "end_ns": 240950710768500,
+        "start_ns": 240950710765700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950821018700,
+        "start_ns": 240950820444300,
+        "status": 0,
+        "value": 309441781
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950821040800,
+        "start_ns": 240950821037600,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950821043000,
+        "start_ns": 240950821041700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950821031100,
+        "start_ns": 240950821021800,
+        "status": 0,
+        "value": 11588
+      },
+      "sample_end_ns": 240950821047900,
+      "sample_start_ns": 240950820420400,
+      "temperature_C": {
+        "end_ns": 240950821036800,
+        "start_ns": 240950821032200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:52.932383+00:00",
+      "utilization": {
+        "end_ns": 240950821046400,
+        "start_ns": 240950821043500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240950918290100,
+        "start_ns": 240950914106900,
+        "status": 0,
+        "value": 309463639
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240950918340600,
+        "start_ns": 240950918336700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240950918342800,
+        "start_ns": 240950918341700,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240950918329500,
+        "start_ns": 240950918298400,
+        "status": 0,
+        "value": 11521
+      },
+      "sample_end_ns": 240950918348100,
+      "sample_start_ns": 240950914078800,
+      "temperature_C": {
+        "end_ns": 240950918335900,
+        "start_ns": 240950918330700,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:53.026044+00:00",
+      "utilization": {
+        "end_ns": 240950918346300,
+        "start_ns": 240950918343400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951027393300,
+        "start_ns": 240951022594900,
+        "status": 0,
+        "value": 309483677
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951027416700,
+        "start_ns": 240951027413000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951027418900,
+        "start_ns": 240951027417600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951027406900,
+        "start_ns": 240951027396600,
+        "status": 0,
+        "value": 11521
+      },
+      "sample_end_ns": 240951027424000,
+      "sample_start_ns": 240951022572200,
+      "temperature_C": {
+        "end_ns": 240951027412400,
+        "start_ns": 240951027407900,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:53.134540+00:00",
+      "utilization": {
+        "end_ns": 240951027422400,
+        "start_ns": 240951027419500,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951117273800,
+        "start_ns": 240951116703300,
+        "status": 0,
+        "value": 309502813
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951117306800,
+        "start_ns": 240951117302100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951117310100,
+        "start_ns": 240951117308000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951117289100,
+        "start_ns": 240951117277900,
+        "status": 0,
+        "value": 11542
+      },
+      "sample_end_ns": 240951117317300,
+      "sample_start_ns": 240951116668900,
+      "temperature_C": {
+        "end_ns": 240951117301300,
+        "start_ns": 240951117295400,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.228624+00:00",
+      "utilization": {
+        "end_ns": 240951117315200,
+        "start_ns": 240951117311100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951210802700,
+        "start_ns": 240951210224600,
+        "status": 0,
+        "value": 309546670
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951210835200,
+        "start_ns": 240951210830100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951210839800,
+        "start_ns": 240951210836900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951210820400,
+        "start_ns": 240951210807000,
+        "status": 0,
+        "value": 11542
+      },
+      "sample_end_ns": 240951210847600,
+      "sample_start_ns": 240951210200500,
+      "temperature_C": {
+        "end_ns": 240951210829000,
+        "start_ns": 240951210822200,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.322178+00:00",
+      "utilization": {
+        "end_ns": 240951210845100,
+        "start_ns": 240951210840700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951319607900,
+        "start_ns": 240951319029900,
+        "status": 0,
+        "value": 309573629
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951319641300,
+        "start_ns": 240951319635800,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951319646200,
+        "start_ns": 240951319643000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951319626000,
+        "start_ns": 240951319612000,
+        "status": 0,
+        "value": 11542
+      },
+      "sample_end_ns": 240951319653700,
+      "sample_start_ns": 240951319004500,
+      "temperature_C": {
+        "end_ns": 240951319634600,
+        "start_ns": 240951319627700,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.430977+00:00",
+      "utilization": {
+        "end_ns": 240951319651800,
+        "start_ns": 240951319647100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951416722700,
+        "start_ns": 240951412108200,
+        "status": 0,
+        "value": 309599712
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951416740600,
+        "start_ns": 240951416737700,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951416742900,
+        "start_ns": 240951416741600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951416732600,
+        "start_ns": 240951416725100,
+        "status": 0,
+        "value": 11636
+      },
+      "sample_end_ns": 240951416747300,
+      "sample_start_ns": 240951412080600,
+      "temperature_C": {
+        "end_ns": 240951416737200,
+        "start_ns": 240951416733300,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.524045+00:00",
+      "utilization": {
+        "end_ns": 240951416746100,
+        "start_ns": 240951416743400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951522466300,
+        "start_ns": 240951521745500,
+        "status": 0,
+        "value": 309617475
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951522513100,
+        "start_ns": 240951522505500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951522518200,
+        "start_ns": 240951522515300,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951522492000,
+        "start_ns": 240951522472900,
+        "status": 0,
+        "value": 11636
+      },
+      "sample_end_ns": 240951522528600,
+      "sample_start_ns": 240951521696400,
+      "temperature_C": {
+        "end_ns": 240951522504300,
+        "start_ns": 240951522494400,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.633497+00:00",
+      "utilization": {
+        "end_ns": 240951522525100,
+        "start_ns": 240951522519400,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951616721300,
+        "start_ns": 240951614505300,
+        "status": 0,
+        "value": 309649749
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951616745100,
+        "start_ns": 240951616742300,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951616747400,
+        "start_ns": 240951616746000,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951616732200,
+        "start_ns": 240951616724100,
+        "status": 0,
+        "value": 11591
+      },
+      "sample_end_ns": 240951616752000,
+      "sample_start_ns": 240951614487300,
+      "temperature_C": {
+        "end_ns": 240951616741600,
+        "start_ns": 240951616737700,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.726474+00:00",
+      "utilization": {
+        "end_ns": 240951616750500,
+        "start_ns": 240951616748100,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951723086900,
+        "start_ns": 240951722527100,
+        "status": 0,
+        "value": 309668254
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951723116700,
+        "start_ns": 240951723112500,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951723120000,
+        "start_ns": 240951723117900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951723103600,
+        "start_ns": 240951723090700,
+        "status": 0,
+        "value": 11591
+      },
+      "sample_end_ns": 240951723126400,
+      "sample_start_ns": 240951722504900,
+      "temperature_C": {
+        "end_ns": 240951723111500,
+        "start_ns": 240951723105300,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.834477+00:00",
+      "utilization": {
+        "end_ns": 240951723124300,
+        "start_ns": 240951723120800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951819449900,
+        "start_ns": 240951815793400,
+        "status": 0,
+        "value": 309695751
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951819485600,
+        "start_ns": 240951819482000,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951819488000,
+        "start_ns": 240951819486600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951819476100,
+        "start_ns": 240951819456200,
+        "status": 0,
+        "value": 11591
+      },
+      "sample_end_ns": 240951819492800,
+      "sample_start_ns": 240951815751600,
+      "temperature_C": {
+        "end_ns": 240951819481200,
+        "start_ns": 240951819477200,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:53.927709+00:00",
+      "utilization": {
+        "end_ns": 240951819491300,
+        "start_ns": 240951819488600,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240951911039000,
+        "start_ns": 240951910455500,
+        "status": 0,
+        "value": 309714429
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240951911063600,
+        "start_ns": 240951911060100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240951911066100,
+        "start_ns": 240951911064600,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240951911053600,
+        "start_ns": 240951911042300,
+        "status": 0,
+        "value": 11583
+      },
+      "sample_end_ns": 240951911071600,
+      "sample_start_ns": 240951910432900,
+      "temperature_C": {
+        "end_ns": 240951911059400,
+        "start_ns": 240951911054600,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:54.022412+00:00",
+      "utilization": {
+        "end_ns": 240951911070100,
+        "start_ns": 240951911066700,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240952021621600,
+        "start_ns": 240952020988900,
+        "status": 0,
+        "value": 309766055
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240952021664100,
+        "start_ns": 240952021657900,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240952021668700,
+        "start_ns": 240952021665900,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240952021642100,
+        "start_ns": 240952021626600,
+        "status": 0,
+        "value": 11583
+      },
+      "sample_end_ns": 240952021677100,
+      "sample_start_ns": 240952020958900,
+      "temperature_C": {
+        "end_ns": 240952021651700,
+        "start_ns": 240952021644100,
+        "status": 0,
+        "value": 36
+      },
+      "utc": "2026-12-11T19:49:54.132935+00:00",
+      "utilization": {
+        "end_ns": 240952021675000,
+        "start_ns": 240952021669800,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    },
+    {
+      "energy_mJ": {
+        "end_ns": 240952109029400,
+        "start_ns": 240952108460400,
+        "status": 0,
+        "value": 309793573
+      },
+      "graphics_clock_MHz": {
+        "end_ns": 240952109050300,
+        "start_ns": 240952109047100,
+        "status": 0,
+        "value": 1605
+      },
+      "memory_clock_MHz": {
+        "end_ns": 240952109052700,
+        "start_ns": 240952109051500,
+        "status": 0,
+        "value": 9001
+      },
+      "power_mW": {
+        "end_ns": 240952109041500,
+        "start_ns": 240952109032500,
+        "status": 0,
+        "value": 11536
+      },
+      "sample_end_ns": 240952109057600,
+      "sample_start_ns": 240952108431700,
+      "temperature_C": {
+        "end_ns": 240952109046400,
+        "start_ns": 240952109042200,
+        "status": 0,
+        "value": 35
+      },
+      "utc": "2026-12-11T19:49:54.220296+00:00",
+      "utilization": {
+        "end_ns": 240952109056100,
+        "start_ns": 240952109053200,
+        "status": 0,
+        "value": {
+          "gpu": 0,
+          "memory": 0
+        }
+      }
+    }
+  ]
+}

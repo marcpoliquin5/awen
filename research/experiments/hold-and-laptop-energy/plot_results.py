@@ -32,9 +32,9 @@ def heater(folder):
 def laptop(folder):
     result = json.loads((folder / "results.json").read_text())
     from protocol import CONDITIONS
-    groups = [(CONDITIONS[:9], "gross_J_per_MAC", "Gross GPU-device J/MAC"),
-              (CONDITIONS[9:11], "gross_J_per_input_position", "Gross GPU-device J/input-position"),
-              (CONDITIONS[11:], "gross_J_per_new_token", "Gross GPU-device J/new-token")]
+    groups = [(CONDITIONS[:9], "gross_J_per_MAC", "NVML counter J/MAC"),
+              (CONDITIONS[9:11], "gross_J_per_input_position", "NVML counter J/input-position"),
+              (CONDITIONS[11:], "gross_J_per_new_token", "NVML counter J/new-token")]
     fig, axes = plt.subplots(1, 3, figsize=(14, 5), layout="constrained", gridspec_kw={"width_ratios": [3, 1.3, 1]})
     for ax, (conditions, metric, label) in zip(axes, groups):
         for i, condition in enumerate(conditions):
@@ -45,7 +45,7 @@ def laptop(folder):
         ax.set_ylabel(label)
         ax.set_yscale("log")
         ax.grid(axis="y", alpha=.2)
-    fig.suptitle("E-045: resident GEMMs / fixture forward / greedy decoding\nThree time windows per condition; black marks = means; sensor calibration error unknown", fontsize=11)
+    fig.suptitle("E-045: cumulative-counter readouts; absolute energy UNVALIDATED\nCounter and power telemetry disagree, especially early windows; all data retained\nThree time windows per condition; black marks = means; no independent calibration", fontsize=10)
     fig.savefig(folder / "gpu-device-energy.png", dpi=160)
     plt.close(fig)
 
