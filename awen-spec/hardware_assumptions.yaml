@@ -23,7 +23,7 @@ sources:
     citation: "S. Hua et al., An integrated large-scale photonic accelerator with ultralow latency, Nature 640, 361-367 (2025)"
     doi: 10.1038/s41586-025-08786-6
     type: measured
-    note: "Lightelligence PACE, 64x64 incoherent MAC, 65-nm silicon photonics + 28-nm CMOS EIC"
+    note: "Lightelligence PACE, 64x64 incoherent MAC, 65-nm silicon photonics + 28-nm CMOS EIC. Supplementary Information Section A (Europe PMC PMC11981923, read 2026-12-11): the threshold-tunable readout comparator is adjustable with 8-bit precision and 'can also operate as an 8-bit analog-to-digital converter (ADC) at a lower speed'; the vector modulators run at 1 GHz with 1-bit resolution."
   wang2018:
     citation: "C. Wang et al., Integrated lithium niobate electro-optic modulators operating at CMOS-compatible voltages, Nature 562, 101-104 (2018)"
     doi: 10.1038/s41586-018-0551-y
@@ -183,6 +183,16 @@ sources:
     doi: 10.1063/1.5144121
     type: measured
     note: "checked 2026-12-11 on Crossref; Section II.A 'Device description' of the authors' full text (read by an AWEN research agent; the publisher page blocks automated reading): silicon add-drop microring weight bank, 220 nm SOI, radii 8.0-8.3 µm, 200 nm gap, Q about 6000, not labelled loaded or intrinsic; p. 7: bus power above 0 dBm can trigger silicon nonlinearity."
+  byrd2017:
+    citation: "M. J. Byrd, E. Timurdogan, Z. Su, C. V. Poulton, N. M. Fahrenkopf, G. Leake et al., Mode-evolution-based coupler for high saturation power Ge-on-Si photodetectors, Optics Letters 42(4), 851 (2017)"
+    doi: 10.1364/OL.42.000851
+    type: measured
+    note: "checked 2026-12-11 on Crossref; full text (authors' copy, read by an AWEN research agent): 1.5 µm x 12 µm Ge-on-Si detector at 1550 nm, -1 V; the butt-coupled detector saturates above 6 mW input; at 28 mW input the mode-evolution coupler gives 15.5 mA versus 9.1 mA butt-coupled. DC photocurrent saturation, not a damage threshold."
+  dinu2003:
+    citation: "M. Dinu, F. Quochi, H. Garcia, Third-order nonlinearities in silicon at telecom wavelengths, Applied Physics Letters 82(18), 2954-2956 (2003)"
+    doi: 10.1063/1.1571665
+    type: measured
+    note: "checked 2026-12-11 on Crossref; abstract: two-photon absorption coefficient of bulk silicon about 0.8 cm/GW at 1.54 µm (femtosecond Z-scan), Kerr n2 about 4e-14 cm2/W. No error bar in the abstract."
 
 parameters:
   laser:
@@ -320,11 +330,15 @@ parameters:
                    notes: "germanium detectors, around 1 A/W"}
     quantum_efficiency: {low: 0.552, typical: 0.592, high: 0.632, unit: fraction, source: chen2016, source_type: estimate,
       notes: "AWEN estimate (D-045), not a reported value: external quantum efficiency eta = R * h * c / (q * lambda) at lambda = 1550 nm (h c / (q lambda) = 0.79990 W/A, so eta = 0.79990 * R with R in A/W; CODATA exact h, c, q), applied to the chen2016 measured wafer-scale responsivity at -1 V, 1550 nm: mean 0.74 A/W, standard deviation 0.05 A/W (Section 3.1 body text, Fig. 3(c)); low/high = eta at mean ± one standard deviation (0.69 and 0.79 A/W), the same convention as dark_current; rounded to 3 decimals. Same Si-contacted Ge waveguide p-i-n detector as dark_current and bandwidth. The responsivity is referred to the received optical power (-5.8 dBm at 1550 nm in the single-device measurement); the text read does not state how the fiber-to-chip grating coupler loss was removed, so this is a detector-side efficiency, not including coupler or path loss. Not mapped into the noise contract: PhotonicNoiseContract::default() keeps quantum_efficiency 0.8 and the opt-in with_assumptions does not read this entry (no registered use). photodetector.responsivity keeps hua2025."}
+    saturation_power: {low: null, typical: 6.0, high: null, unit: mW, source: byrd2017,
+      notes: "measured DC saturation above 6 mW input for a butt-coupled Ge-on-Si detector at 1550 nm (the mode-evolution coupler reaches 15.5 mA at 28 mW). One detector; a device or link power limit needs a registered rule over fan-out and path loss (D-060)."}
     dark_current: {low: 2.0, typical: 2.4, high: 2.8, unit: nA, source: chen2016,
       notes: "measured wafer-scale dark current at -1 V: mean 2.4 nA, standard deviation 0.4 nA (Section 3.1 body text, Fig. 3(b)); low/high = mean ± one standard deviation. Si-contacted Ge waveguide p-i-n detector, 14.2 um long, 0.5 um wide, 160 nm Ge (imec platform). At -2 V: mean 3.6 nA, sd 0.8 nA (not stored). A current, not a dark-count rate: the runtime dark_count_hz defaults are not linked to it."}
     bandwidth: {low: null, typical: 67.0, high: null, unit: GHz, source: chen2016,
       notes: "measured opto-electrical 3-dB bandwidth ~67 GHz at -1 V, 1550 nm, one device on a 67 GHz VNA (Section 3.2 body text, Fig. 6(a)); the value is at the VNA range, and the paper reports beyond 67 GHz at -2 V and -3 V. Same Si-contacted Ge waveguide p-i-n detector as dark_current. Wafer-scale data on a 50 GHz VNA (Fig. 5(c)): >50 GHz at 1550 nm (-1 V, -2 V), and at 1310 nm, -1 V, mean 44 GHz with standard deviation 2.2 GHz (not stored; different wavelength). Low/high null: no wafer-scale spread at 1550 nm. A photodetector 3-dB bandwidth, not a whole-receiver (TIA, ADC) noise bandwidth; the opt-in noise contract maps it to detection_bandwidth_hz (D-042)."}
   adc:
+    pace_comparator_resolution: {low: null, typical: 8, high: null, unit: bits, source: hua2025,
+      notes: "8-bit readout of PACE: the threshold-tunable comparator, adjustable with 8-bit precision, can operate as an 8-bit ADC at a lower speed (Supplementary Information Section A); in the 1 GHz loop it makes 1-bit decisions. A design resolution of one measured system, not a measured ENOB (the system ENOB is system.pace_enob, 7.61) (D-060)."}
     # Two published designs, NOT a curve of energy per conversion vs bits: energy also depends on
     # sample rate, process node and architecture, so do not interpolate between them.
     published_designs:
@@ -423,6 +437,8 @@ parameters:
       notes: "no continuous Watt source yet; energy-per-bit points are in thermal.published_designs (zortman2012)"}
   # On-chip resonant-device thermal stabilization (heater), NOT a package TEC and NOT control-ASIC logic.
   thermal:
+    silicon_tpa_coefficient: {low: null, typical: 0.8, high: null, unit: cm/GW, source: dinu2003,
+      notes: "bulk silicon two-photon absorption coefficient about 0.8 cm/GW at 1.54 µm (abstract, Z-scan). It sets the nonlinear loss alpha_2 = beta * I that limits optical power in silicon waveguides; a power-handling limit needs a registered rule with the waveguide area and free-carrier lifetime (D-060). Not a thermal parameter; grouped here with the other bulk silicon constant."}
     silicon_thermo_optic_coefficient: {low: null, typical: 1.87e-4, high: null, unit: 1/K, source: frey2006,
       notes: "measured dn/dT of bulk silicon at 1.5 µm and 295 K (Table 4). It falls with temperature (1.19e-4 /K at 150 K), so a colder chip needs more heater power per radian. Bulk index: a waveguide's dn_eff/dT and the phase per kelvin 2 pi L (dn_eff/dT) / lambda need a registered geometry rule, so thermal_drift_per_degree is not mapped (D-056)."}
     heater_efficiency:

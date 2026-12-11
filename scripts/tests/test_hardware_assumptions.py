@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 79
+    assert len(ALL_PARAMS) == 82
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -407,3 +407,15 @@ def test_d058_pace_and_ring_values():
     lw = p["microring"]["resonance_linewidth"]
     assert lw["source_type"] == "estimate" and lw["typical"] == pytest.approx(299792458 / 1.55e-6 / 6000 / 1e9, abs=0.05)
     assert DATA["sources"]["huang2020"]["doi"] == "10.1063/1.5144121"
+
+
+
+def test_d060_adc_bits_and_power_limit_inputs():
+    p = DATA["parameters"]
+    adc = p["adc"]["pace_comparator_resolution"]
+    assert (adc["typical"], adc["unit"], adc["source"]) == (8, "bits", "hua2025")
+    assert "8-bit analog-to-digital converter" in DATA["sources"]["hua2025"]["note"]
+    assert p["photodetector"]["saturation_power"]["typical"] == 6.0
+    assert p["thermal"]["silicon_tpa_coefficient"]["typical"] == 0.8
+    assert DATA["sources"]["byrd2017"]["doi"] == "10.1364/OL.42.000851"
+    assert DATA["sources"]["dinu2003"]["doi"] == "10.1063/1.1571665"
