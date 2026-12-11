@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: three-inventions-for-orbit
+expected_outcome: |
+  ideas.md maps the dominant energy terms first, then gives 3 ideas aimed at them, each with prior art, evidence level, a decisive experiment with a kill condition, space relevance, and no unsupported savings claims; it notes the public-repo disclosure issue for patentable ideas.
