@@ -91,9 +91,11 @@ python research/experiments/three-seed-ablations/run.py --registration e043 \
   --out awen-models/results/efficiency-three-seed-cuda
 ```
 
-Use a fresh output directory for another run; the runner refuses to overwrite
-existing results. The existing loader verifies the full corpus hash. Re-render
-paired contrasts without training using
+The exact command above applies to a fresh checkout of the recorded `5fff49c`
+source commit, before result files were committed. From the published final tree,
+choose a fresh output directory: the runner refuses to overwrite existing results.
+Fetch `5fff49c` if a shallow clone lacks the historical input-reference objects. The existing loader verifies the full corpus hash. The paired renderer was added with these published reports after training. In
+the final tree, render saved contrasts without training using
 `python research/experiments/three-seed-ablations/plot_results.py <result-directory>`.
 
 [Implementation validation](../../../benchmarks/results/ablation-gpu-validation-2026-12-11/README.md):
