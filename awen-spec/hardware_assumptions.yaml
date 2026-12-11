@@ -118,6 +118,47 @@ sources:
     type: measured
     note: "checked 2026-11-09 on Crossref (Applied Optics vol 64, issue 14, page 3995, published 2025-05-06; authors Elmas, Litvin, Kohl, Nötzel) and the accepted manuscript arXiv:2606.25196v1 (HTML, read in full). 8-mode silicon MZI-mesh processor; relative phase between two input signals extracted from four output powers (Eq. 7), about 125 readings/s per channel. Sec. 2, Eq. 2: Brownian model var(phi(dt)) = sigma^2 dt. Sec. 4 and Fig. 3 caption: 35 experiments of 300 s each; simulations with sigma = 0.25 [sec]^-1/2 reproduce the measured phase distribution (discrepancy about 9%; Fig. 4 spectra about 12%). Sec. 6 and Fig. 6 caption: a separate feedback-control run (38 Hz correction, feedback off for the first 60 s) is matched with sigma = 0.15 [sec]^-1/2. The instability is attributed to air-cooling-fan airflow vibrating the input optical fibers (input path, not on-chip weights); no active temperature control of the fiber is described. Both sigma values are the authors' Brownian-model parameters matched to their measurements, not a directly reported measured statistic."
 
+  bandyopadhyay2024:
+    citation: "S. Bandyopadhyay et al., Single-chip photonic deep neural network with forward-only training, Nature Photonics 18, 1335-1343 (2024)"
+    doi: 10.1038/s41566-024-01567-z
+    type: measured
+    note: "checked 2026-12-11 on Crossref. Values read in the Methods of the preprint arXiv:2208.01623v1 (full text): insertion loss per MZI 0.22 ± 0.05 dB, fitted from photocurrent against the number of devices along each path, corresponding to 1.32 ± 0.30 dB per 6x6 coherent matrix unit (CMXU). Silicon photonics, thermo-optic MZIs, C band. The preprint may differ in detail from the published paper."
+  takahashi2023:
+    citation: "Y. Takahashi et al., Low-power and small-area 4-ch 25-Gb/s transimpedance amplifiers in 65-nm CMOS process, IEICE Electronics Express 20(18), 20230339 (2023)"
+    doi: 10.1587/elex.20.20230339
+    type: measured
+    note: "checked 2026-12-11 on Crossref and in the full text: total input-referred noise current of the TIA 2.83 µA rms (Section 4, obtained from measured output noise); 85.0 mW for four channels at a 1.0 V supply (21.25 mW per channel), 25 Gb/s NRZ. 65-nm CMOS regulated-cascode TIA, electrical test chip without a photodiode; gain and bandwidth are post-layout simulations."
+  zhang2020:
+    citation: "L. Zhang, M. Wahib, H. Zhang, S. Matsuoka, A Study of Single and Multi-device Synchronization Methods in Nvidia GPUs, IEEE IPDPS 2020, 483-493"
+    doi: 10.1109/IPDPS47924.2020.00057
+    type: measured
+    note: "checked 2026-12-11 on Crossref; Table I (read by an AWEN research agent in the full text, arXiv:2004.05371): launch overhead 1081 ns for a traditional kernel launch, 1063 ns cooperative, 1258 ns cooperative multi-device; null-kernel total latency 8888 ns. V100 (DGX-1), CUDA 10.0, warm GPU. Overhead is latency not related to kernel execution, not end-to-end launch latency."
+  neugebauer2018:
+    citation: "R. Neugebauer et al., Understanding PCIe performance for end host networking, ACM SIGCOMM 2018, 327-341"
+    doi: 10.1145/3230543.3230560
+    type: measured
+    note: "checked 2026-12-11 on Crossref; Section 5 and Fig. 6 (read by an AWEN research agent in the authors' full text): 64 B device-initiated DMA read latency minimum 520 ns, median 547 ns, maximum 947 ns over 2 million transactions (PCIe Gen3, Xeon E5, warm caches, NFP-6000 / NetFPGA devices). Not a cudaMemcpy timing."
+  reddy2020:
+    citation: "D. V. Reddy et al., Superconducting nanowire single-photon detectors with 98% system detection efficiency at 1550 nm, Optica 7(12), 1649 (2020)"
+    doi: 10.1364/OPTICA.400751
+    type: measured
+    note: "checked 2026-12-11 on Crossref; abstract: system detection efficiency 98.0 ± 0.5% at 1550 nm (single-mode fiber, attenuated CW laser). Dark count rate and jitter of this device are not in the abstract."
+  marsili2013:
+    citation: "F. Marsili et al., Detecting single infrared photons with 93% system efficiency, Nature Photonics 7, 210-214 (2013)"
+    doi: 10.1038/nphoton.2013.13
+    type: measured
+    note: "checked 2026-12-11 on Crossref; abstract (arXiv:1209.5774): WSi SNSPD, system detection efficiency above 90% over 1520-1610 nm, device dark count rate about 0.01 counts/s with the device shielded from room-temperature blackbody radiation, timing jitter about 150 ps FWHM, reset time 40 ns."
+  craiciu2023:
+    citation: "I. Craiciu et al., High-speed detection of 1550 nm single photons with superconducting nanowire detectors, Optica 10(2), 183 (2023)"
+    doi: 10.1364/OPTICA.478960
+    type: measured
+    note: "checked 2026-12-11 on Crossref; abstract (arXiv:2210.11644): 32-pixel PEACOQ SNSPD array, 1.5 x 10^9 counts/s at 3 dB compression, up to 78% efficiency, jitter below 50 ps FWHM, 158 counts/s dark count rate."
+  frey2006:
+    citation: "B. J. Frey, D. B. Leviton, T. J. Madison, Temperature-dependent refractive index of silicon and germanium, Proc. SPIE 6273, 62732J (2006)"
+    doi: 10.1117/12.672850
+    type: measured
+    note: "checked 2026-12-11 on Crossref and in the full text (arXiv:physics/0606168), Table 4: measured dn/dT of bulk crystalline silicon at 1.5 µm is 1.87E-04 /K at 295 K, 1.66E-04 at 250 K, 1.42E-04 at 200 K, 1.19E-04 at 150 K (NASA Goddard CHARMS refractometer, 20-300 K, 1.1-5.6 µm). Bulk material, not a waveguide effective index."
+
 parameters:
   laser:
     channel_optical_power:
@@ -224,12 +265,13 @@ parameters:
         Historical E-031 through E-040 results, and E-044's legacy comparisons, retain that input and must not
         be presented as corrected physical energy estimates. Reproduce historical records at their pinned commits.
   mzi:
-    insertion_loss: {low: null, typical: null, high: null, unit: dB, source: null, notes: "no checked source yet"}
+    insertion_loss: {low: 0.17, typical: 0.22, high: 0.27, unit: dB, source: bandyopadhyay2024,
+      notes: "measured insertion loss per thermo-optic MZI 0.22 ± 0.05 dB, fitted from photocurrent against the number of devices along each path (Methods); low/high = typical ± the reported uncertainty. Silicon, C band, one chip (6x6 meshes, 1.32 ± 0.30 dB per 6-MZI-deep unit). Per MZI, not a total path loss: a mesh of depth N adds about N times this plus coupling (D-056)."}
     splitter_imbalance: {low: null, typical: null, high: null, unit: fraction, source: null, notes: "no checked source yet"}
     crosstalk: {low: null, typical: null, high: null, unit: dB, source: null,
       notes: "no checked source yet. mzi.extinction_ratio (demarinis2021) is a per-MZI bar/cross contrast, not the noise contract's tile-level adjacent-channel coupling (crosstalk_db); it is not copied here because no registered rule composes per-MZI leakage over mesh depth and programmed states (D-043)"}
     extinction_ratio: {low: 22.9, typical: 26.8, high: 42.5, unit: dB, source: demarinis2021,
-      notes: "measured per-MZI extinction ratio of a thermally tuned 4x4 silicon-on-insulator MZI processor (MMI couplers), near 1550 nm (Section 4.1 body text; Table 1 sigma 4.2 dB): typical = average 26.8 dB; low/high = the worst (22.9 dB, MZI 9 bar state) and best (42.5 dB, MZI 6 cross state) MZIs reported at 1550 nm, not mean ± sigma. One device. A contrast in dB (positive), not a crosstalk; the same paper's per-MZI loss (~0.7 dB) is in the source note only, so mzi.insertion_loss stays null (D-043)."}
+      notes: "measured per-MZI extinction ratio of a thermally tuned 4x4 silicon-on-insulator MZI processor (MMI couplers), near 1550 nm (Section 4.1 body text; Table 1 sigma 4.2 dB): typical = average 26.8 dB; low/high = the worst (22.9 dB, MZI 9 bar state) and best (42.5 dB, MZI 6 cross state) MZIs reported at 1550 nm, not mean ± sigma. One device. A contrast in dB (positive), not a crosstalk; the same paper's per-MZI loss (~0.7 dB) is in the source note only, so it was not used for mzi.insertion_loss (D-043); that entry is now bandyopadhyay2024 (D-056)."}
   microring:
     quality_factor: {low: null, typical: null, high: null, unit: dimensionless, source: null, notes: "no checked source yet"}
     thermal_tuning_power: {low: null, typical: null, high: null, unit: mW, source: null,
@@ -339,6 +381,8 @@ parameters:
       notes: "no continuous Watt source yet; energy-per-bit points are in thermal.published_designs (zortman2012)"}
   # On-chip resonant-device thermal stabilization (heater), NOT a package TEC and NOT control-ASIC logic.
   thermal:
+    silicon_thermo_optic_coefficient: {low: null, typical: 1.87e-4, high: null, unit: 1/K, source: frey2006,
+      notes: "measured dn/dT of bulk silicon at 1.5 µm and 295 K (Table 4). It falls with temperature (1.19e-4 /K at 150 K), so a colder chip needs more heater power per radian. Bulk index: a waveguide's dn_eff/dT and the phase per kelvin 2 pi L (dn_eff/dT) / lambda need a registered geometry rule, so thermal_drift_per_degree is not mapped (D-056)."}
     heater_efficiency:
       {low: null, typical: 7.0, high: null, unit: uW/GHz, source: zortman2012,
        notes: "measured 7 µW/GHz heater efficiency for a 2 µm-radius silicon microdisk heater-modulator (stable across ~5–6 nm); CMOS-compatible heater voltage <1 V"}
@@ -410,6 +454,29 @@ parameters:
         PHY, root-complex digital beyond the PHY, the far-end device PHY, device DRAM access, and whole-node
         GPU uncore wake-up are not included. Convert to energy per byte as bits/byte × this value (8) under
         a registered host-transfer byte rule; do not treat as HBM2 (oconnor2017) or as a system PCIe mix.
+
+    gpu_kernel_launch_overhead: {low: 1063.0, typical: 1081.0, high: 1258.0, unit: ns, source: zhang2020,
+      notes: "measured launch overhead (latency not related to kernel execution), Table I: 1081 ns traditional launch (typical), 1063 ns cooperative (low), 1258 ns cooperative multi-device (high). One GPU generation (V100) and driver (CUDA 10.0); the null-kernel total latency is 8888 ns. Not an end-to-end PyTorch dispatch cost (D-056)."}
+    pcie_small_read_latency: {low: 520.0, typical: 547.0, high: 947.0, unit: ns, source: neugebauer2018,
+      notes: "measured 64 B device-initiated DMA read latency over PCIe Gen3, minimum / median / maximum of 2 million transactions (Section 5, Fig. 6), warm caches. A device-to-host read, not a GPU copy (D-056)."}
+
+  # Receiver electronics after the photodetector (transimpedance amplifier), measured.
+  receiver:
+    tia_input_noise_current: {low: null, typical: 2.83, high: null, unit: uA, source: takahashi2023,
+      notes: "measured total input-referred noise current, rms, of a 25 Gb/s CMOS TIA (Section 4). Converting it to electrons per sample needs a registered sampling-window rule; it is not mapped to thermal_noise_electrons (D-056)."}
+    tia_power_per_channel: {low: null, typical: 21.25, high: null, unit: mW, source: takahashi2023,
+      notes: "85.0 mW measured for four channels at 1.0 V, divided by 4 (a packing step, not a new measurement); 0.85 pJ/bit at 25 Gb/s. Electrical test chip, no photodiode (D-056)."}
+
+  # Superconducting nanowire single-photon detectors, for the separate quantum-photonic track only.
+  single_photon_detector:
+    system_detection_efficiency: {low: null, typical: 0.98, high: null, unit: fraction, source: reddy2020,
+      notes: "measured 98.0 ± 0.5% system detection efficiency at 1550 nm (abstract). Best-case device, cryogenic (D-056)."}
+    dark_count_rate: {low: null, typical: 0.01, high: null, unit: Hz, source: marsili2013,
+      notes: "device dark count rate about 0.01 counts/s with the device shielded from room-temperature blackbody radiation (abstract); a fiber-coupled system without that shielding counts far more, for example 158 counts/s in craiciu2023 (D-056)."}
+    timing_jitter: {low: null, typical: 150.0, high: null, unit: ps, source: marsili2013,
+      notes: "about 150 ps FWHM for the same high-efficiency WSi detector (abstract). Specialised low-efficiency NbN devices reach a few ps (Korzh et al. 2020, doi 10.1038/s41566-020-0589-x, not stored here) (D-056)."}
+    max_count_rate: {low: null, typical: 1500000.0, high: null, unit: kHz, source: craiciu2023,
+      notes: "1.5 x 10^9 counts/s at 3 dB compression for a 32-pixel array (abstract), stored in kHz to match the runtime saturation_count_khz field. An array, not a single nanowire (D-056)."}
 
   # Phase random-walk (Brownian) rates from one published processor. NOT on-chip weight drift, NOT thermal
   # drift of programmed phase shifters; input-fiber relative phase in one unstabilized lab setup.
