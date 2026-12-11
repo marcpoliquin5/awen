@@ -25,7 +25,13 @@ def test_version_and_sources():
     assert DATA["version"] == "awen.hardware-assumptions.v0"
     for name, src in DATA["sources"].items():
         assert src["type"] in {"measured", "vendor", "estimate"}, name
-        assert src["doi"].startswith("10."), name
+        if "doi" in src:
+            assert src["doi"].startswith("10."), name
+        else:  # benchmark results record: must be pinned to one MLCommons commit and result ID
+            assert src["url"].startswith("https://github.com/mlcommons/inference_results_v"), name
+            assert len(src["commit"]) == 40 and all(c in "0123456789abcdef" for c in src["commit"]), name
+            assert src["commit"] in src["url"] and src["result_id"], name
+            assert src["type"] == "measured", name
 
 
 @pytest.mark.parametrize("name,p", PARAMS, ids=[n for n, _ in PARAMS])
@@ -102,7 +108,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 50
+    assert len(ALL_PARAMS) == 51
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -336,3 +342,20 @@ def test_photodetector_quantum_efficiency_is_an_estimate_from_chen2016_responsiv
     assert "mean 0.74 A/W (1550 nm)" in note and "sd 0.05 A/W" in note
     # the measured responsivity entry and its source are untouched
     assert pd["responsivity"]["typical"] == 1.0 and pd["responsivity"]["source"] == "hua2025"
+
+
+def test_electronic_baseline_mlperf_v50_power_point():
+    p = DATA["parameters"]["electronic_baseline"]["published_designs"]
+    assert p["kind"] == "points" and p["type"] == "mlperf_inference_power_system" and p["unit"] == "J/token"
+    assert p["source_type"] == "measured" and set(p["source"]) == {pt["source"] for pt in p["points"]} == {"mlperf_v50_0023"}
+    assert len(p["points"]) == 1
+    pt = p["points"][0]
+    assert (pt["benchmark"], pt["scenario"], pt["division"]) == ("llama2-70b-99", "Offline", "closed")
+    assert pt["wall_power_W"] == 4952.0463662791 and pt["tokens_per_s"] == 18084.9 and pt["samples_per_s"] == 62.5134
+    assert pt["energy_per_token_J"] == pytest.approx(pt["wall_power_W"] / pt["tokens_per_s"], rel=1e-7)
+    assert pt["energy_per_sample_J"] == pytest.approx(pt["wall_power_W"] / pt["samples_per_s"], rel=1e-7)
+    src = DATA["sources"]["mlperf_v50_0023"]
+    assert src["result_id"] == "5.0-0023" and src["type"] == "measured"
+    assert "4952.0464" in src["note"] and "2,752" in src["note"]
+    notes = p["notes"].lower()
+    assert "wall power" in notes and "not a per-mac" in notes

@@ -139,8 +139,8 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
    - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
-   - a measured electronic baseline (MLPerf Inference: Power, not TDP / peak FLOPS) to unlock the crossover
-     registration that E-040 deferred;
+   - measured electronic baseline: one MLPerf Inference v5.0 Power point is in the assumption set (D-050);
+     next, a registered MACs-per-token rule for the crossover registration that E-040 deferred;
    - the energy accounting has no continuous thermo-optic hold-power term (E-031 charges P_pi*tau per write only);
      adding one needs a registered time/rate model.
 3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-049; the PACE descriptor draft #138; landing

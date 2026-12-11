@@ -118,6 +118,14 @@ sources:
     type: measured
     note: "checked 2026-11-09 on Crossref (Applied Optics vol 64, issue 14, page 3995, published 2025-05-06; authors Elmas, Litvin, Kohl, Nötzel) and the accepted manuscript arXiv:2606.25196v1 (HTML, read in full). 8-mode silicon MZI-mesh processor; relative phase between two input signals extracted from four output powers (Eq. 7), about 125 readings/s per channel. Sec. 2, Eq. 2: Brownian model var(phi(dt)) = sigma^2 dt. Sec. 4 and Fig. 3 caption: 35 experiments of 300 s each; simulations with sigma = 0.25 [sec]^-1/2 reproduce the measured phase distribution (discrepancy about 9%; Fig. 4 spectra about 12%). Sec. 6 and Fig. 6 caption: a separate feedback-control run (38 Hz correction, feedback off for the first 60 s) is matched with sigma = 0.15 [sec]^-1/2. The instability is attributed to air-cooling-fan airflow vibrating the input optical fibers (input path, not on-chip weights); no active temperature control of the fiber is described. Both sigma values are the authors' Brownian-model parameters matched to their measurements, not a directly reported measured statistic."
 
+  mlperf_v50_0023:
+    citation: "MLCommons, MLPerf Inference v5.0 results, Datacenter Closed Power, result ID 5.0-0023: Fujitsu PRIMERGY CDI (8x H100NVL, TensorRT), llama2-70b-99 Offline"
+    url: https://github.com/mlcommons/inference_results_v5.0/tree/0bc17ab3f4b33f730d7869e04cc29cb70835e513/closed/Fujitsu/results/H100-NVL-94GBx8_TRT/llama2-70b-99/Offline
+    commit: 0bc17ab3f4b33f730d7869e04cc29cb70835e513
+    result_id: "5.0-0023"
+    type: measured
+    note: "checked 2026-12-11 against the raw submission files at the pinned commit: performance/run_1/mlperf_log_summary.txt (VALID; 18084.9 tokens/s, 62.5134 samples/s), mlperf_log_detail.txt (power_begin 02-24-2025 19:14:02.680, power_end 19:59:54.604) and spl.txt (analyzer samples). Mean of the 2,752 wall-power samples inside that window = 4952.0464 W, matching MLCommons summary_results.json Power_Result 4952.0463662791 W. The only closed-division result with power in the v5.0 summary. No DOI: a benchmark results record, not a paper."
+
 parameters:
   laser:
     channel_optical_power:
@@ -430,3 +438,28 @@ parameters:
         refers to the experiment; the number itself is a fitted model value). The disturbance is relative phase
         between two input fibers driven by cooling-fan airflow, outside the chip; it is not drift of programmed
         mesh phases or weights, not temperature drift, and depends on that lab's packaging and environment.
+
+  # Measured electronic system baseline (MLPerf Inference: Power). Whole-system AC wall power of one
+  # GPU server while serving a benchmark; NOT energy per MAC, NOT a single accelerator, NOT TDP.
+  electronic_baseline:
+    # One measured system point; never interpolate or scale to another model or batch.
+    # Any per-MAC or crossover use needs a registered MACs-per-token rule first (the crossover E-040 deferred).
+    published_designs:
+      kind: points
+      type: mlperf_inference_power_system
+      unit: J/token
+      source: [mlperf_v50_0023]
+      source_type: measured
+      points:
+        - {source: mlperf_v50_0023, benchmark: llama2-70b-99, scenario: Offline, division: closed,
+           system: "Fujitsu PRIMERGY CDI, 8x NVIDIA H100-NVL-94GB, 2x Xeon Gold 6530, TensorRT 10.8, fp8 weights",
+           wall_power_W: 4952.0463662791, tokens_per_s: 18084.9, samples_per_s: 62.5134,
+           energy_per_token_J: 0.27382216, energy_per_sample_J: 79.215758,
+           derivation: "mean wall power in the power_begin..power_end window (spl.txt, 2,752 samples, 2751.9 s) = 4952.0464 W; energy_per_token_J = 4952.0463662791 W / 18084.9 tokens/s = 0.27382216; energy_per_sample_J = 4952.0463662791 / 62.5134 = 79.215758"}
+      notes: >-
+        Measured AC wall power of a complete 8-GPU inference server (compute node, PCIe switch and PCIe
+        accelerator boxes, as in the submission's power supply details) while running MLPerf Inference v5.0
+        llama2-70b-99 Offline, divided by its measured token throughput. Electronic baseline for a later,
+        separately registered comparison; it includes host CPUs, memory, fans and power conversion, unlike
+        AWEN's per-term photonic accounting. Not a per-MAC figure and not transferable to AWEN-Mini or the
+        E-020/E-021 tiny models without a registered MACs-per-token rule and workload match.
