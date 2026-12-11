@@ -501,3 +501,17 @@ Rejected: TDP/peak-FLOPS estimates; interpreting GPU counters as wall energy; po
 precisions; silently clipping negative idle-subtracted values; changing power limits,
 installing a privileged sensor driver or assuming telemetry is externally calibrated.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-053 · Correct Harris2014 reconfiguration-energy units
+Decided by: agent, 2026-12-11 ET, under Marc's heater-accounting request.
+Re-reading Table I of doi:10.1364/OE.22.010487 shows 66.9 mW*us, which is
+66.9 nJ = 66,900 pJ. Correct only the published data point and its derivation;
+the old 66.9 pJ value was a factor-of-1000 conversion error. Preserve the paper's
+reported product instead of recomputing rounded P_pi and tau columns. No source
+power, timing, algorithm, software default or historical result is rewritten.
+Historical E-031 through E-040 and E-044's comparisons against their legacy bounds
+are not corrected physical energy estimates. A separate registration will repeat
+the continuous-hold grid with corrected baselines, retaining the original E-044
+outcome. E-045 GPU telemetry does not use the heater point and is unaffected.
+Rejected: silently rewriting old results, retaining a known source-unit error,
+or treating mW*us as pJ. Reversible: source correction with an explicit audit trail.

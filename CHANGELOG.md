@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Data correction: Harris2014 Table I reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ.
+  Correct the published pi-reconfiguration estimate to 66,900 pJ with dimensional
+  regression coverage. Historical E-031 to E-040 files and E-044 legacy comparisons
+  retain the erroneous source input; corrected reruns need a separate registration.
+
 - Models/research: optional CUDA execution for nonlinear/efficiency ablations, completed-work timing,
   final-checkpoint profiling option and preserved hardware metadata when merging saved GPU records;
   CPU remains the default. E-042/E-043 rerun all three seeds (12 + 30 networks, 63,000 updates),

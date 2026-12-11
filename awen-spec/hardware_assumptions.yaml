@@ -212,14 +212,17 @@ parameters:
       source_type: estimate
       points:
         - {source: harris2014, basis: pi_reconfiguration_P_times_tau, length_um: 61.6,
-           power_per_pi_mW: 24.77, reconfiguration_time_us: 2.69, energy_per_pi_pJ: 66.9,
-           derivation: "Table I Pπ·τ product 66.9 mW·µs (= 66.9 pJ); Pπ 24.77 mW measured (Fig. 3(b)/body), τ 2.69 µs = 0.35/f_3dB from measured 130.0 kHz bandwidth (Fig. 3(c)/body)"}
+           power_per_pi_mW: 24.77, reconfiguration_time_us: 2.69, energy_per_pi_pJ: 66900.0,
+           derivation: "Table I Pπ·τ product 66.9 mW·µs = 66.9 nJ = 66900 pJ (1 mW·µs = 1e-9 J = 1000 pJ); Pπ 24.77 mW measured (Fig. 3(b)/body), τ 2.69 µs = 0.35/f_3dB from measured 130.0 kHz bandwidth (Fig. 3(c)/body). Unit conversion corrected 2026-12-11 after re-reading Table I; retain the reported product, not a multiplication of its rounded columns."}
       notes: >-
         One measured CMOS SOI thermo-optic phase shifter (harris2014). Continuous hold power is Pπ when holding π;
         the published_designs energy is the paper's Pπ·τ figure of merit for one thermal π transient under the
         single-pole model, not a calorimetry measurement and not continuous hold energy during compute.
         Driver electronics and thermal crosstalk isolation are not included. `thermo_optic_power_per_pi` and
         `thermo_optic_reconfiguration_time` hold the same paper values for power-term readers.
+        Before the 2026-12-11 unit correction this file incorrectly stored 66.9 pJ, a factor of 1000 too small.
+        Historical E-031 through E-040 results, and E-044's legacy comparisons, retain that input and must not
+        be presented as corrected physical energy estimates. Reproduce historical records at their pinned commits.
   mzi:
     insertion_loss: {low: null, typical: null, high: null, unit: dB, source: null, notes: "no checked source yet"}
     splitter_imbalance: {low: null, typical: null, high: null, unit: fraction, source: null, notes: "no checked source yet"}

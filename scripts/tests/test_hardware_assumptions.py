@@ -157,7 +157,10 @@ def test_phase_shifter_harris2014_values_and_published_pi_energy():
     pt = p["points"][0]
     assert pt["basis"] == "pi_reconfiguration_P_times_tau"
     assert pt["power_per_pi_mW"] == 24.77 and pt["reconfiguration_time_us"] == 2.69
-    assert pt["energy_per_pi_pJ"] == 66.9
+    # Table I's product is mW*us: milli * micro = nano, not pico.
+    assert pt["energy_per_pi_pJ"] == 66.9 * 1e-3 * 1e-6 / 1e-12
+    assert pt["energy_per_pi_pJ"] == pytest.approx(
+        pt["power_per_pi_mW"] * pt["reconfiguration_time_us"] * 1000, rel=.01)
     assert "Table I" in pt["derivation"] and "66.9" in pt["derivation"]
     assert DATA["sources"]["harris2014"]["doi"] == "10.1364/OE.22.010487"
     assert "24.77" in DATA["sources"]["harris2014"]["note"]
