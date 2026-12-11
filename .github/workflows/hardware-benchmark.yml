@@ -25,8 +25,8 @@ jobs:
     runs-on: [self-hosted, awen-hardware]
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@master
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master snapshot
         with:
           toolchain: "1.99.1"
           components: rustfmt, clippy
@@ -67,7 +67,7 @@ jobs:
             --output-dir awen_hardware_artifacts \
             --commit-sha "$AWEN_COMMIT_SHA" \
             --runner-id "$AWEN_RUNNER_ID"
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ always() }}
         with:
           name: awen-hardware-${{ github.run_id }}-${{ github.sha }}
