@@ -529,3 +529,18 @@ See research/experiments/hold-and-laptop-energy/E046-PREREGISTRATION.md.
 Rejected: relabeling the old outcome as corrected, hiding a reversed comparison,
 or rerunning a changed input without a new registration. Registration and run
 are separate PRs. Reversible: a new dated registration.
+
+## D-055 · A `design_choice` status for defaults that no paper can source
+Decided by: agent, 2026-12-11 ET, under Marc's request that every device default get an applicable source.
+70 of the 149 `unsourced` entries in `awen-spec/hardcoded_device_defaults.yaml` are set by AWEN, not
+measured on any device: tile sizes (12), the photon operating point and the C-band carrier (2), budgets
+and acceptance thresholds (8), Lab Agent policy bounds (3), a dataset jitter (1), uncertainty heuristics
+and floors (6), initial values reported before any measurement (10), the open-PDK reference
+operating temperature (1), modeling fallbacks for missing inputs (5)
+and the synthetic `reference-room-temperature-v1` calibration fixture (22). Citing a paper for them would
+be a false source. They get status `design_choice`; the checker rejects a `design_choice` that names an
+assumption and requires notes starting `design choice (<kind>):`. No code value, default or result
+changes. The 79 that remain `unsourced` are device values (loss, phase error, noise, drift, converter,
+modulator, detector and transfer energies, latencies, quantum-track values) and need sourced entries.
+Rejected: citing literature for configuration values; relabeling a device value to avoid sourcing it.
+Reversible: any entry can go back to `unsourced` with a note.

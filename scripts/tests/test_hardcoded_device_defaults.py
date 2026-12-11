@@ -49,7 +49,8 @@ def test_inventory_summary():
                                                   "awen-lab", "awen-studio"))
     assert len(INVENTORY["entries"]) == 237
     assert Counter(e["status"] for e in INVENTORY["entries"]) == {
-        "unsourced": 149,
+        "unsourced": 79,
+        "design_choice": 70,
         "numeric_guard": 28,
         "definitional": 48,
         "differs_from_assumption": 10,
@@ -85,6 +86,22 @@ def test_status_must_agree_with_assumption_values(tmp_path):
     edit(inv, "field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: matches_assumption",
          "field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: unsourced")
     assert any("marked unsourced" in p for p in hd.check(root))
+
+
+def test_design_choice_cannot_name_an_assumption(tmp_path):
+    root = copy_tree(tmp_path)
+    inv = root / "awen-spec/hardcoded_device_defaults.yaml"
+    edit(inv, "field: photons_per_mac, value: 1000.0, unit: photons, assumption: null, status: design_choice",
+         "field: photons_per_mac, value: 1000.0, unit: photons, assumption: mzi.crosstalk, status: design_choice")
+    assert any("a device value is not a design choice" in p for p in hd.check(root))
+
+
+def test_design_choice_notes_name_the_kind(tmp_path):
+    root = copy_tree(tmp_path)
+    inv = root / "awen-spec/hardcoded_device_defaults.yaml"
+    edit(inv, "status: design_choice, notes: 'design choice (operating point): the photon budget",
+         "status: design_choice, notes: 'the photon budget")
+    assert any("must start with" in p for p in hd.check(root))
 
 
 def test_unknown_assumption_key_is_caught(tmp_path):
@@ -157,8 +174,8 @@ def test_known_fallbacks_are_inventoried():
     assert entries[("cost_inputs_from_capabilities", "expr:max")]["value"] == 0.001
     assert entries[("cost_inputs_from_snapshot", "expr:map_or")]["value"] == 0.05
     assert entries[("offline_snapshot_health", "expr:map_or")]["value"] == 20.0
-    assert all(entries[k]["status"] == "unsourced" for k in [
-        ("cost_inputs_from_capabilities", "expr:map_or"), ("offline_snapshot_health", "expr:map_or")])
+    assert entries[("cost_inputs_from_capabilities", "expr:map_or")]["status"] == "unsourced"
+    assert entries[("offline_snapshot_health", "expr:map_or")]["status"] == "design_choice"
 
 
 def test_changed_fallback_is_caught(tmp_path):
@@ -235,7 +252,7 @@ def test_mlir_defaults_are_inventoried():
     bits = entries[("mlir_passes_file_scope", "kDefaultEffectiveBits")]
     assert (bits["value"], bits["assumption"], bits["status"]) == (8, "system.pace_enob", "differs_from_assumption")
     tile = entries[("mlir_passes_file_scope", "kDefaultTile")]
-    assert (tile["value"], tile["status"]) == (128, "unsourced")
+    assert (tile["value"], tile["status"]) == (128, "design_choice")
 
 
 def test_native_scanned_without_entries():
@@ -270,7 +287,7 @@ def test_python_entries_in_inventory():
     files = {b["id"]: b["file"] for b in INVENTORY["blocks"]}
     py = [e for e in INVENTORY["entries"] if files[e["block"]].startswith("awen-models/")]
     assert Counter(e["field"] for e in py) == {"tile_k": 7, "DEFAULT_WAVELENGTH_M": 1}
-    assert all(e["status"] == "unsourced" for e in py)
+    assert all(e["status"] == "design_choice" for e in py)
 
 
 def test_py_defaults_forms():
@@ -365,7 +382,7 @@ def test_qphotonic_entries_in_inventory():
           for e in INVENTORY["entries"] if files[e["block"]].startswith("awen-qphotonic/")}
     assert qp == {
         ("detection.py", "dark_count"): (0.0, "definitional"),
-        ("kernel.py", "noise"): (0.15, "unsourced"),
+        ("kernel.py", "noise"): (0.15, "design_choice"),
         ("resources.py", "dark_count_per_gate"): (0.0, "definitional"),
     }
 
@@ -396,9 +413,9 @@ def test_lab_entries_in_inventory():
     lab = {(files[e["block"]].rsplit("/", 1)[1], e["field"]): (e["value"], e["status"])
            for e in INVENTORY["entries"] if files[e["block"]].startswith("awen-lab/")}
     assert lab == {
-        ("policy.py", "min_photons_per_mac"): (1.0, "unsourced"),
-        ("policy.py", "max_photons_per_mac"): (1e9, "unsourced"),
-        ("policy.py", "max_photons_quantum"): (4.0, "unsourced"),
+        ("policy.py", "min_photons_per_mac"): (1.0, "design_choice"),
+        ("policy.py", "max_photons_per_mac"): (1e9, "design_choice"),
+        ("policy.py", "max_photons_quantum"): (4.0, "design_choice"),
     }
 
 
@@ -427,7 +444,7 @@ def test_studio_entries_in_inventory():
     files = {b["id"]: b["file"] for b in INVENTORY["blocks"]}
     studio = {(files[e["block"]].rsplit("/", 1)[1], e["field"]): (e["value"], e["status"])
               for e in INVENTORY["entries"] if files[e["block"]].startswith("awen-studio/")}
-    assert studio == {("app.py", "tile_k"): (64.0, "unsourced")}
+    assert studio == {("app.py", "tile_k"): (64.0, "design_choice")}
 
 
 def test_pydantic_and_dataclass_field_defaults_are_read():
@@ -475,9 +492,9 @@ def test_ecosystem_entries_in_inventory():
     files = {b["id"]: b["file"] for b in INVENTORY["blocks"]}
     eco = {(files[e["block"]].rsplit("/", 1)[1], e["field"]): (e["value"], e["status"])
            for e in INVENTORY["entries"] if files[e["block"]].startswith("awen-ecosystem/")}
-    assert eco == {("device.py", "tile_k"): (64.0, "unsourced"),
-                   ("runtime.py", "photonic_tile_k"): (64.0, "unsourced"),
-                   ("torch_backend.py", "photonic_tile_k"): (64.0, "unsourced")}
+    assert eco == {("device.py", "tile_k"): (64.0, "design_choice"),
+                   ("runtime.py", "photonic_tile_k"): (64.0, "design_choice"),
+                   ("torch_backend.py", "photonic_tile_k"): (64.0, "design_choice")}
 
 
 def test_prefixed_tile_name_is_matched():
