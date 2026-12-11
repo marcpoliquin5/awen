@@ -1,6 +1,6 @@
 # AWEN status
 
-Updated 2026-12-10 ET (time of this commit). Latest: `930a967` (#311, `serde_json` 1.0.157 for RUSTSEC-2026-0649, -0650 and -0659, lockfile-only in `awen-compiler`, `awen-runtime` and `awen-native`. The required gate on main had failed since the 2026-12-07 scheduled run at "Audit Rust dependencies" and is green again on `930a967`). Since the last update: `b6ebef7` (#309), `6b96b2f` (#308), `5494912` (#307), `9663ab0` (#305, runtime, calibration and Studio integration), `f19edae` (#304, static scheduler dependency order), `052e329` (#301), `06637bd` (#296, session report for #295), `80d1210` (#295, D-045). Open: E-040 registration #310 (D-046, not run), E-040 engine #313 (draft, not run), Claude Code research skills #312 (tooling). Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
+Updated 2026-12-10 ET (time of this commit). Latest: `930a967` (#311, `serde_json` 1.0.157 for RUSTSEC-2026-0649, -0650 and -0659, lockfile-only in `awen-compiler`, `awen-runtime` and `awen-native`. The required gate on main had failed since the 2026-12-07 scheduled run at "Audit Rust dependencies" and is green again on `930a967`). Since the last update: `b6ebef7` (#309), `6b96b2f` (#308), `5494912` (#307), `9663ab0` (#305, runtime, calibration and Studio integration), `f19edae` (#304, static scheduler dependency order), `052e329` (#301), `06637bd` (#296, session report for #295), `80d1210` (#295, D-045). Merged since that snapshot: E-040 registration #310, Claude Code research skills #312 and STATUS update #314 (main `97844cc`). E-040 in #313 has now run on Linux/WSL 2 at `698dcbf`: pass, 240 points, 12 exact captures, P1 kept (max ratio 1.0699653746510076); repeat byte-identical. Results are [stored here](awen-models/results/energy-per-mac-width/README.md); PR #313 still needs its required gate before merging. Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 The full merge chain and gate-run list from `0235668` (#125) to `fed7c1a` (#282) moved to [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 1).
 Truth-table test counts were measured at `0235668`; the inventory counts at `14385b9` (gate runs for those commits: same file, section 1).
 
@@ -123,11 +123,11 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 
 CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit and a bounded, retried `apt-get update`, so a stalled mirror fails that step instead of cancelling the whole gate.
 
-1. **Run E-040** (lane L2). After #310 merges, run the registered command from #313 on Linux with `awen_native`,
-   `torch` and `transformers` installed (`python -m awen_models.width_scaling --registration e040 --out
-   results/energy-per-mac-width/results.json` from `awen-models/`). Store README, SHA256SUMS and env.txt as in
-   `results/energy-per-mac/`. Report the verdict and P1 (kept or not, with the max ratio) in EXPERIMENTS.md.
-   Clarifications C1-C4 were recorded in the preregistration before any run.
+1. **E-040 result ready** (lane L2, PR #313). Registered CPU run complete: pass, all 240 points, six E-024/E-036
+   anchors and 12 exact capture cross-checks. P1 kept, max ratio 1.0699653746510076; repeated output byte-identical.
+   [Result, environment and Docker recipe](awen-models/results/energy-per-mac-width/README.md). Merge after the
+   required quality gate passes. Continuous thermo-optic hold power and an accuracy companion remain separate,
+   preregistered follow-ups; these envelopes are L1 / L0 accounting, not measured hardware energy.
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
    - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;

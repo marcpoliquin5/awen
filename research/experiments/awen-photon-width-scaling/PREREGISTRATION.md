@@ -159,6 +159,23 @@ Otherwise **fail**, with the failures listed.
 Figures are L1 counts (L0 for `single_readout`) times labelled published points. No speedup, savings, crossover or
 hardware claim follows. This PR registers only; it does not run E-040.
 
+## Clarifications before the run (2026-12-10)
+
+Recorded with the engine (`awen_models.width_scaling`) before any registered figure was computed. They fill gaps
+in the text above. They do not change the grid, the inputs, the prediction or the verdict rule.
+
+- **C1, memory movement class.** The Definitions list where host transfer is charged, but not memory movement
+  (an E-036 term). The engine splits it the way host transfer is split, by the class of the element it moves under
+  the envelope end's picked placement. Input elements go to the input side. Weight elements go to the weight side
+  (only under `weights_streamed`). ADC writes go to the readout side. The split changes only the class shares, not
+  any envelope.
+- **C2, asymptote picks.** Each width asymptote uses the per-event picks of its envelope end at the largest width
+  (`d = 8192`). The output records whether those picks are identical at every `d` in the series.
+- **C3, capture builder.** `awen.compile_llama.build` and `tiny_model` take an optional `overrides` config
+  (default unchanged) so that the capture cross-check can build the `llama-width` family.
+- **C4, core-size label.** The `tile_k` label reads `matrix_core.k` from
+  `awen-compiler/capabilities/pace_like_128.json` instead of a literal.
+
 ## Limitations (stated before the run)
 
 - Energy only, no accuracy, latency or area. A longer `tile_k` accumulates more analog terms before readout, and
