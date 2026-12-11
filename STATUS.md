@@ -1,11 +1,13 @@
 # AWEN status
 
-Updated 2026-12-10 ET. Main `b3a0401`: #313 (E-040 engine/results and installed-wheel lookup fix) merged after
+Updated 2026-12-11 ET. Main `b3a0401`: #313 (E-040 engine/results and installed-wheel lookup fix) merged after
 required gate run 48709092877 passed at head `add9189`. E-040 passed all 240 points, six anchors and 12 captures;
 P1 kept, max ratio 1.0699653746510076. Laptop validation now covers 837 distinct Python cases and 459 Rust tests,
 CPU/CUDA execution, ABI/MLIR and clean-clone checks; [records, compatibility fixes and remaining gaps](benchmarks/results/laptop-validation-2026-12-10/README.md).
-The independent compatibility fixes and this evidence are proposed in this branch; no device-physics default
-or registered result was changed. The CPU/CUDA lockfiles still need a security refresh for filelock 4.2.4.
+Compatibility fixes and laptop evidence accompany the CPU/CUDA lockfile security refresh to filelock 4.5.0.
+Both hashed installs, 594 distinct affected test cases and the normalized 71/90-pin audits pass with zero known
+vulnerabilities ([new records](benchmarks/results/filelock-security-2026-12-11/README.md)); the historical audit
+records are unchanged. No device-physics default or registered result was changed.
 Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 The full merge chain and gate-run list from `0235668` (#125) to `fed7c1a` (#282) moved to [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 1).
 Truth-table test counts were measured at `0235668`; the inventory counts at `14385b9` (gate runs for those commits: same file, section 1).
@@ -131,8 +133,8 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit and a bounded, retried `apt-get update`, so a stalled mirror fails that step instead of cancelling the whole gate.
 
 1. **Close validation findings.** E-040 is merged (#313), and local CPU/CUDA/ABI/MLIR software checks passed.
-   Land the independent compatibility fixes after their required gate; refresh and retest the pinned Python
-   lockfiles for filelock 4.2.4. [Validation evidence](benchmarks/results/laptop-validation-2026-12-10/README.md).
+   The independent compatibility fixes and both regenerated locks (filelock 4.5.0) pass local retesting;
+   land them only after the final required gate is green. [Validation evidence](benchmarks/results/laptop-validation-2026-12-10/README.md).
    Passing software checks does not settle the remaining physics or model-quality research.
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
