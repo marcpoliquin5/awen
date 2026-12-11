@@ -112,8 +112,7 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 - Device energies and noise defaults are still hard-coded: 236 inventoried entries across the Rust crates, awen-mlir and
   the Python packages (counts in the truth table), all listed in `awen-spec/hardcoded_device_defaults.yaml`. The compiler
   can read `hardware_assumptions.yaml` opt-in (#135), but the defaults themselves are unchanged. 78 of the 212 compiler
-  and runtime entries have no checked value in the assumption set yet (53 more are design choices with no device to
-  source, D-055), so wiring them needs sourced values first, never
+  and runtime entries have no checked value in the assumption set yet (53 more are design choices, D-055), so wiring them needs sourced values first, never
   guesses. Per-package detail: [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 5).
 
 ## In progress (draft, not merged)
