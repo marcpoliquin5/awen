@@ -1,0 +1,103 @@
+{
+  "version": "awen.filelock-security-validation.v1",
+  "tested_commit": "22b5660ecc8ab121853772d7bc56af26818e7daa",
+  "filelock_before": "4.2.4",
+  "filelock_after": "4.5.0",
+  "only_changed_package_version": "filelock",
+  "distinct_passing_cases": 594,
+  "suites": {
+    "cpu/scripts": {
+      "tests": 232,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cpu/integrations": {
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cpu/models": {
+      "tests": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 16
+    },
+    "cu129/scripts": {
+      "tests": 232,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cu129/integrations": {
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "cu129/models": {
+      "tests": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 16
+    }
+  },
+  "audits": {
+    "cpu/cpu-audit": {
+      "dependencies": 71,
+      "vulnerabilities": 0,
+      "skipped": []
+    },
+    "cpu/cu129-audit": {
+      "dependencies": 90,
+      "vulnerabilities": 0,
+      "skipped": []
+    },
+    "cpu/installed-audit": {
+      "dependencies": 99,
+      "vulnerabilities": 0,
+      "skipped": [
+        "awen-lab",
+        "awen-models",
+        "awen-native",
+        "awen-physics",
+        "awen-py",
+        "awen-qphotonic",
+        "awen-studio",
+        "awen-systems",
+        "torch"
+      ]
+    },
+    "cu129/cpu-audit": {
+      "dependencies": 71,
+      "vulnerabilities": 0,
+      "skipped": []
+    },
+    "cu129/cu129-audit": {
+      "dependencies": 90,
+      "vulnerabilities": 0,
+      "skipped": []
+    },
+    "cu129/installed-audit": {
+      "dependencies": 117,
+      "vulnerabilities": 0,
+      "skipped": [
+        "awen-lab",
+        "awen-models",
+        "awen-native",
+        "awen-physics",
+        "awen-py",
+        "awen-qphotonic",
+        "awen-studio",
+        "awen-systems",
+        "torch"
+      ]
+    }
+  },
+  "limits": [
+    "Advisory snapshot at run time, not a guarantee of vulnerability absence.",
+    "Local AWEN packages and vendor-suffixed Torch builds are skipped by installed-environment PyPI audit; normalized lock audits check the upstream Torch version.",
+    "Historical-input replay and missing-native conditional coverage are in the prior dated laptop report."
+  ]
+}

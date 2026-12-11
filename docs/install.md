@@ -108,6 +108,8 @@ Both generators apply `requirements/security-overrides.txt`: filelock 4.5.0 has 
 2026-12-11T00:00:00Z cutoff. The historical opentelemetry-api cutoff is explicitly
 2026-10-29T17:30:00Z to retain the existing 1.45.2 pin (uploaded at 17:29Z that day).
 The security refresh changes only filelock; all other package versions are retained.
+The regenerated CPU and CUDA locks passed hashed installation, affected suites and
+zero-finding advisory audits on 2026-12-11 ([records](../benchmarks/results/filelock-security-2026-12-11/README.md)).
 `scripts/tests/test_cpu_lockfile.py` checks that every pin is exact and hashed, that every declared dependency is
 pinned inside its declared range, that the script lists every Python package in the repository, and that PyTorch is
 the CPU build.
