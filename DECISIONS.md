@@ -595,3 +595,17 @@ descriptor's 500 mW laser power and the resonator-store bandwidth now compare ag
 ADC resolution (hua2025 gives only an ADC bias of 128 and TIA noise of about 2 LSB; 8 bits is an
 inference) and waveguide power handling (only a special low-TPA waveguide and a qualitative ring limit
 were found). Reversible: data entries with notes.
+
+## D-059 · Register noise-model mapping rules before computing them in code (E-047)
+Decided by: agent, 2026-12-11 ET (registered before any run), at Marc's request ("Yes, register it").
+Six noise defaults (contract thermal electrons and crosstalk, HAL crosstalk, three PACE-like descriptor noise
+fractions) cannot be compared with stored values without a rule. Register three closed-form rules: R1 electrons
+per sample = i_n(B) * T / q with white-noise rescaling from takahashi2023; R2 adjacent crosstalk bounded by
+N * L / (N - 1) and N * L with L = 10^(-ER/10) from demarinis2021; R3 PACE-like fractions from responsivity,
+laser bound, loss, clock and dark current. 26 points, deterministic, L0. Inputs read at `a74ddc9` (head of
+#341). The central values were computed by hand while writing and are disclosed, so P1 to P4 are disclosed
+algebra checked by an independent implementation. The run PR stores estimates and links the six entries;
+no code default changes. See research/experiments/noise-mapping-rules/PREREGISTRATION.md.
+Rejected: tuning a rule after seeing which value matches a default; citing per-MZI extinction as tile
+crosstalk directly (D-043); deriving the descriptor phase noise without a stored phase-noise value.
+Registration and run are separate PRs. Reversible: a new registration.
