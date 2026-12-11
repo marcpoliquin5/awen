@@ -49,11 +49,11 @@ def test_inventory_summary():
                                                   "awen-lab", "awen-studio"))
     assert len(INVENTORY["entries"]) == 237
     assert Counter(e["status"] for e in INVENTORY["entries"]) == {
-        "unsourced": 79,
+        "unsourced": 72,
         "design_choice": 70,
         "numeric_guard": 28,
         "definitional": 48,
-        "differs_from_assumption": 10,
+        "differs_from_assumption": 17,
         "matches_assumption": 2,
     }
     assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 27

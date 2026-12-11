@@ -544,3 +544,21 @@ changes. The 79 that remain `unsourced` are device values (loss, phase error, no
 modulator, detector and transfer energies, latencies, quantum-track values) and need sourced entries.
 Rejected: citing literature for configuration values; relabeling a device value to avoid sourcing it.
 Reversible: any entry can go back to `unsourced` with a note.
+
+## D-056 · Eight measured sources for MZI loss, host latency, receiver noise, SNSPDs and silicon dn/dT
+Decided by: agent, 2026-12-11 ET, under Marc's request that every device default get an applicable source.
+Data only. New sources, each DOI checked on Crossref and each value read in the paper (full text or
+abstract, named in the source note): bandyopadhyay2024 (MZI insertion loss 0.22 ± 0.05 dB, fills
+`mzi.insertion_loss`), zhang2020 (GPU launch overhead 1063/1081/1258 ns) and neugebauer2018 (64 B PCIe
+read latency 520/547/947 ns) under `host_link`, takahashi2023 (TIA input noise 2.83 µA rms; 21.25 mW per
+channel) in a new `receiver` group, reddy2020, marsili2013 and craiciu2023 (SNSPD efficiency 0.98, dark
+count 0.01 Hz, jitter 150 ps, maximum count rate 1.5e9 /s) in a new `single_photon_detector` group for
+the quantum track, and frey2006 (bulk silicon dn/dT 1.87e-4 /K at 1.5 µm, 295 K) under `thermal`.
+Seven inventory entries now compare against them and are `differs_from_assumption` (HAL device-level
+insertion loss 1.5 dB, two GPU launch latencies of 5000 ns, two transfer latencies of 100 ns, the HAL
+dark count 100 Hz and saturation 10 kHz); the noise contract's 6 dB total path loss is unlinked from the
+per-MZI entry. No mapping, default, code value or result changes: the opt-in compiler mapping reads none
+of these entries. Not stored: values read only as simulation inputs (splitter imbalance, phase noise),
+figure readings with lost units (phase repeatability), non-1550-nm modulators and survey-row ADC values.
+Rejected: deriving electrons per sample, phase per kelvin or per-mesh loss without a registered rule.
+Reversible: data entries with source notes.
