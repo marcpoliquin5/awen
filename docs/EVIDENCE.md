@@ -7,6 +7,8 @@ hardware performance. The 2026-12-11 security refresh pins filelock 4.5.0 in bot
 594 distinct affected cases and both lock audits pass ([records](../benchmarks/results/filelock-security-2026-12-11/README.md)).
 E-041 adds a preregistered three-seed MNIST replication: nine networks and 81 accuracy evaluations,
 mechanical pass, P1 kept ([L1 results and limitations](../awen-models/results/photon-three-seed/README.md)).
+E-042/E-043 add 42 three-seed GPU ablation runs (63,000 updates), mechanical pass / P1 kept,
+with negative variants and compute costs retained ([results and limits](../awen-models/results/efficiency-three-seed-cuda/README.md)).
 
 This file records how the 0.1.0 state of the repository was checked: the
 exact commands, the test counts per package, the measured results with the

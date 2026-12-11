@@ -1,0 +1,117 @@
+{
+  "utc_before_training": "2026-12-11T06:44:23.416630+00:00",
+  "run_commit": "5fff49cb3c81a544c25d6db186db2d7b8d7cd25c",
+  "registration_commit": "f73334587c2832b1856c4bf25dba383bd387c826",
+  "registration_spec_sha256": "2f7471c54d8475439f47c9343a924f2c7c5c72016fbd710c58845789d9f3450e",
+  "input_checks": {
+    "awen-models/awen_models/nonlinear.py": {
+      "role": "historical algorithm reference",
+      "registered_sha256": "4e4252c445f0ae8fad215fc2bca139a556faf6352d5cb3e70ed3b2b0619cd135",
+      "current_sha256": "a9c21162b4d9e28ddd3755e73c625c3240d93ef40379e86fd5243a963342a975"
+    },
+    "awen-models/awen_models/efficiency.py": {
+      "role": "historical algorithm reference",
+      "registered_sha256": "c8b5c98489124eb40a6052872f99dae762246c1b17c526a690ef91af542b0a30",
+      "current_sha256": "8e399b8bcabfe8612d5dc8295d74e1d3768ae6680d3604fdcd2680fe790fa064"
+    },
+    "awen-models/awen_models/train.py": {
+      "role": "fixed input",
+      "registered_sha256": "6cf6bd0cce8d5ebd6bd984311ac70104a4be8e21a511a2ebb3971d9dc9c51f90",
+      "current_sha256": "6cf6bd0cce8d5ebd6bd984311ac70104a4be8e21a511a2ebb3971d9dc9c51f90"
+    },
+    "awen-models/awen_models/model.py": {
+      "role": "fixed input",
+      "registered_sha256": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9",
+      "current_sha256": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9"
+    },
+    "awen-models/awen_models/config.py": {
+      "role": "fixed input",
+      "registered_sha256": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22",
+      "current_sha256": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22"
+    },
+    "awen-models/awen_models/data.py": {
+      "role": "fixed input",
+      "registered_sha256": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122",
+      "current_sha256": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122"
+    },
+    "awen-models/awen_models/tokenizer.py": {
+      "role": "fixed input",
+      "registered_sha256": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918",
+      "current_sha256": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918"
+    },
+    "awen-models/awen_models/checkpoint.py": {
+      "role": "fixed input",
+      "registered_sha256": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74",
+      "current_sha256": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74"
+    },
+    "awen-models/awen_models/device.py": {
+      "role": "fixed input",
+      "registered_sha256": "11265298011008e04697854cd3d18e70ecef41eeeb6c7dfd9a8a1213e4bc3b5e",
+      "current_sha256": "11265298011008e04697854cd3d18e70ecef41eeeb6c7dfd9a8a1213e4bc3b5e"
+    },
+    "awen-models/awen_models/checkpoints/awen-mini/model.safetensors": {
+      "role": "fixed input",
+      "registered_sha256": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003",
+      "current_sha256": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003"
+    },
+    "awen-models/awen_models/checkpoints/awen-mini/config.json": {
+      "role": "fixed input",
+      "registered_sha256": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1",
+      "current_sha256": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1"
+    },
+    "awen-models/awen_models/checkpoints/awen-mini/tokenizer.json": {
+      "role": "fixed input",
+      "registered_sha256": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890",
+      "current_sha256": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890"
+    },
+    "awen-models/awen_models/checkpoints/awen-mini/metadata.json": {
+      "role": "fixed input",
+      "registered_sha256": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af",
+      "current_sha256": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af"
+    },
+    "awen-models/results/nonlinear/results.json": {
+      "role": "fixed input",
+      "registered_sha256": "6ae3bb13c1df1bf45268e03d0116da81dc87636248f764892b818a834f71fff7",
+      "current_sha256": "6ae3bb13c1df1bf45268e03d0116da81dc87636248f764892b818a834f71fff7"
+    },
+    "awen-models/results/efficiency/results.json": {
+      "role": "fixed input",
+      "registered_sha256": "a3f1c0bd1bfc3510eb08240ff48544fc9ac30ea854edd66f3530a9eeebe488e6",
+      "current_sha256": "a3f1c0bd1bfc3510eb08240ff48544fc9ac30ea854edd66f3530a9eeebe488e6"
+    },
+    "requirements/cpu-py312.txt": {
+      "role": "fixed input",
+      "registered_sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc",
+      "current_sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc"
+    },
+    "requirements/cu129-py312.txt": {
+      "role": "fixed input",
+      "registered_sha256": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb",
+      "current_sha256": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+    }
+  },
+  "runner_sha256": "89456eedcc42c6e1cdc6b6992172f21a66ef2998b8bcd5f9d1872f0c7c199f32",
+  "validator_sha256": "edd134a847d93b07c341d83b2f7adf62fce1250c0583f1ea3c35b9220d34d24e",
+  "hardware": {
+    "device": "cuda",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "processor": "x86_64",
+    "cpu_count": 24,
+    "torch_threads": 2,
+    "torch": "2.13.0+cu129",
+    "python": "3.12.16",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "cuda_runtime": "12.9",
+  "capability": [
+    12,
+    0
+  ],
+  "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "matmul_precision": "highest",
+  "deterministic_algorithms": true,
+  "deterministic_warn_only": true,
+  "tf32_override": "0",
+  "cublas_workspace_config": ":4096:8"
+}
