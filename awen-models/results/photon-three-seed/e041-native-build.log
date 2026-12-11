@@ -1,0 +1,20 @@
+Processing ./awen-native
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: awen-native
+  Building wheel for awen-native (pyproject.toml): started
+  Building wheel for awen-native (pyproject.toml): finished with status 'done'
+  Created wheel for awen-native: filename=awen_native-0.1.0-cp310-abi3-linux_x86_64.whl size=1030438 sha256=04e794134bd69feca8b5b555d0c24d8e7510af0ccdd71c0e898e954be6976597
+  Stored in directory: /tmp/pip-ephem-wheel-cache-gc12okj6/wheels/b4/c8/a3/5c9ab15eb0c15d216006245fc67448d21d712d4c3e196ea842
+Successfully built awen-native
+Installing collected packages: awen-native
+  Attempting uninstall: awen-native
+    Found existing installation: awen-native 0.1.0
+    Uninstalling awen-native-0.1.0:
+      Successfully uninstalled awen-native-0.1.0
+Successfully installed awen-native-0.1.0
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.

@@ -1,0 +1,43 @@
+{
+  "version": "awen.photon-three-seed-verdict.v1",
+  "mechanical_verdict": "pass",
+  "fidelity": "simulated",
+  "runs": 9,
+  "noisy_accuracies": 72,
+  "ideal_accuracies": 9,
+  "primary_photons_per_mac": 300,
+  "contrasts": {
+    "noise-aware-100": {
+      "gains_by_seed": {
+        "1": 0.46669999999999995,
+        "2": 0.43639999999999995,
+        "3": 0.48189999999999994
+      },
+      "mean": 0.4616666666666666,
+      "sample_sd": 0.02316383675761278,
+      "ci95_t_df2": [
+        0.4041245062260882,
+        0.519208827107245
+      ]
+    },
+    "noise-aware-1000": {
+      "gains_by_seed": {
+        "1": 0.2243,
+        "2": 0.19659999999999994,
+        "3": 0.23589999999999994
+      },
+      "mean": 0.21893333333333329,
+      "sample_sd": 0.020192160194821496,
+      "ci95_t_df2": [
+        0.1687732267097869,
+        0.2690934399568797
+      ]
+    }
+  },
+  "P1": "kept",
+  "historical_primary_means": {
+    "standard": 0.35695,
+    "noise-aware-100": 0.80925,
+    "noise-aware-1000": 0.5704
+  }
+}
