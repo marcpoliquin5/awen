@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Models: `awen_models.width_scaling` (E-040 engine, `awen.energy-per-mac-width-curve.v1`): closed-form
+  counts for the `llama-width` family, `energy_accounting.account` with the E-036 terms and `scenario_envelope_v1`
+  unchanged, per-MAC envelopes split by count class, width asymptotes, E-024/E-036 anchors and a 12-capture
+  cross-check. `awen.compile_llama.build`/`tiny_model` take an optional `overrides` config (default unchanged).
+  Tests on synthetic inputs in `awen-models/tests/test_width_scaling.py`. E-040 not run.
 - Models: `kron3` variant in `awen_models.efficiency` (`Kron3Linear`, `Kron3FeedForward`; W = sum of
   289 three-factor Kronecker products, hidden 2048, 817,792 stored parameters vs 818,048 baseline), the
   harness named by `research/experiments/multiplexing-fractal/configs/h2.yaml`. `macs_per_token` counts its

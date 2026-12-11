@@ -43,13 +43,17 @@ ARCHITECTURES = {"llama": ("LlamaConfig", "LlamaForCausalLM", TINY_LLAMA),
                  "qwen3": ("Qwen3Config", "Qwen3ForCausalLM", TINY_QWEN3)}
 
 
-def tiny_model(arch: str = "llama", init_seed: int = 0) -> Any:
-    """The ``ARCHITECTURES[arch]`` model with weights drawn from ``init_seed`` (built locally, no download)."""
+def tiny_model(arch: str = "llama", init_seed: int = 0, overrides: Optional[dict[str, Any]] = None) -> Any:
+    """The ``ARCHITECTURES[arch]`` model with weights drawn from ``init_seed`` (built locally, no download).
+
+    ``overrides`` replaces the architecture's config overrides (E-040 ``llama-width`` family); ``None`` keeps them.
+    """
     import transformers
 
     if arch not in ARCHITECTURES:
         raise ValueError(f"arch must be one of {sorted(ARCHITECTURES)}")
-    config_name, model_name, overrides = ARCHITECTURES[arch]
+    config_name, model_name, default_overrides = ARCHITECTURES[arch]
+    overrides = default_overrides if overrides is None else overrides
     config = getattr(transformers, config_name)(**overrides, attn_implementation="sdpa")
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(init_seed)
@@ -65,7 +69,8 @@ def tiny_llama(init_seed: int = 0) -> Any:
 @torch.no_grad()
 def build(positions: int = 32, seed: int = 0, init_seed: int = 0, input_seed: int = 0,
           noise: Optional[dict[str, Any]] = None, seed_policy: str = "per_gemm",
-          arch: str = "llama", tile_k: Optional[int] = None) -> dict[str, Any]:
+          arch: str = "llama", tile_k: Optional[int] = None,
+          overrides: Optional[dict[str, Any]] = None) -> dict[str, Any]:
     try:
         import transformers
         from awen_py.compile_report import CompileCapture, build_compile_capability_report
@@ -74,10 +79,11 @@ def build(positions: int = 32, seed: int = 0, init_seed: int = 0, input_seed: in
                            "integrations (pip install ./awen-ecosystem/python_awen)") from error
     if arch not in ARCHITECTURES:
         raise ValueError(f"arch must be one of {sorted(ARCHITECTURES)}")
-    config_name, model_name, overrides = ARCHITECTURES[arch]
+    config_name, model_name, default_overrides = ARCHITECTURES[arch]
+    overrides = default_overrides if overrides is None else overrides
     if not 1 <= positions <= overrides["max_position_embeddings"]:
         raise ValueError(f"positions must be in 1..{overrides['max_position_embeddings']}")
-    model = tiny_model(arch, init_seed)
+    model = tiny_model(arch, init_seed, overrides)
     generator = torch.Generator().manual_seed(input_seed)
     ids = torch.randint(0, overrides["vocab_size"], (1, positions), generator=generator)
     reference = model(input_ids=ids, use_cache=False).logits
