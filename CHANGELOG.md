@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Spec: PACE 8-bit readout resolution (hua2025 SI), Ge detector saturation 6 mW (byrd2017) and silicon TPA
+  0.8 cm/GW (dinu2003); the noise contract's 8-bit ADC now matches a stored value (D-060). Unsourced 19 to 17.
 - Spec: PACE measured loop latency (5 ns, 1-26 ns configurable) and a 120 mW total laser bound (hua2025),
   silicon ring Q about 6000 and a 32.2 GHz linewidth estimate (huang2020); four more defaults compared
   (D-058). Unsourced 23 to 19. Data only.

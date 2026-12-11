@@ -609,3 +609,17 @@ no code default changes. See research/experiments/noise-mapping-rules/PREREGISTR
 Rejected: tuning a rule after seeing which value matches a default; citing per-MZI extinction as tile
 crosstalk directly (D-043); deriving the descriptor phase noise without a stored phase-noise value.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-060 · PACE 8-bit readout, detector saturation and silicon TPA (19 unsourced to 17)
+Decided by: agent, 2026-12-11 ET, under Marc's request to keep sourcing the remaining defaults.
+Data only. hua2025 Supplementary Information Section A (Europe PMC, read 2026-12-11): the readout comparator
+is adjustable with 8-bit precision and can run as an 8-bit ADC at lower speed; stored as
+`adc.pace_comparator_resolution` = 8 bits. The noise contract's `adc_bits` 8 now matches it; the PACE-like
+descriptor's 10 bits differs. Stored without a mapping: Ge-on-Si detector DC saturation above 6 mW
+(byrd2017) and bulk silicon TPA 0.8 cm/GW (dinu2003); the HAL's 50 mW power limits need a registered rule
+over fan-out, path loss, waveguide area and carrier lifetime before they can be compared. Searched without
+a peer-reviewed measured value: thermo-optic hysteresis, thermo-optic phase noise at fixed drive, SNSPD
+readout latency, time-tagger latency and host-to-accelerator dispatch overhead. Arafa et al. 2020 GPU
+instruction energies were read from the rendered Table I but are not stored: they are microjoules per
+instruction with no per-operation normalization, so they cannot give energy per MAC.
+Reversible: data entries with notes.
