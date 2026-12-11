@@ -178,9 +178,16 @@ sources:
     doi: 10.1038/s41467-023-42741-1
     type: measured
     note: "checked 2026-12-11 on Crossref; abstract and Results (full text on PMC, read by an AWEN research agent): 1.936 µs storage of entangled telecom photons at about 2% efficiency in 167Er:Y2SiO5 at about 230 mK and 1.5 T, about 1536 nm. No fidelity reported (entanglement witness instead)."
+  huang2020:
+    citation: "C. Huang, S. Bilodeau, T. Ferreira de Lima, A. N. Tait, P. Y. Ma, E. C. Blow, A. Jha, H.-T. Peng, B. J. Shastri, P. R. Prucnal, Demonstration of scalable microring weight bank control for large-scale photonic integrated circuits, APL Photonics 5(4), 040803 (2020)"
+    doi: 10.1063/1.5144121
+    type: measured
+    note: "checked 2026-12-11 on Crossref; Section II.A 'Device description' of the authors' full text (read by an AWEN research agent; the publisher page blocks automated reading): silicon add-drop microring weight bank, 220 nm SOI, radii 8.0-8.3 µm, 200 nm gap, Q about 6000, not labelled loaded or intrinsic; p. 7: bus power above 0 dBm can trigger silicon nonlinearity."
 
 parameters:
   laser:
+    pace_total_power_bound: {low: null, typical: null, high: 120.0, unit: mW, source: hua2025, source_type: estimate,
+      notes: "AWEN arithmetic (D-058): four external CW lasers x about 30 mW each, the upper end of 'sub-mW to about 30 mW for each laser channel' (System and implementation, read in the Europe PMC full text). An upper bound on optical power, not wall-plug power; PACE runs near 1310 nm."}
     coherence_time: {low: 0.7234, typical: null, high: 11.37, unit: us, source: vaskasi2022, source_type: estimate,
       notes: "AWEN estimate (D-057): coherence time tau_c = 1 / (pi * linewidth) for a Lorentzian line, from the stored measured linewidth points 440 kHz (low) and 28 kHz (high). A laser property, not a photonic-chip coherence."}
     channel_optical_power:
@@ -301,7 +308,10 @@ parameters:
     extinction_ratio: {low: 22.9, typical: 26.8, high: 42.5, unit: dB, source: demarinis2021,
       notes: "measured per-MZI extinction ratio of a thermally tuned 4x4 silicon-on-insulator MZI processor (MMI couplers), near 1550 nm (Section 4.1 body text; Table 1 sigma 4.2 dB): typical = average 26.8 dB; low/high = the worst (22.9 dB, MZI 9 bar state) and best (42.5 dB, MZI 6 cross state) MZIs reported at 1550 nm, not mean ± sigma. One device. A contrast in dB (positive), not a crosstalk; the same paper's per-MZI loss (~0.7 dB) is in the source note only, so it was not used for mzi.insertion_loss (D-043); that entry is now bandyopadhyay2024 (D-056)."}
   microring:
-    quality_factor: {low: null, typical: null, high: null, unit: dimensionless, source: null, notes: "no checked source yet"}
+    quality_factor: {low: null, typical: 6000.0, high: null, unit: dimensionless, source: huang2020,
+      notes: "measured Q about 6000 of silicon add-drop weight-bank rings near 1550 nm (Section II.A); not labelled loaded or intrinsic, treated as loaded. One design (D-058)."}
+    resonance_linewidth: {low: null, typical: 32.2, high: null, unit: GHz, source: huang2020, source_type: estimate,
+      notes: "AWEN estimate (D-058): linewidth = (c / 1550 nm) / Q = 193.4 THz / 6000 = 32.2 GHz for the huang2020 rings."}
     thermal_tuning_power: {low: null, typical: null, high: null, unit: mW, source: null,
       notes: "no continuous mW source yet; heater efficiency and energy-per-bit are in thermal.* (zortman2012)"}
     locking_overhead: {low: null, typical: null, high: null, unit: mW, source: null, notes: "no checked source yet"}
@@ -392,6 +402,8 @@ parameters:
         separately reported. Not a host-link (PCIe/CXL) figure, not GDDR, and not a claim about photonic memory.
         Approximate. Convert to energy per byte only as bytes x 8 bits/byte x this value.
   system:
+    pace_loop_latency: {low: null, typical: 5.0, high: 26.0, unit: ns, source: hua2025,
+      notes: "measured lowest latency of 5 ns per Ising loop with more than 92.72% convergence (typical); the loop latency is configurable from 1 to 26 ns at a 1 GHz system clock (high). The abstract's 3 ns per cycle is a design figure the authors expect in future devices (Ising demonstration, read in the Europe PMC full text). A whole photonic-plus-electronic loop, not a readout or boundary breakdown (D-058)."}
     end_to_end_optical_loss: {low: null, typical: 10.0, high: null, unit: dB, source: bandyopadhyay2024,
       notes: "measured end-to-end loss of one photonic DNN chip including 2.5 dB fiber-to-chip coupling, 91 layers of optical components from input to on-chip readout (main text). Depends on depth and coupling; one system (D-057)."}
     pace_enob:
