@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Spec: eight measured sources in `awen-spec/hardware_assumptions.yaml` (D-056): per-MZI insertion loss
+  (bandyopadhyay2024), GPU launch overhead and PCIe small-read latency (zhang2020, neugebauer2018), TIA input
+  noise and power (takahashi2023, new `receiver` group), SNSPD efficiency, dark count, jitter and maximum
+  count rate (reddy2020, marsili2013, craiciu2023, new `single_photon_detector` group) and silicon dn/dT
+  (frey2006). Seven inventory entries now compare against them. Data only; no mapping or result changed.
 - Spec: status `design_choice` in `awen-spec/hardcoded_device_defaults.yaml` for 70 defaults that AWEN sets
   rather than measures (tile sizes, operating point and band, budgets and thresholds, policy bounds, dataset
   parameter, heuristics, pre-measurement initial values, fallbacks, the synthetic calibration fixture), checked by
