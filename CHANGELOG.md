@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Models: E-040 capability lookup also finds the checkout when `awen_models` is installed as a wheel;
+  regression coverage for the installed-package path. Energy calculations and registered inputs are unchanged.
+
 - Models: `awen_models.width_scaling` (E-040 engine, `awen.energy-per-mac-width-curve.v1`): closed-form
   counts for the `llama-width` family, `energy_accounting.account` with the E-036 terms and `scenario_envelope_v1`
   unchanged, per-MAC envelopes split by count class, width asymptotes, E-024/E-036 anchors and a 12-capture

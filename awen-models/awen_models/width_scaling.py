@@ -76,7 +76,12 @@ DISCLOSURE = ("closed-form counts (L1 under host_partial_sums, L0 under the hypo
 @functools.lru_cache(maxsize=None)
 def bundled_core_k() -> int:
     """``matrix_core.k`` of the bundled ``pace_like_128`` capability; larger ``tile_k`` are hypothetical core sizes."""
-    root = ea.find_assumptions(Path(__file__).resolve().parent).parents[1]
+    try:
+        assumptions = ea.find_assumptions(Path(__file__).resolve().parent)
+    except FileNotFoundError:
+        # A wheel lives outside the checkout; the documented commands run from the repository.
+        assumptions = ea.find_assumptions()
+    root = assumptions.parents[1]
     return int(json.loads((root / BUNDLED_CAPABILITY).read_text(encoding="utf-8"))["matrix_core"]["k"])
 
 

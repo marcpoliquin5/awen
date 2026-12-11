@@ -189,3 +189,15 @@ def test_registered_inputs_match_the_preregistration():
     for sha in ws.REGISTERED_INPUTS["e040"].values():
         assert sha in text
     assert ws.TOTAL_RULE == ea.TOTAL_RULE_E036 and ws.TRANSMITTERS == tuple(ea.TRANSMITTER_MODELS)
+
+
+def test_bundled_core_lookup_from_installed_package_uses_checkout(tmp_path, monkeypatch):
+    installed = tmp_path / "site-packages" / "awen_models" / "width_scaling.py"
+    monkeypatch.setattr(ws, "__file__", str(installed))
+    monkeypatch.chdir(ASSUMPTIONS.parents[1])
+    expected = json.loads((ASSUMPTIONS.parents[1] / ws.BUNDLED_CAPABILITY).read_text())["matrix_core"]["k"]
+    ws.bundled_core_k.cache_clear()
+    try:
+        assert ws.bundled_core_k() == expected
+    finally:
+        ws.bundled_core_k.cache_clear()
