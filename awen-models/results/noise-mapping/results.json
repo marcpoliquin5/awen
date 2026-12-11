@@ -1,0 +1,511 @@
+{
+  "anchors": {
+    "r1_25gsps": {
+      "got": 706.5388272289583,
+      "want": 706.5388272289583
+    },
+    "r3_shot_10db": {
+      "got": 0.0009243885572636648,
+      "want": 0.0009243885572636648
+    }
+  },
+  "central": {
+    "contract.crosstalk_db": {
+      "high": -1.8279003035213168,
+      "low": -42.431605754696946,
+      "typical": -26.731605754696947
+    },
+    "contract.thermal_noise_electrons": {
+      "typical": 706.5388272289583
+    },
+    "descriptor.detector_noise_fraction": {
+      "typical": 3.307193042663219e-06
+    },
+    "descriptor.shot_noise_fraction": {
+      "typical": 0.0009243885572636648
+    },
+    "descriptor.thermal_noise_fraction": {
+      "typical": 0.0024106942385997733
+    },
+    "hal.crosstalk_db": {
+      "high": -1.8279003035213168,
+      "low": -42.431605754696946,
+      "typical": -26.731605754696947
+    }
+  },
+  "code_defaults": {
+    "contract.crosstalk_db": -35.0,
+    "contract.thermal_noise_electrons": 100.0,
+    "descriptor.detector_noise_fraction": 2e-05,
+    "descriptor.shot_noise_fraction": 5e-05,
+    "descriptor.thermal_noise_fraction": 2e-05,
+    "hal.crosstalk_db": -20.0
+  },
+  "command": "python -m awen_models.noise_mapping --registration e047 --out results/noise-mapping/results.json",
+  "enob_checks": [
+    {
+      "check": "ENOB",
+      "loss_db": 7.5,
+      "unit": "bits",
+      "value": 8.567786626313866
+    },
+    {
+      "check": "ENOB",
+      "loss_db": 10.0,
+      "unit": "bits",
+      "value": 7.805826963032258
+    }
+  ],
+  "environment": {
+    "commit": "aa776b380a41c624339c8191175aeee50a7004c9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "pyyaml": "6.0.4"
+  },
+  "evidence_level": "L0",
+  "failures": [],
+  "input_sha256": {
+    "assumptions": "13603675310f9e1d4ade3c5e2d82631ad26b91fe40d1ea7de3a41f7688877ff5",
+    "capability": "d60ff9a27e69e249fe73959afd26055a84622259a9bf16d5b555bf1555744d68",
+    "hal": "08e81a3e950e9ac7bb05decbe691cdc50a02cad6b1fef70fa581e6a56f3d0cb6",
+    "inventory": "db26db288ce6be341dec9f478699c311a571bf287912f30ddc6c053eaab9ee38",
+    "noise": "ae43608e5a7e9e5c4648b179e6cb549271843158b693066a7740bb68873ab7b7",
+    "precision": "184895576355d23514d7cef0fb3fa3714c75e689de8e92f20bfae016b3a1cb5d"
+  },
+  "inputs": {
+    "dark_current_nA": {
+      "corner": "typical",
+      "path": "photodetector.dark_current",
+      "source": "chen2016",
+      "unit": "nA",
+      "value": 2.4
+    },
+    "end_to_end_loss_dB": {
+      "corner": "typical",
+      "path": "system.end_to_end_optical_loss",
+      "source": "bandyopadhyay2024",
+      "unit": "dB",
+      "value": 10.0
+    },
+    "er_db_high": {
+      "corner": "high",
+      "path": "mzi.extinction_ratio",
+      "source": "demarinis2021",
+      "unit": "dB",
+      "value": 42.5
+    },
+    "er_db_low": {
+      "corner": "low",
+      "path": "mzi.extinction_ratio",
+      "source": "demarinis2021",
+      "unit": "dB",
+      "value": 22.9
+    },
+    "er_db_typical": {
+      "corner": "typical",
+      "path": "mzi.extinction_ratio",
+      "source": "demarinis2021",
+      "unit": "dB",
+      "value": 26.8
+    },
+    "laser_total_mW": {
+      "corner": "high",
+      "path": "laser.pace_total_power_bound",
+      "source": "hua2025",
+      "unit": "mW",
+      "value": 120.0
+    },
+    "responsivity_A_per_W": {
+      "corner": "typical",
+      "path": "photodetector.responsivity",
+      "source": "hua2025",
+      "unit": "A/W",
+      "value": 1.0
+    },
+    "tia_noise_uA": {
+      "corner": "typical",
+      "path": "receiver.tia_input_noise_current",
+      "source": "takahashi2023",
+      "unit": "uA",
+      "value": 2.83
+    }
+  },
+  "inventory_defaults": {
+    "contract.crosstalk_db": -35.0,
+    "contract.thermal_noise_electrons": 100.0,
+    "descriptor.detector_noise_fraction": 2e-05,
+    "descriptor.shot_noise_fraction": 5e-05,
+    "descriptor.thermal_noise_fraction": 2e-05,
+    "hal.crosstalk_db": -20.0
+  },
+  "note": "L0 closed-form estimates from labelled published points of different chips; not one device, not measured, no savings, speedup or hardware claim.",
+  "points": [
+    {
+      "inputs": [
+        "tia_noise_uA"
+      ],
+      "note": "TIA bandwidth 19.6 GHz is a post-layout simulation",
+      "rate_gsps": 25.0,
+      "rule": "R1",
+      "unit": "electrons rms per sample",
+      "value": 706.5388272289583
+    },
+    {
+      "inputs": [
+        "tia_noise_uA"
+      ],
+      "note": "TIA bandwidth 19.6 GHz is a post-layout simulation",
+      "rate_gsps": 1.0,
+      "rule": "R1",
+      "unit": "electrons rms per sample",
+      "value": 2821.1943686195186
+    },
+    {
+      "bound": "spread",
+      "depth": 8,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -22.32008053022313
+    },
+    {
+      "bound": "adjacent",
+      "depth": 8,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -13.869100130080565
+    },
+    {
+      "bound": "spread",
+      "depth": 64,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -22.831605754696945
+    },
+    {
+      "bound": "adjacent",
+      "depth": 64,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -4.838200260161129
+    },
+    {
+      "bound": "spread",
+      "depth": 128,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -22.865937513080887
+    },
+    {
+      "bound": "adjacent",
+      "depth": 128,
+      "er_db": 22.9,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -1.8279003035213168
+    },
+    {
+      "bound": "spread",
+      "depth": 8,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -26.220080530223132
+    },
+    {
+      "bound": "adjacent",
+      "depth": 8,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -17.769100130080567
+    },
+    {
+      "bound": "spread",
+      "depth": 64,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -26.731605754696947
+    },
+    {
+      "bound": "adjacent",
+      "depth": 64,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -8.738200260161129
+    },
+    {
+      "bound": "spread",
+      "depth": 128,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -26.765937513080885
+    },
+    {
+      "bound": "adjacent",
+      "depth": 128,
+      "er_db": 26.8,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -5.727900303521318
+    },
+    {
+      "bound": "spread",
+      "depth": 8,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -41.92008053022313
+    },
+    {
+      "bound": "adjacent",
+      "depth": 8,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -33.46910013008056
+    },
+    {
+      "bound": "spread",
+      "depth": 64,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -42.431605754696946
+    },
+    {
+      "bound": "adjacent",
+      "depth": 64,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -24.43820026016113
+    },
+    {
+      "bound": "spread",
+      "depth": 128,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -42.46593751308089
+    },
+    {
+      "bound": "adjacent",
+      "depth": 128,
+      "er_db": 42.5,
+      "inputs": [
+        "er_db_low",
+        "er_db_typical",
+        "er_db_high"
+      ],
+      "rule": "R2",
+      "unit": "dB",
+      "value": -21.427900303521316
+    },
+    {
+      "full_scale_photoelectrons": 2081090.0765033755,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 7.5,
+      "quantity": "shot_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 0.0006931936262652055
+    },
+    {
+      "full_scale_photoelectrons": 2081090.0765033755,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 7.5,
+      "quantity": "thermal_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 0.0013556329927629362
+    },
+    {
+      "full_scale_photoelectrons": 2081090.0765033755,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 7.5,
+      "quantity": "detector_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 1.8597713182715373e-06
+    },
+    {
+      "full_scale_photoelectrons": 1170282.9514613932,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 10.0,
+      "quantity": "shot_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 0.0009243885572636648
+    },
+    {
+      "full_scale_photoelectrons": 1170282.9514613932,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 10.0,
+      "quantity": "thermal_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 0.0024106942385997733
+    },
+    {
+      "full_scale_photoelectrons": 1170282.9514613932,
+      "inputs": [
+        "responsivity_A_per_W",
+        "laser_total_mW",
+        "end_to_end_loss_dB",
+        "dark_current_nA",
+        "tia_noise_uA"
+      ],
+      "loss_db": 10.0,
+      "quantity": "detector_noise_fraction",
+      "rule": "R3",
+      "unit": "fraction",
+      "value": 3.307193042663219e-06
+    }
+  ],
+  "predictions": {
+    "P1": {
+      "kept": true
+    },
+    "P2": {
+      "kept": true
+    },
+    "P3": {
+      "kept": true
+    },
+    "P4": {
+      "enob": {
+        "7.5": 8.567786626313866,
+        "10.0": 7.805826963032258
+      },
+      "kept": true,
+      "measured_enob": 7.61
+    }
+  },
+  "registration": "e047",
+  "rev": "a74ddc9be9d32628db3cf14172f31ad8837d0146",
+  "schema": "awen.noise-mapping-rules.v1",
+  "verdict": "pass"
+}

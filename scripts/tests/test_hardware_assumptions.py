@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 82
+    assert len(ALL_PARAMS) == 87
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -419,3 +419,18 @@ def test_d060_adc_bits_and_power_limit_inputs():
     assert p["thermal"]["silicon_tpa_coefficient"]["typical"] == 0.8
     assert DATA["sources"]["byrd2017"]["doi"] == "10.1364/OL.42.000851"
     assert DATA["sources"]["dinu2003"]["doi"] == "10.1063/1.1571665"
+
+
+def test_d061_noise_mapping_entries_equal_the_stored_e047_result():
+    import json
+    result = json.loads((PATH.parents[1] / "awen-models/results/noise-mapping/results.json").read_text(encoding="utf-8"))
+    assert result["verdict"] == "pass" and result["registration"] == "e047"
+    c = result["central"]
+    nm = DATA["parameters"]["noise_mapping"]
+    assert nm["thermal_noise_electrons"]["typical"] == round(c["contract.thermal_noise_electrons"]["typical"], 1)
+    for corner in ("low", "typical", "high"):
+        assert nm["adjacent_crosstalk"][corner] == round(c["contract.crosstalk_db"][corner], 2)
+    for name in ("shot", "thermal", "detector"):
+        assert nm[f"pace_like_{name}_noise_fraction"]["typical"] == pytest.approx(
+            c[f"descriptor.{name}_noise_fraction"]["typical"], rel=1e-3)
+    assert all(e["source_type"] == "estimate" and "E-047" in e["notes"] for e in nm.values())

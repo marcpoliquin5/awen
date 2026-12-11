@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Models: `awen_models.noise_mapping` (E-047, `awen.noise-mapping-rules.v1`) and its registered run: pass, P1-P4
+  kept, results in `awen-models/results/noise-mapping/`. Spec: the E-047 central values stored as
+  `noise_mapping.*` estimates; six noise defaults now compare against them (D-061). Unsourced 17 to 11.
 - Spec: PACE 8-bit readout resolution (hua2025 SI), Ge detector saturation 6 mW (byrd2017) and silicon TPA
   0.8 cm/GW (dinu2003); the noise contract's 8-bit ADC now matches a stored value (D-060). Unsourced 19 to 17.
 - Spec: PACE measured loop latency (5 ns, 1-26 ns configurable) and a 120 mW total laser bound (hua2025),

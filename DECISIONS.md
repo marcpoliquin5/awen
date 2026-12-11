@@ -623,3 +623,14 @@ readout latency, time-tagger latency and host-to-accelerator dispatch overhead. 
 instruction energies were read from the rendered Table I but are not stored: they are microjoules per
 instruction with no per-operation normalization, so they cannot give energy per MAC.
 Reversible: data entries with notes.
+
+## D-061 · Store the E-047 noise-mapping results and compare six defaults
+Decided by: agent, 2026-12-11 ET, after the registered E-047 run (pass, P1 to P4 kept), at Marc's request.
+E-047 ran with the registered command after #342 merged; verdict pass, byte-identical on repeat. Its central
+values are stored as `noise_mapping.*` L0 estimates (thermal noise 706.5 electrons, adjacent crosstalk
+-42.43 / -26.73 / -1.83 dB, PACE-like shot 9.244e-4, thermal 2.411e-3, detector 3.307e-6), and the six
+defaults now compare against them (`differs_from_assumption`). No code default changes; replacing the
+defaults with these values is a separate decision for Marc (accuracy effects first, follow-up (a) of the
+registration). Disclosed: the driver was executed once on the pinned inputs, stdout only, before the
+registration merged; its numbers equal the hand algebra already in the preregistration.
+Reversible: data entries with notes.
