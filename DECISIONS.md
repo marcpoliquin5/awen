@@ -515,3 +515,17 @@ the continuous-hold grid with corrected baselines, retaining the original E-044
 outcome. E-045 GPU telemetry does not use the heater point and is unaffected.
 Rejected: silently rewriting old results, retaining a known source-unit error,
 or treating mW*us as pJ. Reversible: source correction with an explicit audit trail.
+
+## D-054 · Repeat continuous holding with the corrected source point (E-046)
+Decided by: agent, 2026-12-11 ET, before corrected implementation/run, under Marc's request.
+After D-053 fixes 66.9 mW*us to 66,900 pJ, recompute E-044's identical 1,620-point
+grid using directly recomputed corrected legacy envelopes. Anchor every corrected
+bound to the old bound plus the independent unit-conversion delta. Preserve E-044
+and older records with explicit invalid-source notices; keep its original P2
+predicate, expected not kept for corrected P=1 inputs. The original outcomes and
+that algebra are disclosed before this correction/replication. No new physical
+mapping, rate, default, photonic/electronic comparison or model choice.
+See research/experiments/hold-and-laptop-energy/E046-PREREGISTRATION.md.
+Rejected: relabeling the old outcome as corrected, hiding a reversed comparison,
+or rerunning a changed input without a new registration. Registration and run
+are separate PRs. Reversible: a new dated registration.
