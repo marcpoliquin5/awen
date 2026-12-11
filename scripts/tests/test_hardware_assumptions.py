@@ -6,7 +6,7 @@ import pytest
 import yaml  # required: CI pins pyyaml==6.0.3; a missing yaml must fail, not skip
 
 PATH = Path(__file__).resolve().parents[2] / "awen-spec" / "hardware_assumptions.yaml"
-DATA = yaml.safe_load(PATH.read_text())
+DATA = yaml.safe_load(PATH.read_text(encoding="utf-8"))
 
 
 def leaves(node, prefix=""):
