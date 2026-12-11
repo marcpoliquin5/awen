@@ -1,6 +1,6 @@
 # AWEN status
 
-Updated 2026-11-12 ET (time of this commit). Latest: `80d1210` (#295, photodetector quantum efficiency 0.552/0.592/0.632 added as an AWEN estimate from the chen2016 measured responsivity at 1550 nm (eta = 0.79990 * R), D-045, data only; the two 0.8 QE defaults now point at it as differs_from_assumption and no default or opt-in output changed; PR gate run 43329617477 passed on head `25a7d63`), after `b868dbb` (#293), after `f8385da` (#292, vaskasi2022 laser RIN bound, D-044). Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
+Updated 2026-12-10 ET (time of this commit). Latest: `930a967` (#311, `serde_json` 1.0.157 for RUSTSEC-2026-0649, -0650 and -0659, lockfile-only in `awen-compiler`, `awen-runtime` and `awen-native`. The required gate on main had failed since the 2026-12-07 scheduled run at "Audit Rust dependencies" and is green again on `930a967`). Since the last update: `b6ebef7` (#309), `6b96b2f` (#308), `5494912` (#307), `9663ab0` (#305, runtime, calibration and Studio integration), `f19edae` (#304, static scheduler dependency order), `052e329` (#301), `06637bd` (#296, session report for #295), `80d1210` (#295, D-045). Open: E-040 registration #310 (D-046, not run), E-040 engine #313 (draft, not run), Claude Code research skills #312 (tooling). Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 The full merge chain and gate-run list from `0235668` (#125) to `fed7c1a` (#282) moved to [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 1).
 Truth-table test counts were measured at `0235668`; the inventory counts at `14385b9` (gate runs for those commits: same file, section 1).
 
@@ -123,26 +123,20 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 
 CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit and a bounded, retried `apt-get update`, so a stalled mirror fails that step instead of cancelling the whole gate.
 
-1. Phase 2 (needs no decision from Marc): E-039 is run (#282, pass). Next, source a verified on-chip phase-shifter
-   drift rate (programmed mesh phases, not input-path phase; read the full text and check Crossref before use), or
-   sourced values for the simulator default contract's noise terms (or a registered rule that maps the stored per-MZI
-   extinction ratio to `crosstalk_db`), and register its use before any run. Lead not
-   yet verified: Chaboyer et al., Optics Express 25(26) 33056 (2017), doi:10.1364/OE.25.033056 (full text still
-   not read, publisher captcha again 2026-11-10 06:24 ET, no arXiv or repository copy version; abstract gives a bound, no drift over more than 12 h and short-term stability better than 6 mrad, no
-   rate). Checked and not usable: Ceccarelli et al., J. Lightwave Technol. 37(17) 4275 (2019), doi:10.1109/JLT.2019.2923126 (Crossref checked),
-   arXiv:2006.08707 (full text read 2026-11-09; heater resistance stability only, no phase drift rate). Sourced so far for the
-   default contract: per-heater insertion loss only (#286; `mzi.insertion_loss` and the total path loss stay null) and the detector 3-dB bandwidth (#288, chen2016, typical 67 GHz; default stays 10 GHz); a per-MZI extinction ratio is stored but not mapped (#290, D-043; mapping it to `crosstalk_db` needs a registered composition rule over mesh depth and programmed phases); laser RIN has a measured upper bound only (#292, D-044: below -150 dB/Hz to 6 GHz, equal to the default; no level); quantum efficiency has an AWEN estimate stored but not mapped (#295, D-045: 0.592 typical vs the 0.8 default; applying it needs a registered use). Still unsourced: total path loss, phase sigma, thermal noise, crosstalk, ADC bits. The real-weight open-model run waits on Marc (download, model choice). P1-7's CUDA
-   log is still Marc's laptop run: `python scripts/phase1_devices.py --require-cuda --out phase1-devices-cuda.json` (not run).
-2. Get Marc's answers on D-007 to D-012 (starting with the AWEN-Mini base model, Phase 1 session P1-1, which also
-   unblocks P1-4), on the PACE reference-descriptor proposal in draft #138 (DAC 10 to 8 bits, effective bits 8 to 7,
-   ADC 4.0 to 6.35 pJ), and on the agent decisions D-018 to D-045 (H2 counting rule, amendments A1 and A2, H4
-   definitions, cu129 lockfile, sim-to-real model B, recalibration drift model, conversions counting rule,
-   energy accounting rule, DAC published designs, modulator points, host-transfer byte rule, memory-movement byte
-   rule, HBM2 memory energy point, harris2014 weight-hold energy, diamantopoulos2021 laser energy-per-bit,
-   zortman2012 thermal heater energy-per-bit, sun2016 tuner-logic control energy-per-bit, li2018 host-link PHY
-   energy-per-bit, scenario_envelope_v1 total rule, energy per lowered MAC,
-   AWEN-Mini accuracy axis, recalibration time axis, phase-shifter insertion loss as a per-heater value, chen2016 detector bandwidth applied opt-in, demarinis2021 extinction ratio stored unmapped, vaskasi2022 RIN bound at the high corner, chen2016-derived quantum efficiency stored unmapped).
-3. Get Marc's answer on landing the research stacks on main as research code: H3 (#136, then #144), H1 (#137,
-   #148, #150), H2 (#153) and H4 (#161, verdict kept).
+1. **Run E-040** (lane L2). After #310 merges, run the registered command from #313 on Linux with `awen_native`,
+   `torch` and `transformers` installed (`python -m awen_models.width_scaling --registration e040 --out
+   results/energy-per-mac-width/results.json` from `awen-models/`). Store README, SHA256SUMS and env.txt as in
+   `results/energy-per-mac/`. Report the verdict and P1 (kept or not, with the max ratio) in EXPERIMENTS.md.
+   Clarifications C1-C4 were recorded in the preregistration before any run.
+2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
+   - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
+   - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
+   - a measured electronic baseline (MLPerf Inference: Power, not TDP / peak FLOPS) to unlock the crossover
+     registration that E-040 deferred;
+   - the energy accounting has no continuous thermo-optic hold-power term (E-031 charges P_pi*tau per write only);
+     adding one needs a registered time/rate model.
+3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-046; the PACE descriptor draft #138; landing
+   the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and
+   #303 (carried into #305), #210 (superseded by #302), #206 (main already past that serde_json).
 
 Wiring slices 2a (#134) and 2b (#135) are merged; replacing further literals waits on sourced values.
