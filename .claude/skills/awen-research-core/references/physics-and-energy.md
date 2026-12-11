@@ -37,7 +37,7 @@ Thermo-optic shifters dissipate continuously: `P ~ (phi/pi) * P_pi`.
 - N x N Clements/Reck mesh: N(N-1)/2 MZIs, ~2 shifters each. awen P_pi = 24.77 mW (harris2014), tau 2.69 us.
 - **Example:** 128x128, mean phase pi/2: 16,256 shifters x 12.4 mW = 201 W (`hold --mesh-n 128 --p-pi-mw 24.77`).
 - An SVD weight matrix W = U S V needs two unitary meshes plus a diagonal (roughly double).
-- awen E-031 charges P_pi*tau = 66.9 pJ per weight write (a reconfiguration figure of merit, not continuous hold).
+- P_pi*tau = 24.77 mW x 2.69 us = 66.9 mW*us = 66,900 pJ (66.9 nJ) per pi reconfiguration. E-031 used 66.9 pJ, a 1000x unit error fixed in D-053 (#334); E-044/E-046 add continuous hold. mW*us to pJ is x1000.
   **Known gap:** awen's accounting does not include continuous thermo-optic hold power (`phase_shifter` notes say
   "not included"). Per MAC it is P_hold / MAC rate: a 64x64 mesh holding ~50 W at 1 G vectors/s is ~12 pJ/MAC,
   above E-037's lower bound. Adding it needs a registered term (rate assumption + sourced P_pi) - a strong lead.
