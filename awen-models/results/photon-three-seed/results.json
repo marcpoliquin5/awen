@@ -1,0 +1,1038 @@
+{
+  "version": "awen.photon-noise-training.v1",
+  "fidelity": "simulated",
+  "evidence": "Accuracies are measured on the MNIST test set with GEMMs executed by the AWEN Rust compact noise model (simulated, not hardware). Optical energy per MAC is modeled photon energy only.",
+  "dataset": {
+    "name": "mnist",
+    "license": "MNIST (LeCun, Cortes, Burges), CC BY-SA 3.0",
+    "test_examples": 10000,
+    "files": {
+      "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+    }
+  },
+  "settings": {
+    "hidden": 128,
+    "epochs": 3,
+    "batch_size": 128,
+    "lr": 0.002,
+    "tile_k": 64,
+    "train_limit": null,
+    "test_limit": null
+  },
+  "base_contract": {
+    "version": "awen.photonic-noise-contract.v1",
+    "photons_per_mac": 1000.0,
+    "quantum_efficiency": 0.8,
+    "insertion_loss_db": 6.0,
+    "phase_sigma_rad": 0.002,
+    "drift_rad_per_sqrt_s": 0.0,
+    "seconds_since_calibration": 0.0,
+    "rin_db_per_hz": -150.0,
+    "detection_bandwidth_hz": 10000000000.0,
+    "thermal_noise_electrons": 100.0,
+    "crosstalk_db": -35.0,
+    "dac_bits": 8,
+    "adc_bits": 8
+  },
+  "wavelength_m": 1.55e-06,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "points": [
+    {
+      "photons_per_mac": 10.0,
+      "tile_effective_bits": -0.438622289544398,
+      "optical_energy_per_mac_j": 1.2815779723541476e-18
+    },
+    {
+      "photons_per_mac": 30.0,
+      "tile_effective_bits": 1.1282674489608686,
+      "optical_energy_per_mac_j": 3.844733917062443e-18
+    },
+    {
+      "photons_per_mac": 100.0,
+      "tile_effective_bits": 2.803990577863092,
+      "optical_energy_per_mac_j": 1.2815779723541474e-17
+    },
+    {
+      "photons_per_mac": 300.0,
+      "tile_effective_bits": 4.230939307549711,
+      "optical_energy_per_mac_j": 3.8447339170624424e-17
+    },
+    {
+      "photons_per_mac": 1000.0,
+      "tile_effective_bits": 5.543519656019143,
+      "optical_energy_per_mac_j": 1.2815779723541477e-16
+    },
+    {
+      "photons_per_mac": 3000.0,
+      "tile_effective_bits": 6.384579702707445,
+      "optical_energy_per_mac_j": 3.8447339170624426e-16
+    },
+    {
+      "photons_per_mac": 10000.0,
+      "tile_effective_bits": 6.895412250520888,
+      "optical_energy_per_mac_j": 1.2815779723541477e-15
+    },
+    {
+      "photons_per_mac": 100000.0,
+      "tile_effective_bits": 7.176414955419099,
+      "optical_energy_per_mac_j": 1.2815779723541474e-14
+    }
+  ],
+  "runs": [
+    {
+      "regime": {
+        "name": "standard",
+        "noisy": false,
+        "photons_per_mac": null
+      },
+      "seed": 1,
+      "train_seconds": 0.8551164300001801,
+      "final_train_loss": 0.1021889529377222,
+      "ideal_accuracy": 0.9698,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.1006,
+          "ci95": [
+            0.09485686421673978,
+            0.1066498849505001
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1055,
+          "ci95": [
+            0.09962968990101843,
+            0.11167329594393934
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1397,
+          "ci95": [
+            0.133043415658282,
+            0.14663330373319652
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.3471,
+          "ci95": [
+            0.33782978385400314,
+            0.35648764716169784
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8133,
+          "ci95": [
+            0.8055426656705145,
+            0.8208167121109171
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9433,
+          "ci95": [
+            0.9385945794227111,
+            0.9476649551145011
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9627,
+          "ci95": [
+            0.9588046617408381,
+            0.9662399731122366
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.968,
+          "ci95": [
+            0.964366665358679,
+            0.9712738989621313
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "standard",
+        "noisy": false,
+        "photons_per_mac": null
+      },
+      "seed": 2,
+      "train_seconds": 0.8706412480000836,
+      "final_train_loss": 0.09264314033091069,
+      "ideal_accuracy": 0.9721,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.0975,
+          "ci95": [
+            0.09183953378321137,
+            0.10346959626139067
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.0983,
+          "ci95": [
+            0.09261803028883869,
+            0.10429048533579893
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1359,
+          "ci95": [
+            0.12932307928943598,
+            0.14275655859687358
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.3693,
+          "ci95": [
+            0.35989261414462453,
+            0.37880776671706357
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8367,
+          "ci95": [
+            0.8293260127478981,
+            0.8438153932495738
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9472,
+          "ci95": [
+            0.9426425217015723,
+            0.9514140175383133
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9629,
+          "ci95": [
+            0.9590141544995893,
+            0.9664303267484943
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.9684,
+          "ci95": [
+            0.9647873907946463,
+            0.9716528663161821
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "standard",
+        "noisy": false,
+        "photons_per_mac": null
+      },
+      "seed": 3,
+      "train_seconds": 0.8622373509999761,
+      "final_train_loss": 0.09680066622793675,
+      "ideal_accuracy": 0.9695,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.0915,
+          "ci95": [
+            0.08600472780715163,
+            0.09730901038718362
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.0937,
+          "ci95": [
+            0.08814333644098449,
+            0.09956871209844859
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1247,
+          "ci95": [
+            0.11836834209736188,
+            0.13131989766844968
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.331,
+          "ci95": [
+            0.3218432089560621,
+            0.3402865872614229
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8123,
+          "ci95": [
+            0.8045273433497913,
+            0.8198328024565957
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9422,
+          "ci95": [
+            0.9374539649814815,
+            0.9466064143831818
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9626,
+          "ci95": [
+            0.958699926133756,
+            0.9661447855218143
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.968,
+          "ci95": [
+            0.964366665358679,
+            0.9712738989621313
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-100",
+        "noisy": true,
+        "photons_per_mac": 100.0
+      },
+      "seed": 1,
+      "train_seconds": 6.872134431999939,
+      "final_train_loss": 1289.74060546875,
+      "ideal_accuracy": 0.8694,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.1055,
+          "ci95": [
+            0.09962968990101843,
+            0.11167329594393934
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1499,
+          "ci95": [
+            0.14303781636285753,
+            0.15703106917407458
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.511,
+          "ci95": [
+            0.5012000282253684,
+            0.5207915235001208
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.8138,
+          "ci95": [
+            0.8060503578248368,
+            0.8213086359441168
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8626,
+          "ci95": [
+            0.8557129408634553,
+            0.8692085732876685
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.8676,
+          "ci95": [
+            0.8608156801978565,
+            0.8741019938284896
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.8689,
+          "ci95": [
+            0.862142901234111,
+            0.8753737743597928
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.8696,
+          "ci95": [
+            0.8628576476456876,
+            0.8760584903307475
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-100",
+        "noisy": true,
+        "photons_per_mac": 100.0
+      },
+      "seed": 2,
+      "train_seconds": 6.822321676000001,
+      "final_train_loss": 1263.4281921386719,
+      "ideal_accuracy": 0.8693,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.1048,
+          "ci95": [
+            0.0989476035979539,
+            0.11095591986447276
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1441,
+          "ci95": [
+            0.13735328928660237,
+            0.15112005079507188
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.5075,
+          "ci95": [
+            0.4977001036752012,
+            0.5172941361376322
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.8057,
+          "ci95": [
+            0.7978282551734526,
+            0.813336959597641
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8544,
+          "ci95": [
+            0.8473508806209898,
+            0.8611769313347694
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.8635,
+          "ci95": [
+            0.856631208563129,
+            0.8700896143655347
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.8664,
+          "ci95": [
+            0.8595907417043952,
+            0.8729278539518973
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.8672,
+          "ci95": [
+            0.8604073473567385,
+            0.8737106338795896
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-100",
+        "noisy": true,
+        "photons_per_mac": 100.0
+      },
+      "seed": 3,
+      "train_seconds": 6.828945560000193,
+      "final_train_loss": 1335.4829626464843,
+      "ideal_accuracy": 0.8701,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.1005,
+          "ci95": [
+            0.09475950362597002,
+            0.10654732234376543
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1421,
+          "ci95": [
+            0.1353939795164642,
+            0.14908089661512108
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.5007,
+          "ci95": [
+            0.4909016226315599,
+            0.5104978397509714
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.8129,
+          "ci95": [
+            0.8051365268425268,
+            0.8204231581488868
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.8607,
+          "ci95": [
+            0.8537746938040456,
+            0.8673482795944936
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.869,
+          "ci95": [
+            0.8622450040357702,
+            0.8754715947556381
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.8707,
+          "ci95": [
+            0.8639809476226201,
+            0.8771343455263638
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.8705,
+          "ci95": [
+            0.8637766996532072,
+            0.8769387471007677
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-1000",
+        "noisy": true,
+        "photons_per_mac": 1000.0
+      },
+      "seed": 1,
+      "train_seconds": 6.533235826999999,
+      "final_train_loss": 0.6216468027234078,
+      "ideal_accuracy": 0.9552,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.1025,
+          "ci95": [
+            0.09670705429452642,
+            0.10859823562529794
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1092,
+          "ci95": [
+            0.10323636013941712,
+            0.1154637840132052
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1868,
+          "ci95": [
+            0.17928167513983664,
+            0.19455887027623628
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.5714,
+          "ci95": [
+            0.5616748399697328,
+            0.5810703230484421
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.9088,
+          "ci95": [
+            0.9029992065864447,
+            0.9142868248117333
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9452,
+          "ci95": [
+            0.9405658653339477,
+            0.9494922099558489
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9526,
+          "ci95": [
+            0.9482585088939544,
+            0.9565938830111713
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.9534,
+          "ci95": [
+            0.9490917152994771,
+            0.9573600621856841
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-1000",
+        "noisy": true,
+        "photons_per_mac": 1000.0
+      },
+      "seed": 2,
+      "train_seconds": 6.827363833999925,
+      "final_train_loss": 0.6757764598727226,
+      "ideal_accuracy": 0.9589,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.0997,
+          "ci95": [
+            0.09398068389822223,
+            0.10572675649147764
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1022,
+          "ci95": [
+            0.09641487653334872,
+            0.10829064379396232
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1808,
+          "ci95": [
+            0.1733799223823171,
+            0.18846523118348907
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.5659,
+          "ci95": [
+            0.556162018012863,
+            0.5755873691425673
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.9112,
+          "ci95": [
+            0.9054656135521865,
+            0.9166185745860983
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9499,
+          "ci95": [
+            0.9454487986700216,
+            0.954005666902484
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9559,
+          "ci95": [
+            0.9516976754391525,
+            0.9597521819836198
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.9577,
+          "ci95": [
+            0.9535761353393509,
+            0.9614723396385015
+          ]
+        }
+      ]
+    },
+    {
+      "regime": {
+        "name": "noise-aware-1000",
+        "noisy": true,
+        "photons_per_mac": 1000.0
+      },
+      "seed": 3,
+      "train_seconds": 6.658268939999971,
+      "final_train_loss": 0.8225048714876175,
+      "ideal_accuracy": 0.9587,
+      "sweep": [
+        {
+          "photons_per_mac": 10.0,
+          "tile_effective_bits": -0.438622289544398,
+          "optical_energy_per_mac_j": 1.2815779723541476e-18,
+          "accuracy": 0.0944,
+          "ci95": [
+            0.08882400492289012,
+            0.10028750599907406
+          ]
+        },
+        {
+          "photons_per_mac": 30.0,
+          "tile_effective_bits": 1.1282674489608686,
+          "optical_energy_per_mac_j": 3.844733917062443e-18,
+          "accuracy": 0.1004,
+          "ci95": [
+            0.09466214483512206,
+            0.10644475793710895
+          ]
+        },
+        {
+          "photons_per_mac": 100.0,
+          "tile_effective_bits": 2.803990577863092,
+          "optical_energy_per_mac_j": 1.2815779723541474e-17,
+          "accuracy": 0.1729,
+          "ci95": [
+            0.165614017606567,
+            0.18043720335638788
+          ]
+        },
+        {
+          "photons_per_mac": 300.0,
+          "tile_effective_bits": 4.230939307549711,
+          "optical_energy_per_mac_j": 3.8447339170624424e-17,
+          "accuracy": 0.5669,
+          "ci95": [
+            0.5571642586202393,
+            0.5765843605102353
+          ]
+        },
+        {
+          "photons_per_mac": 1000.0,
+          "tile_effective_bits": 5.543519656019143,
+          "optical_energy_per_mac_j": 1.2815779723541477e-16,
+          "accuracy": 0.9147,
+          "ci95": [
+            0.9090646642373802,
+            0.9200168358135602
+          ]
+        },
+        {
+          "photons_per_mac": 3000.0,
+          "tile_effective_bits": 6.384579702707445,
+          "optical_energy_per_mac_j": 3.8447339170624426e-16,
+          "accuracy": 0.9502,
+          "ci95": [
+            0.9457608143328926,
+            0.9542934208321263
+          ]
+        },
+        {
+          "photons_per_mac": 10000.0,
+          "tile_effective_bits": 6.895412250520888,
+          "optical_energy_per_mac_j": 1.2815779723541477e-15,
+          "accuracy": 0.9556,
+          "ci95": [
+            0.9513847794675595,
+            0.9594653083626995
+          ]
+        },
+        {
+          "photons_per_mac": 100000.0,
+          "tile_effective_bits": 7.176414955419099,
+          "optical_energy_per_mac_j": 1.2815779723541474e-14,
+          "accuracy": 0.9566,
+          "ci95": [
+            0.9524279643748208,
+            0.9604213554304828
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "standard": {
+      "ideal_accuracy_mean": 0.9704666666666667,
+      "sweep_accuracy_mean": [
+        0.09653333333333332,
+        0.09916666666666667,
+        0.13343333333333332,
+        0.34913333333333335,
+        0.8207666666666666,
+        0.9442333333333334,
+        0.9627333333333333,
+        0.9681333333333333
+      ],
+      "sweep_accuracy_min": [
+        0.0915,
+        0.0937,
+        0.1247,
+        0.331,
+        0.8123,
+        0.9422,
+        0.9626,
+        0.968
+      ],
+      "sweep_accuracy_max": [
+        0.1006,
+        0.1055,
+        0.1397,
+        0.3693,
+        0.8367,
+        0.9472,
+        0.9629,
+        0.9684
+      ]
+    },
+    "noise-aware-100": {
+      "ideal_accuracy_mean": 0.8696,
+      "sweep_accuracy_mean": [
+        0.10359999999999998,
+        0.14536666666666667,
+        0.5064000000000001,
+        0.8108,
+        0.8592333333333334,
+        0.8667000000000001,
+        0.8686666666666666,
+        0.8691000000000001
+      ],
+      "sweep_accuracy_min": [
+        0.1005,
+        0.1421,
+        0.5007,
+        0.8057,
+        0.8544,
+        0.8635,
+        0.8664,
+        0.8672
+      ],
+      "sweep_accuracy_max": [
+        0.1055,
+        0.1499,
+        0.511,
+        0.8138,
+        0.8626,
+        0.869,
+        0.8707,
+        0.8705
+      ]
+    },
+    "noise-aware-1000": {
+      "ideal_accuracy_mean": 0.9575999999999999,
+      "sweep_accuracy_mean": [
+        0.09886666666666666,
+        0.10393333333333334,
+        0.18016666666666667,
+        0.5680666666666666,
+        0.9115666666666667,
+        0.9484333333333334,
+        0.9547,
+        0.9559000000000001
+      ],
+      "sweep_accuracy_min": [
+        0.0944,
+        0.1004,
+        0.1729,
+        0.5659,
+        0.9088,
+        0.9452,
+        0.9526,
+        0.9534
+      ],
+      "sweep_accuracy_max": [
+        0.1025,
+        0.1092,
+        0.1868,
+        0.5714,
+        0.9147,
+        0.9502,
+        0.9559,
+        0.9577
+      ]
+    }
+  },
+  "hardware": {
+    "device": "cpu",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "processor": "x86_64",
+    "cpu_count": 24,
+    "torch_threads": 2,
+    "torch": "2.14.1+cpu",
+    "python": "3.12.16",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX"
+  }
+}

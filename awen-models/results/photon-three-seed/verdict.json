@@ -1,0 +1,73 @@
+{
+  "version": "awen.photon-three-seed-verdict.v1",
+  "mechanical_verdict": "pass",
+  "fidelity": "simulated",
+  "runs": 9,
+  "noisy_accuracies": 72,
+  "ideal_accuracies": 9,
+  "primary_photons_per_mac": 300,
+  "contrasts": {
+    "noise-aware-100": {
+      "gains_by_seed": {
+        "1": 0.46669999999999995,
+        "2": 0.43639999999999995,
+        "3": 0.48189999999999994
+      },
+      "mean": 0.4616666666666666,
+      "sample_sd": 0.02316383675761278,
+      "ci95_t_df2": [
+        0.4041245062260882,
+        0.519208827107245
+      ]
+    },
+    "noise-aware-1000": {
+      "gains_by_seed": {
+        "1": 0.2243,
+        "2": 0.19659999999999994,
+        "3": 0.23589999999999994
+      },
+      "mean": 0.21893333333333329,
+      "sample_sd": 0.020192160194821496,
+      "ci95_t_df2": [
+        0.1687732267097869,
+        0.2690934399568797
+      ]
+    }
+  },
+  "P1": "kept",
+  "historical_primary_means": {
+    "standard": 0.35695,
+    "noise-aware-100": 0.80925,
+    "noise-aware-1000": 0.5704
+  },
+  "provenance": {
+    "input_sha256": {
+      "awen-models/awen_models/photon_training.py": "02732a1e03f38cd6945b97fc02cde7a0f5a228a75b5af870c0cb5acbcdcdf047",
+      "awen-models/awen_models/data.py": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122",
+      "awen-models/awen_models/train.py": "6cf6bd0cce8d5ebd6bd984311ac70104a4be8e21a511a2ebb3971d9dc9c51f90",
+      "awen-compiler/src/noise.rs": "ae43608e5a7e9e5c4648b179e6cb549271843158b693066a7740bb68873ab7b7",
+      "awen-native/src/lib.rs": "b71fc39de4b93b4b6cfb88b3c3d47d6a9b0b1af629c2e234984c21ba90e15017",
+      "awen-native/Cargo.lock": "66ed3929aac32c4f6799bde2d8b7d8a4cb96d5cef556df4bc903519c64c98369",
+      "awen-spec/fixtures/photonic_noise_contract.default.json": "83c462e71173e373984db4a56c83021211514359431e42a1ba349816c52ee33d",
+      "awen-models/results/photon-training/results.json": "f229ca4b3b0a813e87597afb67b609ca18fe85389a31a70a5956512154a361b3",
+      "requirements/cpu-py312.txt": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc",
+      "requirements/cu129-py312.txt": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+    },
+    "registration_commit": "5228cefc1940fde867792f283b99fd1deaf3c8c2",
+    "run_commit": "f6ad5d0c75a9f8cdd5def1ff05a756a8f03dec42",
+    "python": "3.12.16",
+    "torch": "2.14.1+cpu",
+    "torch_threads": 2,
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "dataset_sha256": {
+      "train-images-idx3-ubyte.gz": "440fcabf73cc546fa21475e81ea370265605f56be210a4024d2ca8f203523609",
+      "train-labels-idx1-ubyte.gz": "3552534a0a558bbed6aed32b30c495cca23d567ec52cac8be1a0730e8010255c",
+      "t10k-images-idx3-ubyte.gz": "8d422c7b0a1c1c79245a5bcf07fe86e33eeafee792b84584aec276f5a2dbc4e6",
+      "t10k-labels-idx1-ubyte.gz": "f7ae60f92e00ec6debd23a6088c31dbd2371eca3ffa0defaefb259924204aec6"
+    },
+    "native_binaries": {
+      "_native.abi3.so": "56dc5f653ffce217bdfb3c2a438f4b81af528130e99e83486dd5ef56c6a54741"
+    },
+    "validator_sha256": "44b706c24b313b70ea239c556fdd0886291a26518e11cad4d8aaca80e20718ee"
+  }
+}
