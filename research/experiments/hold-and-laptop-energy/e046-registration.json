@@ -1,0 +1,34 @@
+{
+  "version": "awen.corrected-heater-registration.v1",
+  "base_commit": "7f1ca7d8fe546ee6cde34dfaef4c81098dbd0d65",
+  "pins": [
+    {
+      "path": "awen-spec/hardware_assumptions.yaml",
+      "sha256": "1911be469f09ba9d437218385344dccbae794c25fea1f0691d396d843881ffc9"
+    },
+    {
+      "path": "awen-models/results/energy-per-mac-width/results.json",
+      "sha256": "e7c9d9b674c9b090fb8ddb1e04bb56f5a66eb97a4a210225274a2f25109452a3"
+    },
+    {
+      "path": "awen-models/awen_models/energy_accounting.py",
+      "sha256": "0862a3dfe3ac9e457524a13b6618a4794a4c66cdbfb955cfb8e93e8522a3c64a"
+    },
+    {
+      "path": "awen-models/awen_models/width_scaling.py",
+      "sha256": "62e7c8489288c3c7a06c93e80480645b449e04999034f1d7f4f9c664eb8b070c"
+    },
+    {
+      "path": "requirements/cpu-py312.txt",
+      "sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc"
+    },
+    {
+      "path": ".claude/skills/awen-research-core/scripts/energy_budget.py",
+      "sha256": "a15d4fb4c183c8ba005a62e6fbad201f63eb42ded742c41bf505f030abfb6df4"
+    },
+    {
+      "path": "research/experiments/hold-and-laptop-energy/E044-PREREGISTRATION.md",
+      "sha256": "13ecbd0547dfc77e5a5aaf3370e5b81bf19c5fbb63a63bb8847855e51e3aa508"
+    }
+  ]
+}
