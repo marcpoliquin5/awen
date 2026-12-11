@@ -634,3 +634,16 @@ defaults with these values is a separate decision for Marc (accuracy effects fir
 registration). Disclosed: the driver was executed once on the pinned inputs, stdout only, before the
 registration merged; its numbers equal the hand algebra already in the preregistration.
 Reversible: data entries with notes.
+
+## D-062 · Register the accuracy effect of the E-047 noise values (E-048)
+Decided by: agent, 2026-12-11 ET (registered before any run), at Marc's request ("Yes, register it").
+E-047 follow-up (a): retrain the nine E-041 networks with the E-041 command in the E-041 environment and evaluate
+them under six contracts (C0 default; C1 thermal 706.5 electrons; C2 crosstalk -26.73 dB; C3 both, primary;
+C4 stress 2821 electrons and -1.83 dB; C5 706.5 electrons and -42.43 dB) at the eight E-041 photon points.
+432 noisy plus 9 ideal accuracies; seeds 1-3. Anchor: C0 must reproduce the stored E-041 accuracies within 0.001,
+or the run is reported as not comparable. Predictions P1 to P4 are forecasts; only sigma algebra was done while
+writing. Training stays under the defaults; no default changes. Inputs read at `5bfc956` (head of #344).
+See research/experiments/noise-mapping-accuracy/PREREGISTRATION.md.
+Rejected: retraining under the new contract in the same experiment (a different question); changing a default
+before its accuracy effect is known; using the PACE-like descriptor fractions, which this harness does not read.
+Registration and run are separate PRs. Reversible: a new registration.
