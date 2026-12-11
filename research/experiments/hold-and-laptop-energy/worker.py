@@ -10,7 +10,7 @@ import sys
 import time
 import subprocess
 
-from protocol import CONDITIONS, ROOT, completed_counts, condition_spec, provenance, relative_error
+from protocol import CONDITIONS, completed_counts, condition_spec, gpu_uuid_sha256, provenance, relative_error
 
 
 def emit(event, **fields):
@@ -68,7 +68,7 @@ class Workloads:
         uuid = str(getattr(props, "uuid", ""))
         self.inventory = {"provenance": proof, "installed_pins": checked,
                           "device_count": torch.cuda.device_count(), "device_name": props.name,
-                          "uuid_sha256": hashlib.sha256(uuid.encode()).hexdigest() if uuid else None,
+                          "uuid_sha256": gpu_uuid_sha256(uuid), "uuid_sha256_scheme": "canonical_16_UUID_bytes",
                           "torch": torch.__version__, "cuda": torch.version.cuda,
                           "pip_freeze": subprocess.check_output([sys.executable, "-m", "pip", "freeze"]).decode().splitlines(),
                           "numerics": {"matmul_precision": torch.get_float32_matmul_precision(),

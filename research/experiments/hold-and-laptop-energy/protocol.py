@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from pathlib import Path
 import subprocess
 
@@ -17,6 +18,16 @@ CONDITIONS = [f"gemm-{n}-{dtype}" for n in (64, 512, 2048) for dtype in DTYPES] 
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def gpu_uuid_sha256(value: str | None) -> str | None:
+    """Hash the same 16 UUID bytes despite NVML's GPU- prefix / Torch spelling."""
+    if not value:
+        return None
+    match = re.search(r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}", value)
+    if not match:
+        raise ValueError("unrecognized GPU UUID encoding")
+    return digest(bytes.fromhex(match.group().replace("-", "")))
 
 
 def git(*args: str) -> bytes:

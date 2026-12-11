@@ -8,7 +8,7 @@ import pytest
 
 HERE = Path(__file__).resolve().parents[1] / "experiments/hold-and-laptop-energy"
 sys.path.insert(0, str(HERE))
-from protocol import CONDITIONS, completed_counts, condition_spec, decode_message, relative_error  # noqa: E402
+from protocol import CONDITIONS, completed_counts, condition_spec, decode_message, gpu_uuid_sha256, relative_error  # noqa: E402
 from laptop_energy import analyze_window, capture, descriptive, summarize, summarize_trial  # noqa: E402
 from worker import run_chunks  # noqa: E402
 
@@ -116,3 +116,11 @@ def test_full_synthetic_grid_and_missing_trial_rejected():
     assert result["verdict"] == "pass" and result["prediction_P1"]["kept"]
     with pytest.raises(ValueError):
         summarize(trials[:-1])
+
+
+def test_gpu_uuid_encodings_match_without_exposing_identifier():
+    value = "01234567-89ab-cdef-0123-456789abcdef"
+    assert gpu_uuid_sha256("GPU-" + value) == gpu_uuid_sha256(value.upper())
+    assert gpu_uuid_sha256(None) is None
+    with pytest.raises(ValueError):
+        gpu_uuid_sha256("unknown encoding")

@@ -15,7 +15,7 @@ import sys
 import threading
 import time
 
-from protocol import CONDITIONS, completed_counts, decode_message, provenance
+from protocol import CONDITIONS, completed_counts, decode_message, gpu_uuid_sha256, provenance
 
 T_CRIT_3 = 4.302652729911275
 
@@ -38,7 +38,7 @@ class NVML:
         name = self.string("nvmlDeviceGetName", device=True)
         uuid = self.string("nvmlDeviceGetUUID", device=True)
         self.inventory = {"device_count": count.value, "device_name": name,
-                          "uuid_sha256": hashlib.sha256(uuid.encode()).hexdigest() if uuid else None,
+                          "uuid_sha256": gpu_uuid_sha256(uuid), "uuid_sha256_scheme": "canonical_16_UUID_bytes",
                           "driver": self.string("nvmlSystemGetDriverVersion"),
                           "NVML": self.string("nvmlSystemGetNVMLVersion"),
                           "library_path": str(self.path), "library_sha256": hashlib.sha256(self.path.read_bytes()).hexdigest(),
