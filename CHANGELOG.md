@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Security: regenerate CPU/CUDA Python locks with filelock 4.5.0 and verified distribution hashes;
+  preserve other package versions. Both hashed installs, affected Python suites and dependency audits pass.
+
 - Validation: logged laptop CPU and CUDA 12.9 checks, including RTX 5070 Ti execution and local QLoRA
   smoke tests. Tensor transpose attributes in older supported Torch captures count zero contraction MACs;
   unknown attributes remain uncounted. Synthetic drift/sim-to-real fixtures use six training epochs while

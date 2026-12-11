@@ -1,0 +1,150 @@
+[
+  {
+    "name": "checkout",
+    "command": [
+      "bash",
+      "-c",
+      "git fetch /runner/fix.bundle HEAD && git reset --hard FETCH_HEAD"
+    ],
+    "exit_code": 0,
+    "seconds": 0.167
+  },
+  {
+    "name": "hashed-install",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "--require-hashes",
+      "-r",
+      "requirements/cu129-py312.txt"
+    ],
+    "exit_code": 0,
+    "seconds": 1.522
+  },
+  {
+    "name": "local-wheels",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "install",
+      "--no-deps",
+      "./awen-models",
+      "./awen-ecosystem/python_awen",
+      "./awen-physics",
+      "./awen-qphotonic",
+      "./awen-systems",
+      "./awen-lab",
+      "./awen-studio"
+    ],
+    "exit_code": 0,
+    "seconds": 6.436
+  },
+  {
+    "name": "pip-check",
+    "command": [
+      "python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "exit_code": 0,
+    "seconds": 0.217
+  },
+  {
+    "name": "audit-cpu",
+    "command": [
+      "python",
+      "-m",
+      "pip_audit",
+      "--no-deps",
+      "--disable-pip",
+      "--format",
+      "json",
+      "--output",
+      "/runner/cu129/cpu-audit.json",
+      "-r",
+      "/runner/cu129/cpu-normalized.txt"
+    ],
+    "exit_code": 0,
+    "seconds": 1.821
+  },
+  {
+    "name": "audit-cu129",
+    "command": [
+      "python",
+      "-m",
+      "pip_audit",
+      "--no-deps",
+      "--disable-pip",
+      "--format",
+      "json",
+      "--output",
+      "/runner/cu129/cu129-audit.json",
+      "-r",
+      "/runner/cu129/cu129-normalized.txt"
+    ],
+    "exit_code": 0,
+    "seconds": 0.769
+  },
+  {
+    "name": "installed-audit",
+    "command": [
+      "python",
+      "-m",
+      "pip_audit",
+      "--local",
+      "--skip-editable",
+      "--format",
+      "json",
+      "--output",
+      "/runner/cu129/installed-audit.json"
+    ],
+    "exit_code": 0,
+    "seconds": 1.773
+  },
+  {
+    "name": "pytest-scripts",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "scripts/tests",
+      "-q",
+      "-ra",
+      "--junitxml=/runner/cu129/scripts.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 27.756
+  },
+  {
+    "name": "pytest-integrations",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "awen-ecosystem/python_awen/tests",
+      "-q",
+      "-ra",
+      "--junitxml=/runner/cu129/integrations.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 7.742
+  },
+  {
+    "name": "pytest-models",
+    "command": [
+      "python",
+      "-m",
+      "pytest",
+      "awen-models/tests",
+      "-q",
+      "-ra",
+      "--junitxml=/runner/cu129/models.xml"
+    ],
+    "exit_code": 0,
+    "seconds": 75.833
+  }
+]
