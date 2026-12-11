@@ -144,6 +144,9 @@ def host_macs(node: Any, target: str) -> Optional[int]:
         if not (lhs and rhs) or len(lhs) < 2 or len(rhs) < 2:
             return None
         return prod(lhs[:-1]) * lhs[-1] * rhs[-1]
+    if target == "builtins.getattr" and len(node.args) > 1 and node.args[1] in ("T", "mT", "H", "mH"):
+        # Older supported Torch versions capture tensor transpose views as getattr calls.
+        return 0
     if any(token in target for token in ZERO_MAC_TOKENS) or fallback_reason(target).startswith("view or layout"):
         return 0
     if any(_exact(target, tokens) for tokens, _ in EXACT_REASONS) or _integer_output(node):

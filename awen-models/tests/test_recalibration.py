@@ -74,7 +74,8 @@ def test_harness_end_to_end_on_synthetic_data(tmp_path):
     (tx, ty), (vx, vy) = make(300), make(150)
     report = run(
         ASSUMPTIONS, seeds=[1, 2], out=tmp_path, data={"train_x": tx, "train_y": ty, "test_x": vx, "test_y": vy},
-        settings=PhotonTrainSettings(hidden=16, epochs=3, batch_size=50),
+        # Enough updates for this synthetic fixture across supported Torch versions; thresholds stay fixed.
+        settings=PhotonTrainSettings(hidden=16, epochs=6, batch_size=50),
         regimes=[TrainingRegime("standard", False), TrainingRegime("noise-aware-100", True, 100.0)],
         budgets=[0.0, 0.05, 2.0], times=2,
     )

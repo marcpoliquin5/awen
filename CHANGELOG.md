@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Python integrations: classify captured tensor transpose attributes as zero contraction MACs on older
+  supported Torch versions, while retaining unknown attributes as uncounted. Synthetic recalibration and
+  sim-to-real fixtures train for six epochs across supported Torch versions; accuracy thresholds are unchanged.
+
 - Models: preserve the original E-029 unsourced-memory explanation when replaying its pinned assumption
   set; newer assumption sets retain the explicit registration-exclusion explanation. No number changes.
 
