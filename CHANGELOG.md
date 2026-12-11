@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Models/research: opt-in `residency_hold_v1` adds explicitly timed continuous heater
+  holding without changing legacy programming energy or defaults. E-044/E-045 drivers
+  verify registered inputs and preserve raw GPU-device telemetry, completed counts,
+  idle subtraction, numerical checks and failures. No whole-system energy claim.
+
 - Models/research: optional CUDA execution for nonlinear/efficiency ablations, completed-work timing,
   final-checkpoint profiling option and preserved hardware metadata when merging saved GPU records;
   CPU remains the default. E-042/E-043 rerun all three seeds (12 + 30 networks, 63,000 updates),
