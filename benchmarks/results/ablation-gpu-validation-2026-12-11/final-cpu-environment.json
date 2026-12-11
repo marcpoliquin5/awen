@@ -1,0 +1,11 @@
+{
+  "commit": "bc7d867d2d038de9bcb009977132e5e645ec7014",
+  "python": "3.12.16",
+  "torch": "2.14.1+cpu",
+  "filelock": "4.5.0",
+  "cuda": false,
+  "installed_module_sha256": {
+    "awen_models.nonlinear": "a9c21162b4d9e28ddd3755e73c625c3240d93ef40379e86fd5243a963342a975",
+    "awen_models.efficiency": "8e399b8bcabfe8612d5dc8295d74e1d3768ae6680d3604fdcd2680fe790fa064"
+  }
+}

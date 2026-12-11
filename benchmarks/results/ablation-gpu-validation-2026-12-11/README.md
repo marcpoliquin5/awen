@@ -29,5 +29,12 @@ repository policy, all JSON/schema checks, the unchanged device-default inventor
 and safe model loading. This includes E-041's eight validator tests and the STATUS
 line/link guard. Those commands and outputs are retained as `combined-*` records.
 
+The final installed-wheel model suite at `bc7d867` also passed on Torch 2.14.1+cpu /
+filelock 4.5.0: **304 pass, 26 conditional skips, no failures**. This exercises the
+unchanged CPU default after the CUDA extension. Its 11 new CUDA-only cases were
+executed in the 14-case device run; older CUDA, original-input and missing-native
+cases retain the separate coverage documented in the earlier laptop matrix.
+`final-cpu-environment.json` fingerprints the actual installed modules.
+
 JUnit and logs are covered by `SHA256SUMS`. Required CI independently retests the
 final combined tree before merge; do not substitute these records for that gate.

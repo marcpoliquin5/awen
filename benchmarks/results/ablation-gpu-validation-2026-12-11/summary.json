@@ -15,5 +15,13 @@
     "Legacy CPU-default harness tests preceded final device-metadata preservation; final device checks include that change.",
     "The complete current tree still requires the exact-head CI gate before merge.",
     "Attention nondeterminism warnings were preregistered and retained; no bit-identical CUDA claim."
-  ]
+  ],
+  "final_cpu_model_suite": {
+    "tests": 330,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 26,
+    "passed": 304,
+    "commit": "bc7d867d2d038de9bcb009977132e5e645ec7014"
+  }
 }
