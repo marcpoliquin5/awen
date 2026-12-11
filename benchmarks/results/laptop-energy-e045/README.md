@@ -5,6 +5,8 @@ The Windows NVML cumulative counter and integrated power telemetry disagree,
 especially in early/idle windows. All raw observations are preserved. These data
 must not be used as a calibrated energy baseline or a whole-laptop/photonic
 comparison. Passing the software checks does not establish sensor accuracy.
+The final derived summary explicitly carries `verdict_scope` and
+`absolute_gpu_energy_status`; its numerical fields and raw samples are unchanged.
 
 ## What ran and what passed
 

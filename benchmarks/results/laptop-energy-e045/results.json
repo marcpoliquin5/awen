@@ -1,4 +1,5 @@
 {
+  "absolute_gpu_energy_status": "unvalidated: cumulative counter and power telemetry disagree",
   "boundary": "GPU-device telemetry, not whole-system energy or photonic evidence",
   "by_condition": {
     "forward-1": {
@@ -620,6 +621,7 @@
       }
     }
   },
+  "instrument_quality_report": "telemetry-quality.json",
   "prediction_P1": {
     "kept": true,
     "mean": 72.29458506839836,
@@ -15941,5 +15943,6 @@
       "worker_s": 20.009621541999877
     }
   ],
-  "verdict": "pass"
+  "verdict": "pass",
+  "verdict_scope": "mechanical execution and arithmetic only; not instrument calibration"
 }
