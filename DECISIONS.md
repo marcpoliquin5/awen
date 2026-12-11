@@ -413,3 +413,22 @@ Rejected: mapping it into `with_assumptions` now (it would change opt-in noisy o
 registration can add it); replacing `photodetector.responsivity` (hua2025's ~1 A/W is a separate, rounded statement);
 using the single-device 0.72 A/W (the wafer-scale mean is the better-supported number); a 1310 nm value (the rest of the
 set is at 1550 nm). Reversible.
+
+## D-046 · Width, core-size and reuse sweep of system energy per lowered MAC (E-040)
+Decided by: Marc asked for the experiment, 2026-12-09; the design below is the agent's, registered before any run,
+pending Marc's ratification.
+E-037/E-038 measured energy per lowered MAC only at hidden width 64, the worst case for amortizing conversions.
+E-040 sweeps a `llama-width` family (the E-020 shape scaled, d = 64 to 8192) against `tile_k` (16 to 1024) and
+`P` (1 to 2048). Counts come from the E-024 closed form (verified exactly at 40 points), with a 12-capture cross-check.
+Energy comes from the E-036 accounting called unchanged, divided per E-037. Two readout rules are reported side by
+side: the simulator's `host_partial_sums` (ADC per MAC tends to `1 / tile_k`) and a labelled hypothetical
+`single_readout` (ADC per MAC `1 / inner`, L0 count, no device claimed). The width asymptote per case and the
+count-class shares show which side limits energy per MAC. Prediction P1 (width saturates under the simulator rule)
+is registered and reported either way. Module `awen_models.width_scaling`, curve `awen.energy-per-mac-width-curve.v1`.
+See `research/experiments/awen-photon-width-scaling/PREREGISTRATION.md`.
+Rejected: comparing against a GPU now (no sourced, measured electronic energy per MAC is in the assumption set, and
+vendor TDP/throughput figures are refused by the benchmark-claims rule; the crossover is a later registration after
+a data PR); building full-width models for every point (8192-wide captures do not fit the build box, and the closed
+form is already verified exactly); width alone without `tile_k` (the simulator readout rule makes `tile_k`, not
+width, set the ADC term); adding an accuracy axis in the same registration (it needs a sourced noise contract);
+running E-040 in the same slice as registration. Reversible: a new registration.
