@@ -6,7 +6,10 @@
   counts for the `llama-width` family, `energy_accounting.account` with the E-036 terms and `scenario_envelope_v1`
   unchanged, per-MAC envelopes split by count class, width asymptotes, E-024/E-036 anchors and a 12-capture
   cross-check. `awen.compile_llama.build`/`tiny_model` take an optional `overrides` config (default unchanged).
-  Tests on synthetic inputs in `awen-models/tests/test_width_scaling.py`. E-040 not run.
+  Tests on synthetic inputs in `awen-models/tests/test_width_scaling.py`. E-040 run on Linux/WSL 2 (CPU):
+  pass, 240 points and 12 exact capture cross-checks; P1 kept (max ratio 1.0699653746510076).
+  Stored results, SHA-256 fingerprints, environment and Docker recipe in `awen-models/results/energy-per-mac-width/`.
+  L1 / L0 scenario accounting; no hardware measurement, baseline, crossover, speedup or savings claim.
 - Tooling: four Claude Code project skills in `.claude/skills/` for research work on this repo:
   `awen-research-core` (repo map, experiment ledger, physics formulas, verified sources, landscape; stdlib
   scripts `energy_budget.py` for photon, laser, hold-power, conversion, radiator and solar estimates and
