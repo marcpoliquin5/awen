@@ -1,0 +1,134 @@
+{
+  "base_commit": "41e4793c4cd36fce540f93c84c5b80bbdbd9fcaa",
+  "pins": [
+    {
+      "path": "awen-models/awen_models/nonlinear.py",
+      "sha256": "4e4252c445f0ae8fad215fc2bca139a556faf6352d5cb3e70ed3b2b0619cd135",
+      "role": "historical algorithm reference"
+    },
+    {
+      "path": "awen-models/awen_models/efficiency.py",
+      "sha256": "c8b5c98489124eb40a6052872f99dae762246c1b17c526a690ef91af542b0a30",
+      "role": "historical algorithm reference"
+    },
+    {
+      "path": "awen-models/awen_models/train.py",
+      "sha256": "6cf6bd0cce8d5ebd6bd984311ac70104a4be8e21a511a2ebb3971d9dc9c51f90",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/model.py",
+      "sha256": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/config.py",
+      "sha256": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/data.py",
+      "sha256": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/tokenizer.py",
+      "sha256": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/checkpoint.py",
+      "sha256": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/device.py",
+      "sha256": "11265298011008e04697854cd3d18e70ecef41eeeb6c7dfd9a8a1213e4bc3b5e",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/checkpoints/awen-mini/model.safetensors",
+      "sha256": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/checkpoints/awen-mini/config.json",
+      "sha256": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/checkpoints/awen-mini/tokenizer.json",
+      "sha256": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/awen_models/checkpoints/awen-mini/metadata.json",
+      "sha256": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/results/nonlinear/results.json",
+      "sha256": "6ae3bb13c1df1bf45268e03d0116da81dc87636248f764892b818a834f71fff7",
+      "role": "fixed input"
+    },
+    {
+      "path": "awen-models/results/efficiency/results.json",
+      "sha256": "a3f1c0bd1bfc3510eb08240ff48544fc9ac30ea854edd66f3530a9eeebe488e6",
+      "role": "fixed input"
+    },
+    {
+      "path": "requirements/cpu-py312.txt",
+      "sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc",
+      "role": "fixed input"
+    },
+    {
+      "path": "requirements/cu129-py312.txt",
+      "sha256": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb",
+      "role": "fixed input"
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "steps": 1500,
+  "batch_size": 32,
+  "threads": 2,
+  "device": "cuda",
+  "dataset_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "experiments": {
+    "e042": {
+      "harness": "awen.nonlinear-ablation.v1",
+      "variants": [
+        "baseline-gelu-mlp",
+        "gated-multiplicative",
+        "low-rank-wide-mlp",
+        "recursive-shared-block"
+      ],
+      "baseline": "baseline-gelu-mlp",
+      "primary": "gated-multiplicative",
+      "anchor": "awen-models/results/nonlinear/results.json",
+      "out": "awen-models/results/nonlinear-three-seed-cuda"
+    },
+    "e043": {
+      "harness": "awen.efficiency-ablation.v1",
+      "variants": [
+        "baseline",
+        "untied-head",
+        "low-rank",
+        "tensor-train",
+        "moe-top1",
+        "sparse-50",
+        "qat-int4",
+        "ptq-int4",
+        "distill",
+        "recursive"
+      ],
+      "baseline": "baseline",
+      "primary": "recursive",
+      "anchor": "awen-models/results/efficiency/results.json",
+      "out": "awen-models/results/efficiency-three-seed-cuda"
+    }
+  }
+}
