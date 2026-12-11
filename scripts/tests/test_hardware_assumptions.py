@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 76
+    assert len(ALL_PARAMS) == 79
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -393,3 +393,17 @@ def test_d057_values_and_estimates():
     assert all(e["source"] == "horowitz2014" and e["source_type"] == "estimate" for e in d.values())
     src = DATA["sources"]["horowitz2014"]
     assert src["doi"] == "10.1109/ISSCC.2014.6757323" and src["type"] == "estimate" and "not measurements" in src["note"]
+
+
+
+def test_d058_pace_and_ring_values():
+    p = DATA["parameters"]
+    lat = p["system"]["pace_loop_latency"]
+    assert (lat["typical"], lat["high"], lat["source"]) == (5.0, 26.0, "hua2025") and "3 ns" in lat["notes"]
+    bound = p["laser"]["pace_total_power_bound"]
+    assert bound["high"] == 4 * 30.0 and bound["source_type"] == "estimate"
+    q = p["microring"]["quality_factor"]
+    assert (q["typical"], q["source"]) == (6000.0, "huang2020")
+    lw = p["microring"]["resonance_linewidth"]
+    assert lw["source_type"] == "estimate" and lw["typical"] == pytest.approx(299792458 / 1.55e-6 / 6000 / 1e9, abs=0.05)
+    assert DATA["sources"]["huang2020"]["doi"] == "10.1063/1.5144121"

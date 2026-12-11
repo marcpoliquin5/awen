@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Spec: PACE measured loop latency (5 ns, 1-26 ns configurable) and a 120 mW total laser bound (hua2025),
+  silicon ring Q about 6000 and a 32.2 GHz linewidth estimate (huang2020); four more defaults compared
+  (D-058). Unsourced 23 to 19. Data only.
 - Spec: 49 more device defaults resolved (D-057): 29 relabeled `design_choice` and one `definitional` with the
   kind stated; new sourced or estimated entries for phase spread after calibration, heater crosstalk and
   end-to-end loss (bandyopadhyay2024), 45 nm digital energies (horowitz2014, estimates), OpenMP launch

@@ -583,3 +583,15 @@ registered rule that maps a stored value to the code's quantity (per-MZI or per-
 fractions, electrons per sample); DAC and modulator energy stay null pending Marc's decision on #138.
 Rejected: storing values read only as simulation inputs; citing a standard with no DOI as a measured source.
 Reversible: data and status edits with notes.
+
+## D-058 · PACE loop latency and laser bound, silicon ring Q (23 unsourced to 19)
+Decided by: agent, 2026-12-11 ET, under Marc's request to source the remaining defaults.
+Data only. From hua2025 (Europe PMC full text, checked 2026-12-11): measured lowest Ising-loop latency
+5 ns at a 1 GHz clock, configurable 1-26 ns (the abstract's 3 ns per cycle is a stated future figure and
+is not stored as measured); total optical laser power bounded by 4 x about 30 mW = 120 mW (AWEN
+arithmetic). From huang2020: silicon weight-bank ring Q about 6000 (fills `microring.quality_factor`)
+and an estimated 32.2 GHz linewidth. The PACE descriptor's boundary latency, the HAL readout latency, the
+descriptor's 500 mW laser power and the resonator-store bandwidth now compare against these. Not stored:
+ADC resolution (hua2025 gives only an ADC bias of 128 and TIA noise of about 2 LSB; 8 bits is an
+inference) and waveguide power handling (only a special low-TPA waveguide and a qualitative ring limit
+were found). Reversible: data entries with notes.
