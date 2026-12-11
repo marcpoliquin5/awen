@@ -432,3 +432,18 @@ a data PR); building full-width models for every point (8192-wide captures do no
 form is already verified exactly); width alone without `tile_k` (the simulator readout rule makes `tile_k`, not
 width, set the ADC term); adding an accuracy axis in the same registration (it needs a sourced noise contract);
 running E-040 in the same slice as registration. Reversible: a new registration.
+
+## D-047 · Three-seed same-model replication of E-005 (E-041)
+Decided by: agent, 2026-12-11 ET (registered before any run), under Marc's explicit
+request to continue feasible Phase 2 work on the available laptop.
+Rerun the existing MNIST MLP study with seeds 1, 2, 3 together in the newly secured
+CPU environment. Primary paired contrast is noise-aware-100 minus standard accuracy
+at 300 photons/MAC, with the registered three-seed t interval. The historical E-005
+settings, illustrative default contract and source bytes are pinned; defaults do not change.
+See `research/experiments/awen-photon-three-seed/PREREGISTRATION.md` for disclosure,
+coverage, anchor, prediction and limitations. L1 simulation only; E-022's independent-model
+reversal remains relevant. No pretrained model, sourced device value or paid resource is selected.
+Rejected: adding only a third seed to old results (mixes environments); tuning after
+seeing the new test results; treating same-model robustness as hardware transfer;
+waiting for a pretrained-model decision to run an already defined small experiment.
+Registration and run are separate PRs. Reversible: a new registration.
