@@ -13,13 +13,14 @@ def heater(folder):
     points = [p for p in result["points"] if p["id"]["d"] == 1024 and p["id"]["tile_k"] == 64
               and p["id"]["phase_pi"] == .5 and p["id"]["power_corner"] == "typical"]
     fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
+    corrected = "corrected" in result["version"]
     for label, selected in (("Hold: fixed residence 1 ms", [p for p in points if p["id"]["schedule"] == {"kind": "fixed_residence", "residence_s": .001}]),
                              ("Hold: fixed rate 1e6 positions/s, duty 1", [p for p in points if p["id"]["schedule"].get("q_positions_per_s") == 1e6 and p["id"]["schedule"].get("duty") == 1])):
         selected.sort(key=lambda p: p["id"]["positions"])
         ax.loglog([p["id"]["positions"] for p in selected], [p["continuous_heater_hold"]["J_per_MAC"] for p in selected], "o-", label=label)
     for tx in ("dml_laser", "modulator_eo"):
         baselines = sorted((p for p in result["baselines"] if p["d"] == 1024 and p["tile_k"] == 64), key=lambda p: p["positions"])
-        ax.loglog([p["positions"] for p in baselines], [p["by_transmitter"][tx]["max_J_per_mac"] for p in baselines], "x--", label="Legacy upper: " + tx)
+        ax.loglog([p["positions"] for p in baselines], [p["by_transmitter"][tx]["max_J_per_mac"] for p in baselines], "x--", label=("Corrected legacy upper: " if corrected else "Legacy upper: ") + tx)
     ax.set(xlabel="Positions per weight load", ylabel="J per MAC (scenario)",
            title="Hypothetical resident scalar-heater bank, d=1024, tile=64\nH=M; mean phase 0.5 pi; existing typical P_pi")
     ax.grid(alpha=.2)

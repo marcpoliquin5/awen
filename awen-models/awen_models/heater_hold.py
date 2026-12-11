@@ -102,6 +102,11 @@ def run(root: Path | None = None) -> dict:
                 and p["adc_rule"] == "host_partial_sums"]
     if len(selected) != 27:
         raise ValueError("registered baseline count")
+    return compute_grid(selected, power, provenance)
+
+
+def compute_grid(selected: list[dict], power: dict, provenance: dict) -> dict:
+    """Explicit baseline data; shared arithmetic for the two registered protocols."""
     points = []
     for baseline_index, old in enumerate(selected):
         positions = old["positions"]
