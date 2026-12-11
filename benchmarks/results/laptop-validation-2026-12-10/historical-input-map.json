@@ -1,0 +1,67 @@
+[
+  {
+    "test": "tests/test_energy_per_token_control_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "12fe15c4f7b485c0308a405998656be65980db388e757a1914b178a6f1e6b7d4"
+  },
+  {
+    "test": "tests/test_energy_per_token_dac_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "219d0697f5a3e928a383957258415db04874238b827ea3cff969a63ba3332c83"
+  },
+  {
+    "test": "tests/test_energy_per_token_host_transfer_energy_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "e0965ba697e23559d0638fdbf31a405f497f898215ec75a3349a0330651d246f"
+  },
+  {
+    "test": "tests/test_energy_per_token_host_transfer_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "0b7ed6abec9637b0eef875020a572be30ba13b7be9576cac4116f07952ecb930"
+  },
+  {
+    "test": "tests/test_energy_per_token_laser_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "b035fd84ff5a12e82df01eabe25674a9616ed5f9c6d712d02d8efc680b2e1cbb"
+  },
+  {
+    "test": "tests/test_energy_per_token_memory_energy_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "65934d7cb8a2d2d316cdab3909fddf31cad4f4bad2e03253d423ece4e5cee594"
+  },
+  {
+    "test": "tests/test_energy_per_token_memory_movement_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "0b7ed6abec9637b0eef875020a572be30ba13b7be9576cac4116f07952ecb930"
+  },
+  {
+    "test": "tests/test_energy_per_token_modulator_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "0b7ed6abec9637b0eef875020a572be30ba13b7be9576cac4116f07952ecb930"
+  },
+  {
+    "test": "tests/test_energy_per_token_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "a895ea024c6caa34083a713c5174f77d1901f99b310189b210b2d223fc831f0d"
+  },
+  {
+    "test": "tests/test_energy_per_token_thermal_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "0214ea6ef0b53bd591729f1c40aa2b158ddf7e5b2c06f29e407975a49e0d7154"
+  },
+  {
+    "test": "tests/test_energy_per_token_total_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "e0965ba697e23559d0638fdbf31a405f497f898215ec75a3349a0330651d246f"
+  },
+  {
+    "test": "tests/test_energy_per_token_weight_hold_results.py::test_stored_result_reproduces_when_assumptions_unchanged",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "7150bc14729ac5f2a5169eee0b3da022d2a5da9cc982baa6c99a4bbab6e86dee"
+  },
+  {
+    "test": "tests/test_accuracy_energy_mac_results.py::test_energy_point_reproduces_from_stored_counts",
+    "original_input_path": "/work/awen/awen-spec/hardware_assumptions.yaml",
+    "archived_input_sha256": "e0965ba697e23559d0638fdbf31a405f497f898215ec75a3349a0330651d246f"
+  }
+]

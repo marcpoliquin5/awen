@@ -1,0 +1,96 @@
+{
+  "schema": "awen.phase1-devices-run.v1",
+  "command": "python scripts/phase1_devices.py --require-cuda --out /results/gpu/phase1-devices-cuda.json",
+  "commit": "add918901ddb63fb0367ee97407eed5f2204e16b",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "packages": {
+      "torch": "2.13.0+cu129",
+      "numpy": "2.5.4",
+      "awen": "0.1.0",
+      "awen_models": "0.1.0",
+      "awen_native": "0.1.0"
+    },
+    "cuda_available": true,
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "torch_cuda_build": "12.9"
+  },
+  "source_label": "measured by us (host execution; photonic-sim is simulated, L1)",
+  "model": "awen-mini",
+  "prompt": "ROMEO:",
+  "max_new_tokens": 32,
+  "seed": 0,
+  "photonic_sim_contract": "default awen_native contract",
+  "devices": [
+    {
+      "requested": "cpu",
+      "device": "cpu",
+      "fidelity": "measured",
+      "gemm_backend": "torch-cpu",
+      "text": "ROMEO:\nThree fair Romeo?\n\nWARWICK:\nThe",
+      "text_sha256": "c9c9e69e4660b3ed31f19d724c1f3986c01bcf3b9f42a5fc820618cc762cf071",
+      "seconds": 0.044,
+      "status": "passed",
+      "error": null
+    },
+    {
+      "requested": "auto",
+      "device": "cuda",
+      "fidelity": "measured",
+      "gemm_backend": "torch-cuda",
+      "text": "ROMEO:\nI am I not like more answer you",
+      "text_sha256": "7a841f2b284edcfed982ddd0c701f7432ad22242ca539dea072c4925f64e5d35",
+      "seconds": 7.305,
+      "status": "passed",
+      "error": null
+    },
+    {
+      "requested": "photonic-sim",
+      "device": "photonic-sim",
+      "fidelity": "simulated",
+      "gemm_backend": "awen_native photonic GEMM simulator",
+      "text": "ROMEO:tsbrfl sts maw!snlwe folDs eeeor",
+      "text_sha256": "c868a3cd010aafd296d46ccaf3c82586b5c760b2a0108792bd081543ec1faa74",
+      "capability": {
+        "report": "awen.runtime-capability-report.v1",
+        "evidence_level": "L1",
+        "physical": false,
+        "fidelity": "simulated (compact model)",
+        "lowered_gemms": 20,
+        "host_fallbacks": 25,
+        "photonic_sim_fraction": 0.9839846252402307,
+        "conversions": {
+          "dac_input": 26880,
+          "dac_weight": 983040,
+          "adc": 92160
+        },
+        "deviation_vs_cpu": {
+          "positions": 6,
+          "logits_max_abs_diff": 13.99045467376709,
+          "logits_rms_diff": 3.8940007868842224,
+          "logits_relative_l2": 1.2061328278012344,
+          "top1_agreement": 0.0,
+          "sim_mean_nll_nats": 5.537324224789289,
+          "cpu_mean_nll_nats": 0.6821546247136152,
+          "nll_diff_nats": 4.8551696000756746
+        },
+        "energy": "not estimated: needs the full system accounting in awen-spec/hardware_assumptions.yaml"
+      },
+      "seconds": 1.543,
+      "status": "passed",
+      "error": null
+    },
+    {
+      "requested": "cuda",
+      "device": "cuda",
+      "fidelity": "measured",
+      "gemm_backend": "torch-cuda",
+      "text": "ROMEO:\nI am I not like more answer you",
+      "text_sha256": "7a841f2b284edcfed982ddd0c701f7432ad22242ca539dea072c4925f64e5d35",
+      "seconds": 0.048,
+      "status": "passed",
+      "error": null
+    }
+  ]
+}

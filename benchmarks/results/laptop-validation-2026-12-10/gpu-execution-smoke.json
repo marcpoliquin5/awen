@@ -1,0 +1,155 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "torch": "2.13.0+cu129",
+    "cuda": "12.9"
+  },
+  "kernel_checks": [
+    {
+      "check": "matmul",
+      "dtype": "torch.float32",
+      "relative_l2_error": 2.2903519436567876e-07,
+      "threshold": 0.01
+    },
+    {
+      "check": "matmul",
+      "dtype": "torch.float16",
+      "relative_l2_error": 0.0003593051806092262,
+      "threshold": 0.01
+    },
+    {
+      "check": "matmul",
+      "dtype": "torch.bfloat16",
+      "relative_l2_error": 0.003399497829377651,
+      "threshold": 0.01
+    },
+    {
+      "check": "autograd",
+      "passed": true
+    }
+  ],
+  "awen_mini_training": {
+    "history": [
+      {
+        "step": 0,
+        "train_loss": 3.46858,
+        "val_loss": 3.4647,
+        "elapsed_s": 0.1
+      },
+      {
+        "step": 40,
+        "train_loss": 1.63435,
+        "val_loss": 1.66309,
+        "elapsed_s": 0.82
+      },
+      {
+        "step": 80,
+        "train_loss": 1.26917,
+        "val_loss": 1.28164,
+        "elapsed_s": 0.92
+      }
+    ],
+    "hardware": {
+      "device": "cuda",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "processor": "x86_64",
+      "cpu_count": 24,
+      "torch_threads": 2,
+      "torch": "2.13.0+cu129",
+      "python": "3.12.16",
+      "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+    },
+    "purpose": "GPU training smoke test on synthetic text; no model-quality claim"
+  },
+  "gpu_lora": {
+    "version": "awen.lora-finetune.v1",
+    "model": "local random tiny Llama",
+    "method": "lora",
+    "lora": {
+      "r": 4,
+      "alpha": 16.0,
+      "targets": [
+        "q_proj",
+        "v_proj"
+      ],
+      "wrapped_modules": 4
+    },
+    "trainable_parameters": 896,
+    "total_parameters": 23584,
+    "steps": 60,
+    "batch_size": 4,
+    "block_size": 16,
+    "lr": 0.01,
+    "seed": 0,
+    "train_tokens": 15660,
+    "val_tokens": 1740,
+    "val_loss_before": 4.13528037071228,
+    "val_loss_after": 3.9434831142425537,
+    "train_seconds": 0.31274153900005786,
+    "evidence": "measured validation cross-entropy (nats/token) on fixed held-out windows",
+    "hardware": {
+      "device": "cuda:0",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "processor": "x86_64",
+      "cpu_count": 24,
+      "torch_threads": 2,
+      "torch": "2.13.0+cu129",
+      "python": "3.12.16",
+      "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+    }
+  },
+  "cpu_only_distillation": {
+    "version": "awen.distill.v1",
+    "teacher": "local random tiny Llama",
+    "teacher_val_loss": 3.940030574798584,
+    "student_config": {
+      "vocab_size": 64,
+      "block_size": 16,
+      "n_layer": 1,
+      "n_head": 2,
+      "n_embd": 16,
+      "ffn": "gelu",
+      "ffn_hidden": 32,
+      "ffn_rank": 32,
+      "shared_layers": false,
+      "dropout": 0.0,
+      "bias": true,
+      "extra": {}
+    },
+    "student_parameters": 3536,
+    "steps": 5,
+    "batch_size": 2,
+    "block_size": 16,
+    "lr": 0.001,
+    "temperature": 2.0,
+    "alpha": 0.5,
+    "seed": 0,
+    "results": {
+      "kd": {
+        "val_loss": 4.094000220298767,
+        "train_seconds": 0.010876837000068917
+      },
+      "ce-only": {
+        "val_loss": 4.094481825828552,
+        "train_seconds": 0.005599461000088013
+      }
+    },
+    "evidence": "measured validation cross-entropy (nats/token, teacher tokenizer) on fixed held-out windows",
+    "hardware": {
+      "device": "cpu",
+      "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+      "processor": "x86_64",
+      "cpu_count": 24,
+      "torch_threads": 2,
+      "torch": "2.13.0+cu129",
+      "python": "3.12.16",
+      "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX"
+    }
+  }
+}

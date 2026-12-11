@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.042" timestamp="2026-12-11T03:51:39.603173+00:00" hostname="0157b202a248"><testcase classname="tests.test_runtime" name="test_photonic_sim_reports_missing_extension" time="0.021" /></testsuite></testsuites>

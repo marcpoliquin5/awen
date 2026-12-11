@@ -1,5 +1,10 @@
 # Evidence for AWEN 0.1.0
 
+Latest laptop validation (2026-12-10 ET): **837 distinct Python cases and 459 Rust tests passed**, including
+CPU/CUDA execution, C/C++ and MLIR checks. [Full scope, immutable records and remaining gaps](../benchmarks/results/laptop-validation-2026-12-10/README.md).
+The dated measurements below remain historical. This newer software validation does not establish photonic
+hardware performance; the pinned Python lockfiles still need a security refresh for filelock 4.2.4.
+
 This file records how the 0.1.0 state of the repository was checked: the
 exact commands, the test counts per package, the measured results with the
 hardware they were measured on, what is simulated or estimated, and what is
