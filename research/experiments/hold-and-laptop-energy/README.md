@@ -59,3 +59,24 @@ A calibrated external meter is needed for whole-laptop/wall energy. Physical
 photonic heater count, topology, phase distribution, residency, achieved rate,
 thermal coupling and cooling remain unmeasured. E-044 and E-045 have different
 boundaries and must not be used for a photonic/electronic efficiency comparison.
+
+## Corrected-source replication (E-046)
+
+E-044 inherited a unit error in its frozen legacy baselines: Harris2014 Table I
+reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ. D-053 / #334 fixes the data; E-046 /
+D-054 / #335 separately registers the identical grid with directly recomputed
+corrected baselines. Its delta anchor is independent of the production engine.
+Keep E-044 with a source-error notice. E-045 uses GPU counters and is unaffected.
+
+The pure heater API now delays repository discovery until CLI execution, so it
+can be imported from an installed wheel outside a checkout. E-046 reuses the
+same grid arithmetic, while its own source verifier checks the corrected pins.
+Reproduction must use each result's recorded implementation commit, rather than
+silently applying changed main-branch assumptions to historical registrations.
+
+The E-046 arithmetic tests passed on Windows using the actual pure modules with
+pytest's conftest disabled (the host has no Torch). An initial normal pytest
+invocation could not import Torch and a checkpoint commit was created before
+that test passed. This development-order deviation produced no grid outcomes;
+normal locked-CPU package tests and a final committed verification record are
+required before the full corrected run.
