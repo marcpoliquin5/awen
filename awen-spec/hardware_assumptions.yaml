@@ -549,6 +549,21 @@ parameters:
     entanglement_fidelity_after_storage: {low: null, typical: 0.808, high: null, unit: fraction, source: saglamyurek2015,
       notes: "measured 0.808 ± 0.048 after storage versus 0.825 ± 0.004 before (D-057)."}
 
+  # E-047 (D-061): closed-form mappings of stored values to noise-model quantities, L0 estimates. Rules and
+  # inputs are registered in research/experiments/noise-mapping-rules/PREREGISTRATION.md; values from
+  # awen-models/results/noise-mapping/results.json. Not one device, not measured.
+  noise_mapping:
+    thermal_noise_electrons: {low: null, typical: 706.5, high: 2821.0, unit: electrons, source: takahashi2023, source_type: estimate,
+      notes: "E-047 R1: electrons rms per sample = i_n * T / q from the measured TIA input noise 2.83 uA rms at 25 GS/s (typical); high = the same noise rescaled as white noise to 1 GS/s (B = 0.5 GHz). The TIA bandwidth used is a post-layout simulation."}
+    adjacent_crosstalk: {low: -42.43, typical: -26.73, high: -1.83, unit: dB, source: demarinis2021, source_type: estimate,
+      notes: "E-047 R2: adjacent-output power coupling from per-MZI leakage L = 10^(-ER/10) over an N-deep mesh, first-order and incoherent. Typical: spread bound N L / (N - 1) at ER 26.8 dB, N = 64; low: spread at ER 42.5 dB; high: adjacent bound N L at ER 22.9 dB, N = 128."}
+    pace_like_shot_noise_fraction: {low: null, typical: 9.244e-4, high: null, unit: fraction, source: hua2025, source_type: estimate,
+      notes: "E-047 R3 at IL 10 dB: 1 / sqrt(N_fs), N_fs = R P_laser 10^(-IL/10) / 64 * 1 ns / q with R 1.0 A/W, P_laser 120 mW bound (hua2025), IL 10 dB (bandyopadhyay2024). 6.93e-4 at IL 7.5 dB."}
+    pace_like_thermal_noise_fraction: {low: null, typical: 2.411e-3, high: null, unit: fraction, source: takahashi2023, source_type: estimate,
+      notes: "E-047 R3 at IL 10 dB: R1 electrons at 1 GS/s / N_fs. 1.36e-3 at IL 7.5 dB."}
+    pace_like_detector_noise_fraction: {low: null, typical: 3.307e-6, high: null, unit: fraction, source: chen2016, source_type: estimate,
+      notes: "E-047 R3 at IL 10 dB: dark-current shot noise sqrt(I_dark T / q) / N_fs with I_dark 2.4 nA (chen2016), T 1 ns. 1.86e-6 at IL 7.5 dB. With the shot and thermal fractions it implies 7.81 bits ENOB against PACE's measured 7.61."}
+
   # Digital arithmetic and memory energies, one 45 nm process (published rough estimates, not measurements).
   digital:
     int8_add_energy: {low: null, typical: 0.03, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
