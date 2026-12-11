@@ -50,6 +50,7 @@ from torch.utils.checkpoint import checkpoint
 
 from .config import MiniConfig
 from .data import TINY_SHAKESPEARE, download_tiny_shakespeare, sample_batch, split_tokens
+from .device import resolve_device
 from .model import AwenLinear, AwenMini, FeedForward
 from .nonlinear import measure_latency_ms, pareto_front
 from .tokenizer import CharTokenizer
@@ -409,7 +410,8 @@ def _lr(step, steps, warmup, lr=1e-3, lr_min=1e-4):
 def eval_loss(model, data, batches, batch_size, block, seed=0):
     model.eval()
     g = torch.Generator().manual_seed(seed)
-    out = statistics.mean(model(*sample_batch(data, batch_size, block, g))[1].item() for _ in range(batches))
+    device = next(model.parameters()).device
+    out = statistics.mean(model(*sample_batch(data, batch_size, block, g, device))[1].item() for _ in range(batches))
     model.train()
     return out
 
@@ -427,11 +429,15 @@ def load_teacher(text: str) -> AwenMini:
 
 
 def train_variant(name: str, text: str, steps: int, seed: int, batch_size: int = 32,
-                  eval_batches: int = 20, teacher: Optional[AwenMini] = None) -> tuple[AwenMini, dict]:
+                  eval_batches: int = 20, teacher: Optional[AwenMini] = None,
+                  device: str = "cpu") -> tuple[AwenMini, dict]:
     tok = CharTokenizer.from_text(text)
     splits = split_tokens(tok.encode(text), 0.1)
     torch.manual_seed(seed)
-    model = build(name, tok.vocab_size)
+    resolved = resolve_device(device)
+    model = build(name, tok.vocab_size).to(resolved)
+    if teacher is not None:
+        teacher = teacher.to(resolved)
     block = model.config.block_size
     params = list({id(p): p for p in model.parameters()}.values())
     opt = torch.optim.AdamW([{"params": [p for p in params if p.dim() >= 2], "weight_decay": 0.1},
@@ -440,11 +446,13 @@ def train_variant(name: str, text: str, steps: int, seed: int, batch_size: int =
     g = torch.Generator().manual_seed(seed)
     warmup = min(100, max(1, steps // 10))
     masks: dict[int, torch.Tensor] = {}
+    if resolved.type == "cuda":
+        torch.cuda.synchronize(resolved)
     started = time.perf_counter()
     for step in range(steps):
         for grp in opt.param_groups:
             grp["lr"] = _lr(step, steps, warmup)
-        x, y = sample_batch(splits.train, batch_size, block, g)
+        x, y = sample_batch(splits.train, batch_size, block, g, resolved)
         logits, loss = model(x, y)
         if name == "moe-top1":
             loss = loss + sum(b.ffn.aux_loss for b in model.blocks)
@@ -469,6 +477,8 @@ def train_variant(name: str, text: str, steps: int, seed: int, batch_size: int =
                         thr = w.abs().flatten().kthvalue(k).values
                         masks[id(w)] = w.abs() > thr
                         w.mul_(masks[id(w)])
+    if resolved.type == "cuda":
+        torch.cuda.synchronize(resolved)
     wall = time.perf_counter() - started
     if name == "ptq-int4":
         quantize_weights_(model, 4)
@@ -495,7 +505,9 @@ def weight_bits(name: str, model: nn.Module) -> int:
 
 
 def run(steps: int, seeds: list[int], out: Path, variants: Optional[list[str]] = None,
-        text: Optional[str] = None, pj_per_mac: Optional[float] = None) -> dict[str, Any]:
+        text: Optional[str] = None, pj_per_mac: Optional[float] = None,
+        device: str = "cpu") -> dict[str, Any]:
+    resolved = resolve_device(device)
     corpus = text if text is not None else download_tiny_shakespeare()
     vocab = len(set(corpus))
     names = variants or VARIANTS
@@ -504,7 +516,7 @@ def run(steps: int, seeds: list[int], out: Path, variants: Optional[list[str]] =
     runs = []
     for name in names:
         for seed in seeds:
-            model, info = train_variant(name, corpus, steps, seed, teacher=teacher)
+            model, info = train_variant(name, corpus, steps, seed, teacher=teacher, device=str(resolved))
             macs = macs_per_token(model, model.config.block_size)
             row = {"variant": name, "seed": seed, "stored_parameters": counts[name], **info,
                    "forward_latency_ms_b1": round(measure_latency_ms(model), 3),
@@ -512,11 +524,12 @@ def run(steps: int, seeds: list[int], out: Path, variants: Optional[list[str]] =
                    "macs_per_token_at_full_context": int(macs)}
             runs.append(row)
             print(json.dumps(row), flush=True)
-    return summarize(runs, steps, seeds, counts, out, text is None, len(corpus), pj_per_mac)
+    return summarize(runs, steps, seeds, counts, out, text is None, len(corpus), pj_per_mac, str(resolved))
 
 
 def summarize(runs: list[dict], steps: int, seeds: list[int], counts: dict[str, int], out: Path,
-              tiny_shakespeare: bool = True, characters: int = 0, pj_per_mac: Optional[float] = None) -> dict:
+              tiny_shakespeare: bool = True, characters: int = 0, pj_per_mac: Optional[float] = None,
+              device: str = "cpu") -> dict:
     names = list(dict.fromkeys(r["variant"] for r in runs))
     summary = {}
     for name in names:
@@ -540,7 +553,7 @@ def summarize(runs: list[dict], steps: int, seeds: list[int], counts: dict[str, 
     report = {"harness": "awen.efficiency-ablation.v1",
               "dataset": TINY_SHAKESPEARE if tiny_shakespeare else {"name": "custom", "characters": characters},
               "steps": steps, "batch_size": 32, "seeds": seeds, "parameter_tolerance": PARAMETER_TOLERANCE,
-              "runs": runs, "summary": summary, "hardware": hardware_record(torch.device("cpu")),
+              "runs": runs, "summary": summary, "hardware": hardware_record(torch.device(device)),
               "evidence": ("val loss, latency measured on the hardware above; weight memory computed from "
                            "stored values (sparse index overhead excluded); energy is an estimate, not measured"),
               "pareto_front_loss_vs_params": pareto_front(
@@ -587,6 +600,7 @@ def main(argv=None):
     ap.add_argument("--pj-per-mac", type=float, default=None)
     ap.add_argument("--out", default="results/efficiency")
     ap.add_argument("--threads", type=int, default=None)
+    ap.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     ap.add_argument("--merge", nargs="+", default=None,
                     help="combine results.json files from runs with different seeds into --out")
     a = ap.parse_args(argv)
@@ -599,7 +613,7 @@ def main(argv=None):
         counts = {r["variant"]: r["stored_parameters"] for r in runs}
         summarize(runs, parts[0]["steps"], seeds, counts, Path(a.out), pj_per_mac=a.pj_per_mac)
         return
-    run(a.steps, a.seeds, Path(a.out), a.variants, pj_per_mac=a.pj_per_mac)
+    run(a.steps, a.seeds, Path(a.out), a.variants, pj_per_mac=a.pj_per_mac, device=a.device)
 
 
 if __name__ == "__main__":
