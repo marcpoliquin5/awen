@@ -1,5 +1,6 @@
 """Synthetic tests: no telemetry access or full registered workload runs."""
 import io
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -11,6 +12,10 @@ sys.path.insert(0, str(HERE))
 from protocol import CONDITIONS, completed_counts, condition_spec, decode_message, gpu_uuid_sha256, relative_error  # noqa: E402
 from laptop_energy import analyze_window, capture, descriptive, summarize, summarize_trial  # noqa: E402
 from worker import run_chunks  # noqa: E402
+
+spec = importlib.util.spec_from_file_location("energy_record_validator", HERE / "validate.py")
+record_validator = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(record_validator)
 
 
 def sample(t, energy, power=1000, status=0):
@@ -124,3 +129,11 @@ def test_gpu_uuid_encodings_match_without_exposing_identifier():
     assert gpu_uuid_sha256(None) is None
     with pytest.raises(ValueError):
         gpu_uuid_sha256("unknown encoding")
+
+
+def test_global_counter_audit_catches_reset_between_windows():
+    assert record_validator.validate_stream([sample(0, 1), sample(1, 1), sample(2, 2)]) == 3
+    with pytest.raises(ValueError):
+        record_validator.validate_stream([sample(0, 1000), sample(10, 0)])
+    with pytest.raises(ValueError):
+        record_validator.validate_stream([sample(0, 1), sample(10, None, status=3)])

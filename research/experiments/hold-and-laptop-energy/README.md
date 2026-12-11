@@ -80,3 +80,7 @@ invocation could not import Torch and a checkpoint commit was created before
 that test passed. This development-order deviation produced no grid outcomes;
 normal locked-CPU package tests and a final committed verification record are
 required before the full corrected run.
+
+The final read-only telemetry audit also checks cumulative-counter continuity
+across gaps between named windows. This supplements the precommitted within-window
+checks; the actual E-045 sampler/workload source remains frozen at its recorded commit.

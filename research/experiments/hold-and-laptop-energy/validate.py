@@ -6,7 +6,21 @@ import hashlib
 import json
 from pathlib import Path
 
-from laptop_energy import analyze_window, summarize
+from laptop_energy import analyze_window, summarize, timestamp
+
+
+def validate_stream(samples):
+    """Also catch a driver reset in an unsampled gap between named windows."""
+    previous = None
+    for sample in samples:
+        counter = sample["energy_mJ"]
+        if counter["status"] != 0 or type(counter["value"]) is not int:
+            raise ValueError("unavailable counter in raw stream")
+        if previous is not None and (counter["value"] < previous["energy_mJ"]["value"]
+                                     or timestamp(sample) <= timestamp(previous)):
+            raise ValueError("counter reset or reversed time across raw windows")
+        previous = sample
+    return len(samples)
 
 
 def checksums(folder):
@@ -22,10 +36,13 @@ def validate_laptop(folder):
         if result[key] != value:
             raise ValueError("summary mismatch: " + key)
     raw = {}
+    ordered = []
     with (folder / "raw-samples.ndjson").open() as stream:
         for line in stream:
             item = json.loads(line)
+            ordered.append(item["sample"])
             raw.setdefault(item["window"], []).append(item["sample"])
+    validate_stream(ordered)
     pilot = json.loads((folder / "pilot.json").read_text())
     if raw.pop("pilot") != pilot["samples"] or analyze_window(pilot["samples"]) != pilot["analysis"]:
         raise ValueError("pilot/raw mismatch")
@@ -40,6 +57,8 @@ def validate_laptop(folder):
     if result["provenance"] != environment["provenance"] or environment["worker"]["provenance"] != result["provenance"]:
         raise ValueError("provenance mismatch")
     return {"verdict": "pass", "trials": len(trials), "raw_windows": 109,
+            "global_counter_monotonic": True,
+            "validator_sha256": hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
             "raw_samples": sum(len(t[k]["samples"]) for t in trials for k in ("idle_before", "work", "idle_after")) + len(pilot["samples"])}
 
 
