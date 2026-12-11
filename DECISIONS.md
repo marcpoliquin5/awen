@@ -562,3 +562,24 @@ of these entries. Not stored: values read only as simulation inputs (splitter im
 figure readings with lost units (phase repeatability), non-1550-nm modulators and survey-row ADC values.
 Rejected: deriving electrons per sample, phase per kelvin or per-mesh loss without a registered rule.
 Reversible: data entries with source notes.
+
+## D-057 · Source or relabel 49 more defaults (72 unsourced to 23)
+Decided by: agent, 2026-12-11 ET, under Marc's request to source the remaining 72 defaults.
+Relabeled, with the kind in each note: 29 `design_choice` (noise and drift terms off by default, so a real
+device is not modeled until a contract sets them; fallbacks when a node or device lacks an input; a fixed
+simulator dark count; an initial fidelity; the 16-bit digital number format and the 8-bit simulator
+precision; three cost-model constructs to be composed from sourced terms; the 100 GHz DWDM grid; the
+phase-driver voltage range; an illustrative link power) and one `definitional` (f64 CPU reference).
+New data: bandyopadhyay2024 Supp. Fig. S4 (phase spread after calibration 0.003 pi, thermal crosstalk
+7.35 mrad/rad, read from the rendered figure) and its 10 dB end-to-end loss; horowitz2014 Fig. 1.1.9
+(45 nm rough estimates, stored as source type estimate: adds, multiplies, ~70 pJ per instruction, DRAM);
+wang2021omp (OpenMP parallel-region overhead 1.8 µs, ARMv8); saglamyurek2015 and jiang2023 (telecom
+quantum memories). AWEN estimates with formulas: TIA 0.85 pJ/bit (85.0 mW / 4 / 25 Gb/s), laser
+coherence time 1/(pi linewidth) from vaskasi2022, and an upper bound on thermo-optic phase per kelvin
+2 pi L (dn/dT) / lambda. 19 inventory entries now compare against stored values (`differs`).
+No mapping, default, code value or result changes. The 23 left `unsourced` need either the PACE paper
+details (ADC bits, latencies, total laser power), a measured ring Q or waveguide power limit, or a
+registered rule that maps a stored value to the code's quantity (per-MZI or per-mesh crosstalk, noise
+fractions, electrons per sample); DAC and modulator energy stay null pending Marc's decision on #138.
+Rejected: storing values read only as simulation inputs; citing a standard with no DOI as a measured source.
+Reversible: data and status edits with notes.

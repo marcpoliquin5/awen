@@ -158,9 +158,31 @@ sources:
     doi: 10.1117/12.672850
     type: measured
     note: "checked 2026-12-11 on Crossref and in the full text (arXiv:physics/0606168), Table 4: measured dn/dT of bulk crystalline silicon at 1.5 µm is 1.87E-04 /K at 295 K, 1.66E-04 at 250 K, 1.42E-04 at 200 K, 1.19E-04 at 150 K (NASA Goddard CHARMS refractometer, 20-300 K, 1.1-5.6 µm). Bulk material, not a waveguide effective index."
+  horowitz2014:
+    citation: "M. Horowitz, 1.1 Computing's energy problem (and what we can do about it), IEEE ISSCC Digest of Technical Papers 2014, 10-14"
+    doi: 10.1109/ISSCC.2014.6757323
+    type: estimate
+    note: "checked 2026-12-11 on Crossref; Figure 1.1.9 'Rough energy costs for various operations in 45nm 0.9V', read from the rendered figure: integer add 8 bit 0.03 pJ, 32 bit 0.1 pJ; integer multiply 8 bit 0.2 pJ, 32 bit 3.1 pJ; FP add 16 bit 0.4 pJ, 32 bit 0.9 pJ; FP multiply 16 bit 1.1 pJ, 32 bit 3.7 pJ; cache 64-bit access 8 KB 10 pJ, 32 KB 20 pJ, 1 MB 100 pJ; DRAM 1.3-2.6 nJ; instruction energy breakdown about 70 pJ (I-cache 25 pJ, register file 6 pJ, control, add). The author's rounded circuit-level estimates for one 45 nm process, not measurements on a product and not AWEN derivations."
+  wang2021omp:
+    citation: "P. Wang, W. Gao, J. Fang et al., Characterizing OpenMP Synchronization Implementations on ARMv8 Multi-Cores, IEEE HPCC/DSS/SmartCity/DependSys 2021, 669-676"
+    doi: 10.1109/HPCC-DSS-SmartCity-DependSys53884.2021.00111
+    type: measured
+    note: "checked 2026-12-11 on Crossref; Sec. III.A.2(b) of the accepted manuscript (read by an AWEN research agent): GCC 8.3.0 adds about 1.8 µs of thread-management cost for an omp parallel region on top of the barrier, flat from 8 to 64 threads on Phytium 2000+ (ARMv8), EPCC syncbench. ARM, not x86."
+  saglamyurek2015:
+    citation: "E. Saglamyurek et al., Quantum storage of entangled telecom-wavelength photons in an erbium-doped optical fibre, Nature Photonics 9, 83-87 (2015)"
+    doi: 10.1038/nphoton.2014.311
+    type: measured
+    note: "checked 2026-12-11 on Crossref; full text (arXiv preprint, read by an AWEN research agent): atomic-frequency-comb memory in 20 m of erbium-doped silica fibre at 1532 nm, about 1 K; 5 ns storage at about 1% efficiency (up to 35 ns in the Supplement); entanglement fidelity 0.808 ± 0.048 after storage versus 0.825 ± 0.004 before."
+  jiang2023:
+    citation: "M.-H. Jiang, W. Xue, Q. He et al., Quantum storage of entangled photons at telecom wavelengths in a crystal, Nature Communications 14, 6995 (2023)"
+    doi: 10.1038/s41467-023-42741-1
+    type: measured
+    note: "checked 2026-12-11 on Crossref; abstract and Results (full text on PMC, read by an AWEN research agent): 1.936 µs storage of entangled telecom photons at about 2% efficiency in 167Er:Y2SiO5 at about 230 mK and 1.5 T, about 1536 nm. No fidelity reported (entanglement witness instead)."
 
 parameters:
   laser:
+    coherence_time: {low: 0.7234, typical: null, high: 11.37, unit: us, source: vaskasi2022, source_type: estimate,
+      notes: "AWEN estimate (D-057): coherence time tau_c = 1 / (pi * linewidth) for a Lorentzian line, from the stored measured linewidth points 440 kHz (low) and 28 kHz (high). A laser property, not a photonic-chip coherence."}
     channel_optical_power:
       {low: null, typical: null, high: 30.0, unit: mW, source: hua2025,
        notes: "per laser channel, 'sub-mW to about 30 mW' in the PACE system"}
@@ -237,6 +259,10 @@ parameters:
         multi-level symbol, so neither basis is the energy of a photonic MAC input symbol; the two bases bracket
         binary operation only. `energy_per_symbol` stays null.
   phase_shifter:
+    thermal_crosstalk_nearest: {low: null, typical: 0.00735, high: null, unit: rad/rad, source: bandyopadhyay2024,
+      notes: "measured |M12| = 7.35 mrad of static-phase shift on channel 1 per rad programmed on channel 2 (Supp. Fig. S4a, linear fit, read from the rendered figure); one neighbouring pair on one chip (D-057)."}
+    thermo_optic_phase_per_kelvin: {low: null, typical: null, high: 0.0467, unit: rad/K, source: frey2006, source_type: estimate,
+      notes: "AWEN estimate (D-057), an upper bound: d(phi)/dT = 2 pi L (dn/dT) / lambda with bulk silicon dn/dT 1.87e-4 /K (frey2006), L = 61.6 µm (the harris2014 heater length) and lambda = 1.55 µm. A guided mode has dn_eff/dT below the bulk value, and an MZI's two arms cancel common-mode drift, so the real per-arm and differential values are lower."}
     thermo_optic_power_per_pi: {low: 24.34, typical: 24.77, high: 25.20, unit: mW, source: harris2014,
       notes: "measured Pπ (power for π rad phase shift) 24.77 ± 0.43 mW; low/high = mean ± reported uncertainty; abstract, Table I, body text (MZI phase vs dissipated power; Fig. 3(b) per caption)"}
     thermo_optic_reconfiguration_time: {low: null, typical: 2.69, high: null, unit: us, source: harris2014,
@@ -265,6 +291,8 @@ parameters:
         Historical E-031 through E-040 results, and E-044's legacy comparisons, retain that input and must not
         be presented as corrected physical energy estimates. Reproduce historical records at their pinned commits.
   mzi:
+    phase_error_after_calibration: {low: null, typical: 0.00942, high: 0.0471, unit: rad, source: bandyopadhyay2024,
+      notes: "measured spread of a phase programmed to pi/2 over 500 trials with all other channels random (Supp. Fig. S4b, read from the rendered figure; axis in units of pi): 0.501 ± 0.003 pi with thermal crosstalk correction (typical, sigma 0.003 pi) and 0.493 ± 0.015 pi without it (high, sigma 0.015 pi). One transmitter channel of one chip (D-057)."}
     insertion_loss: {low: 0.17, typical: 0.22, high: 0.27, unit: dB, source: bandyopadhyay2024,
       notes: "measured insertion loss per thermo-optic MZI 0.22 ± 0.05 dB, fitted from photocurrent against the number of devices along each path (Methods); low/high = typical ± the reported uncertainty. Silicon, C band, one chip (6x6 meshes, 1.32 ± 0.30 dB per 6-MZI-deep unit). Per MZI, not a total path loss: a mesh of depth N adds about N times this plus coupling (D-056)."}
     splitter_imbalance: {low: null, typical: null, high: null, unit: fraction, source: null, notes: "no checked source yet"}
@@ -364,6 +392,8 @@ parameters:
         separately reported. Not a host-link (PCIe/CXL) figure, not GDDR, and not a claim about photonic memory.
         Approximate. Convert to energy per byte only as bytes x 8 bits/byte x this value.
   system:
+    end_to_end_optical_loss: {low: null, typical: 10.0, high: null, unit: dB, source: bandyopadhyay2024,
+      notes: "measured end-to-end loss of one photonic DNN chip including 2.5 dB fiber-to-chip coupling, 91 layers of optical components from input to on-chip readout (main text). Depends on depth and coupling; one system (D-057)."}
     pace_enob:
       {low: null, typical: 7.61, high: null, unit: bits, source: hua2025,
        notes: "average channel ENOB of the whole PACE optical MAC system (25 MHz, no active feedback); a system figure, not an ADC spec"}
@@ -457,11 +487,15 @@ parameters:
 
     gpu_kernel_launch_overhead: {low: 1063.0, typical: 1081.0, high: 1258.0, unit: ns, source: zhang2020,
       notes: "measured launch overhead (latency not related to kernel execution), Table I: 1081 ns traditional launch (typical), 1063 ns cooperative (low), 1258 ns cooperative multi-device (high). One GPU generation (V100) and driver (CUDA 10.0); the null-kernel total latency is 8888 ns. Not an end-to-end PyTorch dispatch cost (D-056)."}
+    cpu_fork_join_overhead: {low: null, typical: 1800.0, high: null, unit: ns, source: wang2021omp,
+      notes: "measured extra cost of opening an OpenMP parallel region beyond the barrier, GCC 8.3.0 on a 64-core ARMv8 CPU, flat from 8 to 64 threads (Sec. III.A.2(b)). ARM; a task-launch cost for a parallel CPU kernel, not a single function call (D-057)."}
     pcie_small_read_latency: {low: 520.0, typical: 547.0, high: 947.0, unit: ns, source: neugebauer2018,
       notes: "measured 64 B device-initiated DMA read latency over PCIe Gen3, minimum / median / maximum of 2 million transactions (Section 5, Fig. 6), warm caches. A device-to-host read, not a GPU copy (D-056)."}
 
   # Receiver electronics after the photodetector (transimpedance amplifier), measured.
   receiver:
+    tia_energy_per_bit: {low: null, typical: 0.85, high: null, unit: pJ, source: takahashi2023, source_type: estimate,
+      notes: "AWEN arithmetic (D-057): 85.0 mW measured for four channels / 4 / 25 Gb/s = 0.85 pJ per bit (one NRZ symbol). TIA only: no photodiode, ADC or digital back end."}
     tia_input_noise_current: {low: null, typical: 2.83, high: null, unit: uA, source: takahashi2023,
       notes: "measured total input-referred noise current, rms, of a 25 Gb/s CMOS TIA (Section 4). Converting it to electrons per sample needs a registered sampling-window rule; it is not mapped to thermal_noise_electrons (D-056)."}
     tia_power_per_channel: {low: null, typical: 21.25, high: null, unit: mW, source: takahashi2023,
@@ -477,6 +511,32 @@ parameters:
       notes: "about 150 ps FWHM for the same high-efficiency WSi detector (abstract). Specialised low-efficiency NbN devices reach a few ps (Korzh et al. 2020, doi 10.1038/s41566-020-0589-x, not stored here) (D-056)."}
     max_count_rate: {low: null, typical: 1500000.0, high: null, unit: kHz, source: craiciu2023,
       notes: "1.5 x 10^9 counts/s at 3 dB compression for a 32-pixel array (abstract), stored in kHz to match the runtime saturation_count_khz field. An array, not a single nanowire (D-056)."}
+
+  # Telecom-wavelength quantum memories, for the separate quantum-photonic track only.
+  quantum_memory:
+    storage_time: {low: null, typical: 5.0, high: 35.0, unit: ns, source: saglamyurek2015,
+      notes: "measured storage of entangled 1532 nm photons in an erbium-doped fibre memory: 5 ns (typical, main text) and up to 35 ns (Supplement); about 1 K. A crystal memory reached 1936 ns (jiang2023) at about 230 mK and 1.5 T (D-057)."}
+    efficiency: {low: null, typical: 0.01, high: null, unit: fraction, source: saglamyurek2015,
+      notes: "measured about 1% storage-and-recall efficiency at 5 ns (jiang2023: about 2% at 1.936 µs) (D-057)."}
+    entanglement_fidelity_after_storage: {low: null, typical: 0.808, high: null, unit: fraction, source: saglamyurek2015,
+      notes: "measured 0.808 ± 0.048 after storage versus 0.825 ± 0.004 before (D-057)."}
+
+  # Digital arithmetic and memory energies, one 45 nm process (published rough estimates, not measurements).
+  digital:
+    int8_add_energy: {low: null, typical: 0.03, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, 45 nm 0.9 V rough estimate; not a measurement (D-057)."}
+    int32_add_energy: {low: null, typical: 0.1, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, 45 nm 0.9 V rough estimate; the closest stored value for digital accumulation of partial sums (D-057)."}
+    int8_mult_energy: {low: null, typical: 0.2, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, 45 nm 0.9 V rough estimate (D-057)."}
+    fp16_add_energy: {low: null, typical: 0.4, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, 45 nm 0.9 V rough estimate (D-057)."}
+    fp16_mult_energy: {low: null, typical: 1.1, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, 45 nm 0.9 V rough estimate (D-057)."}
+    cpu_instruction_energy: {low: null, typical: 70.0, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9 instruction energy breakdown, about 70 pJ for one instruction including I-cache, register file and control; a scalar in-order view at 45 nm, not a vector unit or a modern CPU (D-057)."}
+    dram_access_energy_64bit: {low: 1300.0, typical: null, high: 2600.0, unit: pJ, source: horowitz2014, source_type: estimate,
+      notes: "Fig. 1.1.9, DRAM 1.3-2.6 nJ per 64-bit access, 45 nm era rough estimate (D-057)."}
 
   # Phase random-walk (Brownian) rates from one published processor. NOT on-chip weight drift, NOT thermal
   # drift of programmed phase shifters; input-fiber relative phase in one unstabilized lab setup.

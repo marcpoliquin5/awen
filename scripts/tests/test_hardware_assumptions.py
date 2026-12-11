@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 59
+    assert len(ALL_PARAMS) == 76
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -368,3 +368,28 @@ def test_d056_sourced_values():
                  "tia_power_per_channel", "silicon_thermo_optic_coefficient"):
         entry = next(e for group in p.values() if isinstance(group, dict) for k, e in group.items() if k == name)
         assert "D-056" in entry["notes"], name
+
+
+
+def test_d057_values_and_estimates():
+    import math
+    p = DATA["parameters"]
+    pe = p["mzi"]["phase_error_after_calibration"]
+    assert (pe["typical"], pe["high"]) == (0.00942, 0.0471) and pe["unit"] == "rad"
+    assert pe["typical"] == pytest.approx(0.003 * math.pi, abs=1e-5) and pe["high"] == pytest.approx(0.015 * math.pi, abs=1e-4)
+    assert p["phase_shifter"]["thermal_crosstalk_nearest"]["typical"] == 0.00735
+    tk = p["phase_shifter"]["thermo_optic_phase_per_kelvin"]
+    assert tk["source_type"] == "estimate" and tk["high"] == pytest.approx(2 * math.pi * 61.6e-6 * 1.87e-4 / 1.55e-6, abs=1e-4)
+    ct = p["laser"]["coherence_time"]
+    assert ct["source_type"] == "estimate"
+    assert ct["low"] == pytest.approx(1e6 / (math.pi * 440e3), abs=1e-3) and ct["high"] == pytest.approx(1e6 / (math.pi * 28e3), abs=1e-2)
+    assert p["system"]["end_to_end_optical_loss"]["typical"] == 10.0
+    assert p["receiver"]["tia_energy_per_bit"]["typical"] == pytest.approx(85.0 / 4 / 25)
+    d = p["digital"]
+    assert (d["int8_add_energy"]["typical"], d["int32_add_energy"]["typical"], d["int8_mult_energy"]["typical"],
+            d["fp16_add_energy"]["typical"], d["fp16_mult_energy"]["typical"], d["cpu_instruction_energy"]["typical"]) == (
+        0.03, 0.1, 0.2, 0.4, 1.1, 70.0)
+    assert (d["dram_access_energy_64bit"]["low"], d["dram_access_energy_64bit"]["high"]) == (1300.0, 2600.0)
+    assert all(e["source"] == "horowitz2014" and e["source_type"] == "estimate" for e in d.values())
+    src = DATA["sources"]["horowitz2014"]
+    assert src["doi"] == "10.1109/ISSCC.2014.6757323" and src["type"] == "estimate" and "not measurements" in src["note"]
