@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Models/research: opt-in `residency_hold_v1` adds explicitly timed continuous heater
+  holding without changing legacy programming energy or defaults. E-044/E-045 drivers
+  verify registered inputs and preserve raw GPU-device telemetry, completed counts,
+  idle subtraction, numerical checks and failures. No whole-system energy claim.
+
 - Data correction: Harris2014 Table I reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ.
   Correct the published pi-reconfiguration estimate to 66,900 pJ with dimensional
   regression coverage. Historical E-031 to E-040 files and E-044 legacy comparisons
