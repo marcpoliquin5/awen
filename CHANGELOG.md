@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Tooling: four Claude Code project skills in `.claude/skills/` for research work on this repo:
+  `awen-research-core` (repo map, experiment ledger, physics formulas, verified sources, landscape; stdlib
+  scripts `energy_budget.py` for photon, laser, hold-power, conversion, radiator and solar estimates and
+  `verify_doi.py` for Crossref checks), `awen-preregister` (registration template, checklist, `pin_inputs.py`),
+  `awen-claims-audit` (claim and change review) and `photonic-invention-engine` (bottleneck-first idea funnel with
+  prior-art, Heilmeier and kill-test steps), each with test cases under `evals/`. Outside the packages: no
+  code, default or result changed; script outputs are labelled estimates.
 - Models: `kron3` variant in `awen_models.efficiency` (`Kron3Linear`, `Kron3FeedForward`; W = sum of
   289 three-factor Kronecker products, hidden 2048, 817,792 stored parameters vs 818,048 baseline), the
   harness named by `research/experiments/multiplexing-fractal/configs/h2.yaml`. `macs_per_token` counts its
