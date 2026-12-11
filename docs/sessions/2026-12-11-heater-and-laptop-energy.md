@@ -39,6 +39,10 @@ The provisional draft #333 was closed in favor of the later consolidated run PR
 #336, keeping the data correction (#334), corrected registration (#335), and
 implementation/results (#336) separate. Frozen branches/commits were not deleted.
 All merges require the current head's complete required quality gate; no bypass.
+The first #336 secret scan flagged 116 numerical energy values and two verified
+file digests as API keys. A default-rule-preserving path/value exception passed
+the same history scan and real-binary controls detecting five credential-like
+cases; see [scanner validation](../gitleaks-research-data.md).
 Final gate/merge commit identities are recorded in GitHub, avoiding a new post-gate
 documentation change just to insert the merge's own hash.
 

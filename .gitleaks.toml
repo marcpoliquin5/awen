@@ -1,0 +1,28 @@
+title = "AWEN: default secret rules with verified research-data exceptions"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+  # These JSON values are unquoted joule numbers, not authentication tokens.
+  # Both the exact result paths AND the complete numeric JSON line must match.
+  [[rules.allowlists]]
+  description = "E-044/E-046 numeric minimum energy per token"
+  condition = "AND"
+  paths = ['''^awen-models/results/continuous-heater-hold(-corrected)?/results\.json$''']
+  regexTarget = "line"
+  regexes = ['''^\s*"min_J_per_token"\s*:\s*(0|[1-9][0-9]*)(\.[0-9]+)?([eE][+-]?[0-9]+)?\s*,?\s*$''']
+
+  # These are the exact SHA-256 digests of the pinned tokenizer files, verified
+  # against registration.json and their committed bytes. No other value matches.
+  [[rules.allowlists]]
+  description = "E-045 two verified public tokenizer file digests"
+  condition = "AND"
+  paths = ['''^benchmarks/results/laptop-energy-e045/environment\.json$''']
+  regexTarget = "secret"
+  regexes = [
+    '''^b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890$''',
+    '''^18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918$''',
+  ]
