@@ -217,3 +217,14 @@ def test_llama_style_host_nodes_count_zero_macs_and_short_names_match_exactly():
     assert any(name.endswith("cumsum") for name in reasons)  # integer output, so 0 MACs by the dtype rule
     assert fallback_reason("torch.special.erfinv").startswith("no AWEN lowering")  # 'to' is not a substring match
     assert fallback_reason("torch._variablefunctionsclass.rsqrt").startswith("RMS normalisation")
+
+
+def test_host_macs_counts_transpose_attributes_without_hiding_unknown_getattr():
+    from types import SimpleNamespace
+    from awen_py.compile_report import host_macs
+
+    for attribute in ("T", "mT", "H", "mH"):
+        node = SimpleNamespace(args=(object(), attribute), meta={})
+        assert host_macs(node, "builtins.getattr") == 0
+    unknown = SimpleNamespace(args=(object(), "custom_property"), meta={})
+    assert host_macs(unknown, "builtins.getattr") is None

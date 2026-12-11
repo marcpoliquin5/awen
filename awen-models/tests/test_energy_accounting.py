@@ -677,3 +677,18 @@ def test_e036_check_catches_tampered_minmax_and_rejects_total_while_not_sourced(
     hidden["not_sourced"] = ["host_transfer"]
     hidden["total_J"] = 1e-9
     assert any("total emitted" in f for f in check(hidden))
+
+
+def test_e029_reason_preserves_original_unsourced_input(doc):
+    from awen_models.energy_accounting import TERMS_E029
+
+    original = copy.deepcopy(doc)
+    original["parameters"].pop("memory", None)
+    old_row = rows(account(original, POINT, TERMS_E029))["memory_movement"]
+    new_row = rows(account(doc, POINT, TERMS_E029))["memory_movement"]
+    assert old_row["reason"] == (
+        "bytes per token counted per placement; no memory energy-per-byte parameter in the assumption set")
+    assert new_row["reason"] == "bytes per token counted per placement; energy not applied under this registration"
+    assert {k: v for k, v in old_row.items() if k != "reason"} == {
+        k: v for k, v in new_row.items() if k != "reason"}
+    assert old_row["status"] == NOT_SOURCED

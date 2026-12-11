@@ -17,9 +17,14 @@ PYPROJECTS=(
   awen-lab/pyproject.toml
   awen-studio/pyproject.toml
 )
+# The existing opentelemetry-api 1.45.2 pin was uploaded at 17:29Z on the historical
+# cutoff date; retain it explicitly rather than silently downgrade during this security update.
 body="$(uv pip compile "${PYPROJECTS[@]}" \
   --extra test --extra frameworks \
   --python-version 3.12 --python-platform x86_64-manylinux_2_28 \
+  --constraint requirements/security-overrides.txt \
+  --exclude-newer-package filelock=2026-12-11T00:00:00Z \
+  --exclude-newer-package opentelemetry-api=2026-10-29T17:30:00Z \
   --torch-backend cpu --exclude-newer "$EXCLUDE_NEWER" \
   --generate-hashes --no-header --quiet)"
 {
@@ -29,6 +34,8 @@ body="$(uv pip compile "${PYPROJECTS[@]}" \
   # pip applies index options line by line, so --index-url must come before --extra-index-url.
   echo "--index-url https://pypi.org/simple"
   echo "--extra-index-url https://download.pytorch.org/whl/cpu"
+  echo "# Historical opentelemetry-api cutoff: 2026-10-29T17:30:00Z (preserves the existing 1.45.2 pin)."
+  echo "# Security override: requirements/security-overrides.txt; filelock cutoff 2026-12-11T00:00:00Z."
   printf '%s\n' "$body"
 } > "$OUT"
 echo "wrote $OUT"

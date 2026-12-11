@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Security: regenerate CPU/CUDA Python locks with filelock 4.5.0 and verified distribution hashes;
+  preserve other package versions. Both hashed installs, affected Python suites and dependency audits pass.
+
+- Validation: logged laptop CPU and CUDA 12.9 checks, including RTX 5070 Ti execution and local QLoRA
+  smoke tests. Tensor transpose attributes in older supported Torch captures count zero contraction MACs;
+  unknown attributes remain uncounted. Synthetic drift/sim-to-real fixtures use six training epochs while
+  retaining their accuracy thresholds. E-029 replays retain their original unsourced-memory explanation.
+  No device-physics default, registered result or energy calculation is changed.
+
 - Models: E-040 capability lookup also finds the checkout when `awen_models` is installed as a wheel;
   regression coverage for the installed-package path. Energy calculations and registered inputs are unchanged.
 

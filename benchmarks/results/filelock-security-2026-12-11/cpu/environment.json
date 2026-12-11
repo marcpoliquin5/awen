@@ -1,0 +1,14 @@
+{
+  "commit": "22b5660ecc8ab121853772d7bc56af26818e7daa",
+  "lane": "cpu",
+  "python": "3.12.16",
+  "torch": "2.14.1+cpu",
+  "filelock": "4.5.0",
+  "cuda": false,
+  "device": "cpu",
+  "utc": "2026-12-11T06:01:32.511073+00:00",
+  "lock_sha256": {
+    "cpu-py312.txt": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc",
+    "cu129-py312.txt": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+  }
+}

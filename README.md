@@ -34,8 +34,8 @@ flowchart LR
 > compiler, runtime, MLIR path, model tools and framework integrations are
 > tested reference implementations that run on conventional CPUs. No photonic
 > hardware was used: photonic results come from AWEN's noise-model simulator,
-> and CUDA/GPU paths are untested. Physical accelerator performance is **not
-> established**. Commands, test counts and results are in
+> and physical photonic accelerator performance is **not established**. CPU/CUDA
+> software execution has [logged laptop validation](benchmarks/results/laptop-validation-2026-12-10/README.md). Commands, test counts and results are in
 > [docs/EVIDENCE.md](docs/EVIDENCE.md); per-item status is in
 > [docs/DIRECTIVE_TRACKER.md](docs/DIRECTIVE_TRACKER.md).
 

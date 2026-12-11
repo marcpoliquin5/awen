@@ -109,3 +109,12 @@ def test_every_declared_dependency_is_pinned_inside_its_range():
 def test_torch_pin_is_the_cpu_build():
     version, _ = parse_lock(LOCK.read_text())["torch"]
     assert version.local == "cpu"
+
+
+def test_both_lockfiles_include_the_filelock_security_override():
+    constraint = Requirement("filelock==4.5.0")
+    for name in ("cpu-py312.txt", "cu129-py312.txt"):
+        version, hashes = parse_lock((ROOT / "requirements" / name).read_text())["filelock"]
+        assert version in constraint.specifier
+        assert version >= Version("4.3.0")
+        assert hashes > 0

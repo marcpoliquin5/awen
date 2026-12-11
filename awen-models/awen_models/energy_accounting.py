@@ -217,8 +217,11 @@ def term_row(doc: Mapping[str, Any], term: str, per_token: Mapping[str, float],
                                 "bytes_per_token": {str(w): (read + write) * w for w in HOST_CODE_BYTES}}
         counted = {**row, "memory_rule": MEMORY_RULE, "placements": placements}
         if rule == "memory_counted":
-            return {**counted, "status": NOT_SOURCED,
-                    "reason": "bytes per token counted per placement; energy not applied under this registration"}
+            memory_points = doc.get("parameters", {}).get("memory", {}).get("published_designs")
+            reason = ("bytes per token counted per placement; energy not applied under this registration"
+                      if memory_points else
+                      "bytes per token counted per placement; no memory energy-per-byte parameter in the assumption set")
+            return {**counted, "status": NOT_SOURCED, "reason": reason}
         entry = _entry(doc, path)
         designs = []
         for point in entry["points"]:

@@ -1,0 +1,999 @@
+{
+  "created_at": "2026-12-11T04:00:50Z",
+  "environment": {
+    "MKL_NUM_THREADS": "2",
+    "OMP_NUM_THREADS": "2",
+    "awen_native": "0.1.0",
+    "numpy": "2.5.4",
+    "python": "3.12.16",
+    "torch": "2.13.0+cu129"
+  },
+  "evidence_policy": "cpu/cuda rows are measured on the recorded hardware. awen-reference, photonic-sim and hybrid rows time the simulator on this host; their accuracy is simulated. No row is a photonic hardware measurement.",
+  "evidence_sha256": "sha256:afafcfa600ee26cd3c2e769d0e83f7d724f4a02d5c60716c6f2f91a5383216cb",
+  "git": {
+    "dirty": false,
+    "sha": "add918901ddb63fb0367ee97407eed5f2204e16b"
+  },
+  "hardware": {
+    "cpu_count": 24,
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "load_average_1_5_15": [
+      3.73,
+      3.31,
+      2.63
+    ],
+    "machine": "x86_64",
+    "mem_total_kib": 16081052,
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "torch_threads": 2
+  },
+  "label": "RTX 5070 Ti laptop Docker CUDA 12.9",
+  "results": [
+    {
+      "backend": "cpu",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.010642280003594351,
+        "median_ci95_ms": [
+          0.009697999985291972,
+          0.009776000013062003
+        ],
+        "min_ms": 0.009469000019635132,
+        "p50_ms": 0.009740999985297094,
+        "p95_ms": 0.013427349989569848,
+        "p99_ms": 0.024581759971624786,
+        "run_median_ci95_ms": [
+          0.009658100009346526,
+          0.009783500024695968
+        ],
+        "run_median_mean_ms": 0.009734800016758527,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 512.65625,
+      "relative_rms_error_vs_fp64": {
+        "max": 5.118583075552479e-08,
+        "mean": 5.11858307555248e-08
+      },
+      "shape_mkn": [
+        64,
+        128,
+        128
+      ],
+      "status": "ok",
+      "throughput_gflops": 215.2912435238073,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 131072,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cuda",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.03606155999477778,
+        "median_ci95_ms": [
+          0.03385599995908706,
+          0.036753500012309814
+        ],
+        "min_ms": 0.027574000000640808,
+        "p50_ms": 0.03567849995533834,
+        "p95_ms": 0.0512438500436474,
+        "p99_ms": 0.05915911006923129,
+        "run_median_ci95_ms": [
+          0.034951099996760604,
+          0.036580600021807186
+        ],
+        "run_median_mean_ms": 0.0357780000058483,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 812.4140625,
+      "relative_rms_error_vs_fp64": {
+        "max": 2.7390288502536586e-08,
+        "mean": 2.7390288502536586e-08
+      },
+      "shape_mkn": [
+        64,
+        128,
+        128
+      ],
+      "status": "ok",
+      "throughput_gflops": 58.779152784595055,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 131072,
+      "workload": "gemm"
+    },
+    {
+      "backend": "awen-reference",
+      "compile": {
+        "mean_ms": 0.6054973499999505,
+        "median_ci95_ms": [
+          0.4985664999708206,
+          0.5242124500782094
+        ],
+        "min_ms": 0.48318899996502296,
+        "p50_ms": 0.5094545000474682,
+        "p95_ms": 0.7360798499064469,
+        "p99_ms": 1.8708943699391494,
+        "run_median_ci95_ms": [
+          0.5094545000474682,
+          0.5094545000474682
+        ],
+        "run_median_mean_ms": 0.5094545000474682,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "software reference (exact math)",
+      "latency": {
+        "mean_ms": 0.6934653800021806,
+        "median_ci95_ms": [
+          0.6885124749686611,
+          0.6940719999875
+        ],
+        "min_ms": 0.6719400000747555,
+        "p50_ms": 0.6923649999635018,
+        "p95_ms": 0.7082228000342639,
+        "p99_ms": 0.7736941500024843,
+        "run_median_ci95_ms": [
+          0.6891827000231388,
+          0.6931193000127678
+        ],
+        "run_median_mean_ms": 0.691259500013075,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 814.1015625,
+      "relative_rms_error_vs_fp64": {
+        "max": 6.382795045414222e-09,
+        "mean": 6.3827950454142215e-09
+      },
+      "shape_mkn": [
+        64,
+        128,
+        128
+      ],
+      "status": "ok",
+      "throughput_gflops": 3.028968824406999,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 131072,
+      "workload": "gemm"
+    },
+    {
+      "backend": "photonic-sim",
+      "compile": {
+        "mean_ms": 0.5453750999947715,
+        "median_ci95_ms": [
+          0.5109686124939117,
+          0.5248119999805567
+        ],
+        "min_ms": 0.5060820000153399,
+        "p50_ms": 0.5169240000100217,
+        "p95_ms": 0.6507691999956935,
+        "p99_ms": 0.825769839938175,
+        "run_median_ci95_ms": [
+          0.5169240000100217,
+          0.5169240000100217
+        ],
+        "run_median_mean_ms": 0.5169240000100217,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "simulated (compact model)",
+      "latency": {
+        "mean_ms": 1.5737304299989319,
+        "median_ci95_ms": [
+          1.557765999905314,
+          1.5839449999930366
+        ],
+        "min_ms": 1.536395000016455,
+        "p50_ms": 1.5702064999345566,
+        "p95_ms": 1.618518199944674,
+        "p99_ms": 1.6425434300674624,
+        "run_median_ci95_ms": [
+          1.5619097999888254,
+          1.5812502000017048
+        ],
+        "run_median_mean_ms": 1.571579999995265,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 814.4765625,
+      "relative_rms_error_vs_fp64": {
+        "max": 0.1682986786832978,
+        "mean": 0.16650896781669194
+      },
+      "shape_mkn": [
+        64,
+        128,
+        128
+      ],
+      "status": "ok",
+      "throughput_gflops": 1.335589936793285,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 131072,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cpu",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.06905357000164258,
+        "median_ci95_ms": [
+          0.06536300003290307,
+          0.06702299992866756
+        ],
+        "min_ms": 0.06344799999169481,
+        "p50_ms": 0.06601899997349392,
+        "p95_ms": 0.08616184995844377,
+        "p99_ms": 0.08979913000075614,
+        "run_median_ci95_ms": [
+          0.06530050002311327,
+          0.06650449997778196
+        ],
+        "run_median_mean_ms": 0.06590250000044762,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.2265625,
+      "relative_rms_error_vs_fp64": {
+        "max": 6.713020451413558e-08,
+        "mean": 6.713020451413558e-08
+      },
+      "shape_mkn": [
+        128,
+        256,
+        256
+      ],
+      "status": "ok",
+      "throughput_gflops": 254.1270847291827,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 524288,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cuda",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.03381380000405443,
+        "median_ci95_ms": [
+          0.03171200000906538,
+          0.03375200003574719
+        ],
+        "min_ms": 0.027475999900161696,
+        "p50_ms": 0.03262350003296888,
+        "p95_ms": 0.04179284994734189,
+        "p99_ms": 0.04873201999316737,
+        "run_median_ci95_ms": [
+          0.03182380004318475,
+          0.03398620000439224
+        ],
+        "run_median_mean_ms": 0.032735700028752035,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.4140625,
+      "relative_rms_error_vs_fp64": {
+        "max": 3.537947053309975e-08,
+        "mean": 3.537947053309975e-08
+      },
+      "shape_mkn": [
+        128,
+        256,
+        256
+      ],
+      "status": "ok",
+      "throughput_gflops": 514.2678125598163,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 524288,
+      "workload": "gemm"
+    },
+    {
+      "backend": "awen-reference",
+      "compile": {
+        "mean_ms": 0.5345860000090852,
+        "median_ci95_ms": [
+          0.49996399997098706,
+          0.5188772250505733
+        ],
+        "min_ms": 0.4945160000033866,
+        "p50_ms": 0.5055775000073481,
+        "p95_ms": 0.6339802499894633,
+        "p99_ms": 0.7957728499866332,
+        "run_median_ci95_ms": [
+          0.5055775000073481,
+          0.5055775000073481
+        ],
+        "run_median_mean_ms": 0.5055775000073481,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "software reference (exact math)",
+      "latency": {
+        "mean_ms": 5.549734849998913,
+        "median_ci95_ms": [
+          5.448315500075296,
+          5.499497000073461
+        ],
+        "min_ms": 5.363334999969993,
+        "p50_ms": 5.472809500020048,
+        "p95_ms": 6.053071650006814,
+        "p99_ms": 6.5921200199557015,
+        "run_median_ci95_ms": [
+          5.437057500012088,
+          5.492146100004902
+        ],
+        "run_median_mean_ms": 5.464601800008495,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.4140625,
+      "relative_rms_error_vs_fp64": {
+        "max": 5.960945204640898e-09,
+        "mean": 5.960945204640897e-09
+      },
+      "shape_mkn": [
+        128,
+        256,
+        256
+      ],
+      "status": "ok",
+      "throughput_gflops": 3.065558192723233,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 524288,
+      "workload": "gemm"
+    },
+    {
+      "backend": "photonic-sim",
+      "compile": {
+        "mean_ms": 0.5133550500147521,
+        "median_ci95_ms": [
+          0.4673690000345232,
+          0.4921515000546606
+        ],
+        "min_ms": 0.45758399994610954,
+        "p50_ms": 0.4816170000481179,
+        "p95_ms": 0.6677391500033993,
+        "p99_ms": 0.8438182300324112,
+        "run_median_ci95_ms": [
+          0.4816170000481179,
+          0.4816170000481179
+        ],
+        "run_median_mean_ms": 0.4816170000481179,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "simulated (compact model)",
+      "latency": {
+        "mean_ms": 12.452950219998229,
+        "median_ci95_ms": [
+          11.564702999976362,
+          12.009993024979336
+        ],
+        "min_ms": 11.206978000018353,
+        "p50_ms": 11.666376499988473,
+        "p95_ms": 16.008820799999057,
+        "p99_ms": 19.725428559984273,
+        "run_median_ci95_ms": [
+          11.477782799977376,
+          12.49083889999838
+        ],
+        "run_median_mean_ms": 11.946990999979334,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.4140625,
+      "relative_rms_error_vs_fp64": {
+        "max": 0.15764790936295298,
+        "mean": 0.15716488458780736
+      },
+      "shape_mkn": [
+        128,
+        256,
+        256
+      ],
+      "status": "ok",
+      "throughput_gflops": 1.438082852890662,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 524288,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cpu",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.5511219099992104,
+        "median_ci95_ms": [
+          0.5320554999457272,
+          0.5640339999786192
+        ],
+        "min_ms": 0.47137100000327337,
+        "p50_ms": 0.5536465000659518,
+        "p95_ms": 0.760348799968824,
+        "p99_ms": 0.8004367400155844,
+        "run_median_ci95_ms": [
+          0.5077989999790589,
+          0.5746762999820021
+        ],
+        "run_median_mean_ms": 0.5424572999800148,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.9765625,
+      "relative_rms_error_vs_fp64": {
+        "max": 4.6358006536036905e-08,
+        "mean": 4.6358006536036905e-08
+      },
+      "shape_mkn": [
+        256,
+        512,
+        512
+      ],
+      "status": "ok",
+      "throughput_gflops": 242.42495524492907,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 2097152,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cuda",
+      "fidelity": "measured",
+      "latency": {
+        "mean_ms": 0.05597929000145996,
+        "median_ci95_ms": [
+          0.05242700001417688,
+          0.05529300005946425
+        ],
+        "min_ms": 0.03994099995452416,
+        "p50_ms": 0.05406099995752811,
+        "p95_ms": 0.07225020002010751,
+        "p99_ms": 0.07680794999600951,
+        "run_median_ci95_ms": [
+          0.04755603503156182,
+          0.06371679997982937
+        ],
+        "run_median_mean_ms": 0.05529080000314934,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 815.9765625,
+      "relative_rms_error_vs_fp64": {
+        "max": 2.9709933657258807e-08,
+        "mean": 2.970993365725881e-08
+      },
+      "shape_mkn": [
+        256,
+        512,
+        512
+      ],
+      "status": "ok",
+      "throughput_gflops": 2482.7089418517107,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 2097152,
+      "workload": "gemm"
+    },
+    {
+      "backend": "awen-reference",
+      "compile": {
+        "mean_ms": 0.5313467000007677,
+        "median_ci95_ms": [
+          0.49166599995942306,
+          0.517150500002117
+        ],
+        "min_ms": 0.47600300001704454,
+        "p50_ms": 0.5022664999501103,
+        "p95_ms": 0.6655552999347949,
+        "p99_ms": 0.8333374600090334,
+        "run_median_ci95_ms": [
+          0.5022664999501103,
+          0.5022664999501103
+        ],
+        "run_median_mean_ms": 0.5022664999501103,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "software reference (exact math)",
+      "latency": {
+        "mean_ms": 46.045894989998715,
+        "median_ci95_ms": [
+          44.99184500002684,
+          46.301483999968696
+        ],
+        "min_ms": 43.47960600000533,
+        "p50_ms": 45.36704250000412,
+        "p95_ms": 49.728398450031364,
+        "p99_ms": 50.51539028992808,
+        "run_median_ci95_ms": [
+          44.86172146753006,
+          46.756133499957286
+        ],
+        "run_median_mean_ms": 45.596235099992555,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 818.0390625,
+      "relative_rms_error_vs_fp64": {
+        "max": 4.85564105653345e-09,
+        "mean": 4.85564105653345e-09
+      },
+      "shape_mkn": [
+        256,
+        512,
+        512
+      ],
+      "status": "ok",
+      "throughput_gflops": 2.9584852924893177,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 2097152,
+      "workload": "gemm"
+    },
+    {
+      "backend": "photonic-sim",
+      "compile": {
+        "mean_ms": 0.5256749500119895,
+        "median_ci95_ms": [
+          0.48023499999771957,
+          0.508419500022228
+        ],
+        "min_ms": 0.46960899999248795,
+        "p50_ms": 0.48951799999485957,
+        "p95_ms": 0.6655649000890664,
+        "p99_ms": 0.8575849800195098,
+        "run_median_ci95_ms": [
+          0.48951799999485957,
+          0.48951799999485957
+        ],
+        "run_median_mean_ms": 0.48951799999485957,
+        "runs": 1,
+        "samples": 20
+      },
+      "fidelity": "simulated (compact model)",
+      "latency": {
+        "mean_ms": 90.21425284999737,
+        "median_ci95_ms": [
+          88.5646199999428,
+          90.06298550002612
+        ],
+        "min_ms": 86.24479499997051,
+        "p50_ms": 89.19727349996265,
+        "p95_ms": 95.74550655003122,
+        "p99_ms": 100.98299693996756,
+        "run_median_ci95_ms": [
+          88.49556040000834,
+          90.99672579999378
+        ],
+        "run_median_mean_ms": 89.74259489999667,
+        "runs": 5,
+        "samples": 100
+      },
+      "process_max_rss_mib": 818.0390625,
+      "relative_rms_error_vs_fp64": {
+        "max": 0.12730751857683079,
+        "mean": 0.12713790240524747
+      },
+      "shape_mkn": [
+        256,
+        512,
+        512
+      ],
+      "status": "ok",
+      "throughput_gflops": 1.5047290430918407,
+      "throughput_note": "host wall-clock; for simulated backends this is simulator speed, not device speed",
+      "working_set_bytes": 2097152,
+      "workload": "gemm"
+    },
+    {
+      "backend": "cpu",
+      "decode_latency_per_token": {
+        "mean_ms": 1.0331722125005882,
+        "median_ci95_ms": [
+          0.9700120468760787,
+          1.1628835156258788
+        ],
+        "min_ms": 0.9700120468760787,
+        "p50_ms": 1.010685546875223,
+        "p95_ms": 1.139128056250982,
+        "p99_ms": 1.1581324237508994,
+        "run_median_ci95_ms": [
+          0.9830437593748796,
+          1.100553762501022
+        ],
+        "run_median_mean_ms": 1.0331722125005882,
+        "runs": 5,
+        "samples": 5
+      },
+      "decode_tokens_per_s": {
+        "ci95": [
+          911.9728630244979,
+          1019.1768105191062
+        ],
+        "mean": 972.0688117944264
+      },
+      "eval_windows": 32,
+      "fidelity": "measured",
+      "model": "awen-mini",
+      "new_tokens_per_run": 64,
+      "parameters": 1016320,
+      "perplexity": {
+        "ci95": [
+          3.887678475559902,
+          4.817231848476399
+        ],
+        "mean": 4.3142065485156875
+      },
+      "process_max_rss_mib": 844.69140625,
+      "run_loss_spread_nats": 0.0,
+      "status": "ok",
+      "time_to_first_token": {
+        "mean_ms": 1.2503352000294399,
+        "median_ci95_ms": [
+          0.9016810000730402,
+          2.566299000022809
+        ],
+        "min_ms": 0.9016810000730402,
+        "p50_ms": 0.9353880000162462,
+        "p95_ms": 2.2410474000253084,
+        "p99_ms": 2.501248680023309,
+        "run_median_ci95_ms": [
+          0.9110471350328454,
+          1.908510400016894
+        ],
+        "run_median_mean_ms": 1.2503352000294399,
+        "runs": 5,
+        "samples": 5
+      },
+      "val_loss_nats": {
+        "ci95": [
+          1.3578121865633874,
+          1.5721994577907024
+        ],
+        "mean": 1.461913425475359
+      },
+      "workload": "awen-mini-inference"
+    },
+    {
+      "backend": "cuda",
+      "decode_latency_per_token": {
+        "mean_ms": 1.2253524000005456,
+        "median_ci95_ms": [
+          1.1086067812513534,
+          1.3352007343758743
+        ],
+        "min_ms": 1.1086067812513534,
+        "p50_ms": 1.2191886718753153,
+        "p95_ms": 1.3175830687508494,
+        "p99_ms": 1.3316772012508693,
+        "run_median_ci95_ms": [
+          1.157917231250849,
+          1.2882888562504746
+        ],
+        "run_median_mean_ms": 1.2253524000005456,
+        "runs": 5,
+        "samples": 5
+      },
+      "decode_tokens_per_s": {
+        "ci95": [
+          777.7995058344183,
+          865.9756748200649
+        ],
+        "mean": 818.9961691497093
+      },
+      "eval_windows": 32,
+      "fidelity": "measured",
+      "model": "awen-mini",
+      "new_tokens_per_run": 64,
+      "parameters": 1016320,
+      "perplexity": {
+        "ci95": [
+          3.887678683387096,
+          4.817232087377033
+        ],
+        "mean": 4.314206669053228
+      },
+      "process_max_rss_mib": 1335.91796875,
+      "run_loss_spread_nats": 0.0,
+      "status": "ok",
+      "time_to_first_token": {
+        "mean_ms": 177.7094845999727,
+        "median_ci95_ms": [
+          1.325916000041616,
+          881.5984959999241
+        ],
+        "min_ms": 1.325916000041616,
+        "p50_ms": 1.4540539999643443,
+        "p95_ms": 705.8236129999384,
+        "p99_ms": 846.443519399927,
+        "run_median_ci95_ms": [
+          1.39912759998424,
+          529.7690969999621
+        ],
+        "run_median_mean_ms": 177.7094845999727,
+        "runs": 5,
+        "samples": 5
+      },
+      "val_loss_nats": {
+        "ci95": [
+          1.3578122400213033,
+          1.5721995073836295
+        ],
+        "mean": 1.4619134534150362
+      },
+      "workload": "awen-mini-inference"
+    },
+    {
+      "backend": "awen-reference",
+      "decode_latency_per_token": {
+        "mean_ms": 29.013439878124814,
+        "median_ci95_ms": [
+          28.595509046875023,
+          29.80725156249875
+        ],
+        "min_ms": 28.595509046875023,
+        "p50_ms": 28.66564931250082,
+        "p95_ms": 29.724510884373956,
+        "p99_ms": 29.79070342687379,
+        "run_median_ci95_ms": [
+          28.61343000000005,
+          29.48216238124921
+        ],
+        "run_median_mean_ms": 29.013439878124814,
+        "runs": 5,
+        "samples": 5
+      },
+      "decode_tokens_per_s": {
+        "ci95": [
+          33.92663372335501,
+          34.948653645568996
+        ],
+        "mean": 34.47681362426737
+      },
+      "eval_windows": 32,
+      "fidelity": "software reference (exact math)",
+      "model": "awen-mini",
+      "new_tokens_per_run": 64,
+      "parameters": 1016320,
+      "perplexity": {
+        "ci95": [
+          3.8876785919648533,
+          4.817231854533036
+        ],
+        "mean": 4.3142065726231955
+      },
+      "process_max_rss_mib": 1350.66015625,
+      "run_loss_spread_nats": 0.0,
+      "status": "ok",
+      "time_to_first_token": {
+        "mean_ms": 8.840492400031508,
+        "median_ci95_ms": [
+          8.614049000016166,
+          9.16281499996785
+        ],
+        "min_ms": 8.614049000016166,
+        "p50_ms": 8.769803000063803,
+        "p95_ms": 9.115918999987116,
+        "p99_ms": 9.153435799971703,
+        "run_median_ci95_ms": [
+          8.690564200037443,
+          9.00616579999678
+        ],
+        "run_median_mean_ms": 8.840492400031508,
+        "runs": 5,
+        "samples": 5
+      },
+      "val_loss_nats": {
+        "ci95": [
+          1.3578122165054083,
+          1.572199459047988
+        ],
+        "mean": 1.4619134310632944
+      },
+      "workload": "awen-mini-inference"
+    },
+    {
+      "backend": "photonic-sim",
+      "decode_latency_per_token": {
+        "mean_ms": 66.91207941874993,
+        "median_ci95_ms": [
+          66.07100654687414,
+          68.25877070312458
+        ],
+        "min_ms": 66.07100654687414,
+        "p50_ms": 66.79473103125133,
+        "p95_ms": 68.00492578437485,
+        "p99_ms": 68.20800171937464,
+        "run_median_ci95_ms": [
+          66.3297816906244,
+          67.60347716874975
+        ],
+        "run_median_mean_ms": 66.91207941874993,
+        "runs": 5,
+        "samples": 5
+      },
+      "decode_tokens_per_s": {
+        "ci95": [
+          14.794274797562874,
+          15.069635391324217
+        ],
+        "mean": 14.946808820582197
+      },
+      "eval_windows": 32,
+      "fidelity": "simulated (compact model)",
+      "model": "awen-mini",
+      "new_tokens_per_run": 64,
+      "parameters": 1016320,
+      "perplexity": {
+        "ci95": [
+          61.770896494947245,
+          73.84634084752497
+        ],
+        "mean": 67.63846080398086
+      },
+      "process_max_rss_mib": 1359.40234375,
+      "run_loss_spread_nats": 0.12994467467069626,
+      "status": "ok",
+      "time_to_first_token": {
+        "mean_ms": 27.345434200015006,
+        "median_ci95_ms": [
+          25.69559800008392,
+          32.26730400001543
+        ],
+        "min_ms": 25.69559800008392,
+        "p50_ms": 25.847720000001573,
+        "p95_ms": 31.237022999994224,
+        "p99_ms": 32.06124780001119,
+        "run_median_ci95_ms": [
+          25.768043200059765,
+          29.922681800007922
+        ],
+        "run_median_mean_ms": 27.345434200015006,
+        "runs": 5,
+        "samples": 5
+      },
+      "val_loss_nats": {
+        "ci95": [
+          4.123432323038578,
+          4.301986459307373
+        ],
+        "mean": 4.214176768064499
+      },
+      "workload": "awen-mini-inference"
+    },
+    {
+      "backend": "hybrid",
+      "decode_latency_per_token": {
+        "mean_ms": 52.44086524375007,
+        "median_ci95_ms": [
+          49.64467565624986,
+          54.61899207812593
+        ],
+        "min_ms": 49.64467565624986,
+        "p50_ms": 53.358422750001466,
+        "p95_ms": 54.36802582812561,
+        "p99_ms": 54.568798828125864,
+        "run_median_ci95_ms": [
+          50.95421879062485,
+          53.8649457125004
+        ],
+        "run_median_mean_ms": 52.44086524375007,
+        "runs": 5,
+        "samples": 5
+      },
+      "decode_tokens_per_s": {
+        "ci95": [
+          18.567364049551674,
+          19.616060416046462
+        ],
+        "mean": 19.09130127242859
+      },
+      "eval_windows": 32,
+      "fidelity": "simulated (compact model) + measured host",
+      "model": "awen-mini",
+      "new_tokens_per_run": 64,
+      "parameters": 1016320,
+      "perplexity": {
+        "ci95": [
+          42.190109738838686,
+          48.26884504473705
+        ],
+        "mean": 45.14233657049087
+      },
+      "placement": "ffn.fc/ffn.proj GEMMs on photonic-sim; attention GEMMs, norms, softmax, head on CPU",
+      "process_max_rss_mib": 1363.15234375,
+      "run_loss_spread_nats": 0.06808645278215408,
+      "status": "ok",
+      "time_to_first_token": {
+        "mean_ms": 20.744204999982685,
+        "median_ci95_ms": [
+          18.20670200004315,
+          22.712804999855507
+        ],
+        "min_ms": 18.20670200004315,
+        "p50_ms": 21.452401000033205,
+        "p95_ms": 22.506585199880647,
+        "p99_ms": 22.671561039860535,
+        "run_median_ci95_ms": [
+          19.400064399997063,
+          22.003570124951462
+        ],
+        "run_median_mean_ms": 20.744204999982685,
+        "runs": 5,
+        "samples": 5
+      },
+      "val_loss_nats": {
+        "ci95": [
+          3.7421858271956445,
+          3.876786322407424
+        ],
+        "mean": 3.809820532798767
+      },
+      "workload": "awen-mini-inference"
+    }
+  ],
+  "settings": {
+    "awen_reference_contract": {
+      "adc_bits": null,
+      "crosstalk_db": null,
+      "dac_bits": null,
+      "detection_bandwidth_hz": 1.0,
+      "drift_rad_per_sqrt_s": 0.0,
+      "insertion_loss_db": 0.0,
+      "phase_sigma_rad": 0.0,
+      "photons_per_mac": null,
+      "quantum_efficiency": 1.0,
+      "rin_db_per_hz": null,
+      "seconds_since_calibration": 0.0,
+      "thermal_noise_electrons": 0.0,
+      "version": "awen.photonic-noise-contract.v1"
+    },
+    "backends": [
+      "cpu",
+      "cuda",
+      "awen-reference",
+      "photonic-sim",
+      "hybrid"
+    ],
+    "bootstrap_resamples": 2000,
+    "ci_level": 0.95,
+    "gemm_shapes_mkn": [
+      [
+        64,
+        128,
+        128
+      ],
+      [
+        128,
+        256,
+        256
+      ],
+      [
+        256,
+        512,
+        512
+      ]
+    ],
+    "new_tokens": 64,
+    "photonic_sim_contract": {
+      "adc_bits": 8,
+      "crosstalk_db": -35.0,
+      "dac_bits": 8,
+      "detection_bandwidth_hz": 10000000000.0,
+      "drift_rad_per_sqrt_s": 0.0,
+      "insertion_loss_db": 6.0,
+      "phase_sigma_rad": 0.002,
+      "photons_per_mac": 1000.0,
+      "quantum_efficiency": 0.8,
+      "rin_db_per_hz": -150.0,
+      "seconds_since_calibration": 0.0,
+      "thermal_noise_electrons": 100.0,
+      "version": "awen.photonic-noise-contract.v1"
+    },
+    "repeats": 20,
+    "runs": 5,
+    "seed": 0,
+    "warmup": 3,
+    "windows": 32
+  },
+  "version": "awen.benchmark-evidence.v1",
+  "wall_seconds": 135.388
+}

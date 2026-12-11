@@ -1,0 +1,251 @@
+{
+  "additional": {
+    "benchmark_rows_ok": 17,
+    "benchmark_scope": "execution smoke during concurrent validation; no controlled speed comparison or energy measurement",
+    "c11_sdk": "pass",
+    "compiler_to_runtime_abi": "pass",
+    "cpp20_abi": "pass",
+    "e040_cu129": {
+      "captures": 12,
+      "points": 240,
+      "points_and_captures_equal_cpu": true,
+      "sha256": "99ea0a19a38c728aec90debd83e25e6ee40ebd49cd7a92b09d4d74e2312d4e56",
+      "verdict": "pass"
+    },
+    "fresh_clone_install": "pass at 9592f61341d4c7c4b37972644c89d7da53e9ab07",
+    "mlir_ctest": "pass",
+    "python_examples_cpu_passed": 6,
+    "rust_example": "pass",
+    "rust_msrv": "1.88.0 check passed for all three crates",
+    "validation_notebooks_passed": 3
+  },
+  "date_et": "2026-12-10",
+  "hardware": {
+    "capability": [
+      12,
+      0
+    ],
+    "cuda": "12.9",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "torch": "2.13.0+cu129"
+  },
+  "host_cpu": "Intel Core Ultra 9 275HX",
+  "host_memory_gib_approx": 32,
+  "minimum_framework": {
+    "jax": "0.9.0",
+    "passed": 38,
+    "reason": "native extension intentionally absent, matching the minimum-framework gate",
+    "skipped_modules_or_cases": 4,
+    "torch": "2.10.0+cpu"
+  },
+  "python_suites": [
+    {
+      "artifact": "cpu-integrations.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "integrations",
+      "passed": 60,
+      "skipped": 0,
+      "tests": 60
+    },
+    {
+      "artifact": "cpu-native.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "native",
+      "passed": 23,
+      "skipped": 0,
+      "tests": 23
+    },
+    {
+      "artifact": "cpu-models.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "models",
+      "passed": 301,
+      "skipped": 15,
+      "tests": 316
+    },
+    {
+      "artifact": "cpu-physics.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "physics",
+      "passed": 67,
+      "skipped": 0,
+      "tests": 67
+    },
+    {
+      "artifact": "cpu-quantum.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "quantum",
+      "passed": 61,
+      "skipped": 0,
+      "tests": 61
+    },
+    {
+      "artifact": "cpu-systems.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "systems",
+      "passed": 26,
+      "skipped": 0,
+      "tests": 26
+    },
+    {
+      "artifact": "cpu-lab.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "lab",
+      "passed": 11,
+      "skipped": 0,
+      "tests": 11
+    },
+    {
+      "artifact": "cpu-studio.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "studio",
+      "passed": 14,
+      "skipped": 0,
+      "tests": 14
+    },
+    {
+      "artifact": "cpu-research.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "research",
+      "passed": 28,
+      "skipped": 0,
+      "tests": 28
+    },
+    {
+      "artifact": "cpu-scripts.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "scripts",
+      "passed": 231,
+      "skipped": 0,
+      "tests": 231
+    },
+    {
+      "artifact": "gpu-integrations.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "integrations",
+      "passed": 60,
+      "skipped": 0,
+      "tests": 60
+    },
+    {
+      "artifact": "gpu-models.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "models",
+      "passed": 300,
+      "skipped": 16,
+      "tests": 316
+    },
+    {
+      "artifact": "historical-pinned.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "models",
+      "passed": 13,
+      "skipped": 0,
+      "tests": 13
+    },
+    {
+      "artifact": "missing-native.xml",
+      "errors": 0,
+      "failed": 0,
+      "group": "models",
+      "passed": 1,
+      "skipped": 0,
+      "tests": 1
+    }
+  ],
+  "python_unique": {
+    "note": "union of passing test IDs across CPU, CUDA, original-input replay and missing-native environments; repeated executions do not increase this count",
+    "passed": 837,
+    "uncovered": 0
+  },
+  "remaining": [
+    "Pinned CPU and CUDA lockfiles contain filelock 4.2.4 with 30 audit advisory records; regenerate and revalidate lockfiles in a separate dependency change.",
+    "Select and authorize a pretrained AWEN-Mini base model, training/evaluation data and the domain evaluation. Local random tiny models are smoke tests only.",
+    "No physical photonic device, SDK/driver or measured on-chip calibration/drift data; no L3 photonic result.",
+    "Sourced noise defaults, continuous weight-hold power, a measured electronic energy baseline and the associated preregistrations remain unfinished.",
+    "Three-seed extensions for E-003/E-005/E-008 and at least three published photonic reproductions remain research work; existing software tests do not establish those results.",
+    "Distillation helper currently uses CPU; its smoke test is not GPU distillation support."
+  ],
+  "resource_limits": {
+    "cpu_memory_gib": 5,
+    "gpu_final_memory_gib": 10,
+    "gpu_initial_full_rerun_memory_gib": 6,
+    "gpu_initial_full_rerun_oom_kills": 1,
+    "recovery": "rerun alone at 10 GiB, all affected suites passed"
+  },
+  "rust": {
+    "compiler-tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 145
+    },
+    "runtime-tests": {
+      "failed": 0,
+      "ignored": 0,
+      "passed": 314
+    }
+  },
+  "scope": "repository software validation; physical photonic hardware, new model selection and new research hypotheses are excluded",
+  "security": {
+    "bootstrap_pip": "old image pip findings resolved by upgrading only the test container bootstrap tool",
+    "cargo_deny_licenses_sources": "pass",
+    "dependency_licenses": "pass",
+    "gitleaks": {
+      "commits_scanned": 453,
+      "leaks": 0
+    },
+    "npm_vulnerabilities": 0,
+    "overall": "needs dependency refresh",
+    "python": {
+      "cpu-lock-audit.json": {
+        "vulnerable_packages": [
+          {
+            "advisories": 30,
+            "name": "filelock",
+            "version": "4.2.4"
+          }
+        ]
+      },
+      "cu129-lock-audit.json": {
+        "vulnerable_packages": [
+          {
+            "advisories": 30,
+            "name": "filelock",
+            "version": "4.2.4"
+          }
+        ]
+      },
+      "installed-audit.json": {
+        "vulnerable_packages": [
+          {
+            "advisories": 30,
+            "name": "filelock",
+            "version": "4.2.4"
+          }
+        ]
+      }
+    },
+    "rust_audit": "pass"
+  },
+  "sources": {
+    "final_compatibility_fixes": "90c8f13c92d46a15e242d0eed25e71b7ed516c0e",
+    "historical_replay_fix": "9592f61341d4c7c4b37972644c89d7da53e9ab07",
+    "initial": "42e6fc94959ab3fff6cbad8a9bd9cbda596a9ed9",
+    "installed_width_fix": "add918901ddb63fb0367ee97407eed5f2204e16b",
+    "merged_e040": "b3a04019956c5e4b8bbc54a48816c70a0c95c216"
+  },
+  "version": "awen.laptop-validation.v1"
+}

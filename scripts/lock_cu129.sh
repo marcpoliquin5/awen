@@ -4,7 +4,8 @@
 # extra of awen-ecosystem, resolved for CPython 3.12 on x86_64 Linux with PyTorch wheels built for
 # CUDA 12.9 (cu129). The project brief requires cu128 or newer for Blackwell sm_120 GPUs (the RTX 5070 Ti
 # laptop target). Not cu128: its newest torch (2.11.0) caps setuptools below 82, and setuptools before 83 has
-# advisory GHSA-h35f-9h28-mq5c (moderate), which the required gate's dependency review rejects. Resolved only: no install or run from this lockfile is recorded yet (no GPU on the build box).
+# advisory GHSA-h35f-9h28-mq5c (moderate), which the required gate's dependency review rejects.
+# Laptop CUDA install/execution: benchmarks/results/laptop-validation-2026-12-10/.
 # EXCLUDE_NEWER fixes the resolution date so a rerun gives the same pins; change it on purpose only.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,9 +21,14 @@ PYPROJECTS=(
   awen-lab/pyproject.toml
   awen-studio/pyproject.toml
 )
+# The existing opentelemetry-api 1.45.2 pin was uploaded at 17:29Z on the historical
+# cutoff date; retain it explicitly rather than silently downgrade during this security update.
 body="$(uv pip compile "${PYPROJECTS[@]}" \
   --extra test --extra frameworks \
   --python-version 3.12 --python-platform x86_64-manylinux_2_28 \
+  --constraint requirements/security-overrides.txt \
+  --exclude-newer-package filelock=2026-12-11T00:00:00Z \
+  --exclude-newer-package opentelemetry-api=2026-10-29T17:30:00Z \
   --torch-backend cu129 --exclude-newer "$EXCLUDE_NEWER" \
   --generate-hashes --no-header --quiet)"
 {
@@ -32,6 +38,8 @@ body="$(uv pip compile "${PYPROJECTS[@]}" \
   # pip applies index options line by line, so --index-url must come before --extra-index-url.
   echo "--index-url https://pypi.org/simple"
   echo "--extra-index-url https://download.pytorch.org/whl/cu129"
+  echo "# Historical opentelemetry-api cutoff: 2026-10-29T17:30:00Z (preserves the existing 1.45.2 pin)."
+  echo "# Security override: requirements/security-overrides.txt; filelock cutoff 2026-12-11T00:00:00Z."
   printf '%s\n' "$body"
 } > "$OUT"
 echo "wrote $OUT"

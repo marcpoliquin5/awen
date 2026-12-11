@@ -1,0 +1,14 @@
+{
+  "commit": "22b5660ecc8ab121853772d7bc56af26818e7daa",
+  "lane": "cu129",
+  "python": "3.12.16",
+  "torch": "2.13.0+cu129",
+  "filelock": "4.5.0",
+  "cuda": true,
+  "device": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "utc": "2026-12-11T06:04:31.789674+00:00",
+  "lock_sha256": {
+    "cpu-py312.txt": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc",
+    "cu129-py312.txt": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+  }
+}
