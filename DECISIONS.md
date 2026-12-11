@@ -447,3 +447,32 @@ Rejected: adding only a third seed to old results (mixes environments); tuning a
 seeing the new test results; treating same-model robustness as hardware transfer;
 waiting for a pretrained-model decision to run an already defined small experiment.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-048 · Three-seed CUDA nonlinear ablation replication (E-042)
+Decided by: agent, 2026-12-11 ET, registered before any full run, under Marc's explicit
+request for every feasible hardware test and continued Phase 2 work.
+Rerun all historical nonlinear variants with seeds 1, 2, 3 in one secured cu129
+GPU environment, retaining the original optimizer, step count, data and parameter
+budget. Optional CUDA placement/timing is an implementation extension; CPU stays
+the default. E-042 also selects the final checkpoint after training so its loss and
+latency describe one checkpoint. Existing results and production defaults stay unchanged.
+See `research/experiments/three-seed-ablations/E042-PREREGISTRATION.md`.
+Rejected: appending one new seed to older-environment results; adding the later `kron3`
+variant to the E-008 replication; selecting an external teacher or pretrained base;
+interpreting MAC counts/fake quantization as measured energy or GPU-kernel savings.
+Registration and full run are separate PRs. Reversible: a new registration.
+
+
+## D-049 · Three-seed CUDA efficiency ablation replication (E-043)
+Decided by: agent, 2026-12-11 ET, registered before any full run, under Marc's explicit
+request for every feasible hardware test and continued Phase 2 work.
+Rerun all historical efficiency variants with seeds 1, 2, 3 in one secured cu129
+GPU environment, retaining the original optimizer, step count, data and parameter
+budget. Optional CUDA placement/timing is an implementation extension; CPU stays
+the default. E-042 also selects the final checkpoint after training so its loss and
+latency describe one checkpoint. Existing results and production defaults stay unchanged.
+See `research/experiments/three-seed-ablations/E043-PREREGISTRATION.md`.
+Rejected: appending one new seed to older-environment results; adding the later `kron3`
+variant to the E-008 replication; selecting an external teacher or pretrained base;
+interpreting MAC counts/fake quantization as measured energy or GPU-kernel savings.
+Registration and full run are separate PRs. Reversible: a new registration.
