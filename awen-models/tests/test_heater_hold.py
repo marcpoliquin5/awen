@@ -1,6 +1,8 @@
 """Synthetic dimensional/zero cases, not alternative device assumptions."""
 import copy
 import math
+import subprocess
+import sys
 
 import pytest
 
@@ -36,3 +38,8 @@ def test_zero_preserves_bounds_and_does_not_mutate(key):
 def test_invalid_inputs(key, value):
     with pytest.raises(ValueError):
         continuous_hold(**inputs(**{key: value}))
+
+
+def test_installed_pure_api_imports_outside_checkout(tmp_path):
+    code = "from awen_models.heater_hold import continuous_hold; print(continuous_hold(heaters=0,phase_pi=0,p_pi_mW=0,residence_s=0,positions=1,macs_per_position=1)['call_J'])"
+    assert subprocess.check_output([sys.executable, "-c", code], cwd=tmp_path, text=True).strip() == "0.0"

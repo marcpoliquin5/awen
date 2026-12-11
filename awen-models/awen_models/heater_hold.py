@@ -16,8 +16,13 @@ import subprocess
 import sys
 
 RULE = "residency_hold_v1"
-ROOT = next(p for p in (Path.cwd(), *Path.cwd().parents, *Path(__file__).resolve().parents)
-            if (p / "research/experiments/hold-and-laptop-energy/registration.json").is_file())
+
+
+def find_root() -> Path:
+    for p in (Path.cwd(), *Path.cwd().parents, *Path(__file__).resolve().parents):
+        if (p / "research/experiments/hold-and-laptop-energy/registration.json").is_file():
+            return p
+    raise FileNotFoundError("CLI experiment execution requires the recorded repository checkout")
 
 
 def continuous_hold(*, heaters: int, phase_pi: float, p_pi_mW: float,
@@ -81,9 +86,10 @@ def validate(result: dict) -> list[str]:
     return failures
 
 
-def run(root: Path = ROOT) -> dict:
+def run(root: Path | None = None) -> dict:
     import yaml
 
+    root = find_root() if root is None else root
     folder = root / "research/experiments/hold-and-laptop-energy"
     provenance = json.loads(subprocess.check_output([sys.executable, str(folder / "protocol.py")]))
     assumptions = yaml.safe_load((root / "awen-spec/hardware_assumptions.yaml").read_text())
