@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Models/research: optional CUDA execution for nonlinear/efficiency ablations, completed-work timing,
+  final-checkpoint profiling option and preserved hardware metadata when merging saved GPU records;
+  CPU remains the default. E-042/E-043 rerun all three seeds (12 + 30 networks, 63,000 updates),
+  mechanical pass and primary predictions kept; unfavorable variants and determinism warnings retained.
+  GPU loss results are ordinary electronic training; MAC counts and packed budgets are not energy.
+
 - Research: E-041 reruns all three MNIST noise-training seeds in one pinned CPU environment:
   nine networks, 72 noisy and nine ideal accuracies, mechanical pass, P1 kept (+46.17 pp primary
   gain, paired t 95% interval [40.41, 51.92] pp). L1 under the existing illustrative noise contract;

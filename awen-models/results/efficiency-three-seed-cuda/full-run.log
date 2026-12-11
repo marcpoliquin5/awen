@@ -1,0 +1,173 @@
+{"registration": "e043", "preflight": "pass", "networks": 30}
+/usr/local/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:833.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{"variant": "baseline", "seed": 1, "stored_parameters": 818048, "train_wall_time_s": 10.3, "val_loss": 1.72086, "forward_latency_ms_b1": 0.974, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "baseline", "seed": 2, "stored_parameters": 818048, "train_wall_time_s": 9.2, "val_loss": 1.7151, "forward_latency_ms_b1": 1.05, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "baseline", "seed": 3, "stored_parameters": 818048, "train_wall_time_s": 9.3, "val_loss": 1.70237, "forward_latency_ms_b1": 1.051, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "untied-head", "seed": 1, "stored_parameters": 818144, "train_wall_time_s": 9.5, "val_loss": 1.72323, "forward_latency_ms_b1": 1.138, "weight_memory_kib": 3195.9, "macs_per_token_at_full_context": 917632}
+{"variant": "untied-head", "seed": 2, "stored_parameters": 818144, "train_wall_time_s": 9.3, "val_loss": 1.72599, "forward_latency_ms_b1": 0.99, "weight_memory_kib": 3195.9, "macs_per_token_at_full_context": 917632}
+{"variant": "untied-head", "seed": 3, "stored_parameters": 818144, "train_wall_time_s": 9.4, "val_loss": 1.71773, "forward_latency_ms_b1": 0.866, "weight_memory_kib": 3195.9, "macs_per_token_at_full_context": 917632}
+{"variant": "low-rank", "seed": 1, "stored_parameters": 811904, "train_wall_time_s": 10.7, "val_loss": 1.97137, "forward_latency_ms_b1": 1.314, "weight_memory_kib": 3171.5, "macs_per_token_at_full_context": 917632}
+{"variant": "low-rank", "seed": 2, "stored_parameters": 811904, "train_wall_time_s": 10.8, "val_loss": 1.97697, "forward_latency_ms_b1": 1.29, "weight_memory_kib": 3171.5, "macs_per_token_at_full_context": 917632}
+{"variant": "low-rank", "seed": 3, "stored_parameters": 811904, "train_wall_time_s": 10.7, "val_loss": 1.9863, "forward_latency_ms_b1": 0.938, "weight_memory_kib": 3171.5, "macs_per_token_at_full_context": 917632}
+{"variant": "tensor-train", "seed": 1, "stored_parameters": 818048, "train_wall_time_s": 12.9, "val_loss": 1.70695, "forward_latency_ms_b1": 1.879, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "tensor-train", "seed": 2, "stored_parameters": 818048, "train_wall_time_s": 12.9, "val_loss": 1.705, "forward_latency_ms_b1": 1.319, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "tensor-train", "seed": 3, "stored_parameters": 818048, "train_wall_time_s": 12.9, "val_loss": 1.70742, "forward_latency_ms_b1": 1.615, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "moe-top1", "seed": 1, "stored_parameters": 821632, "train_wall_time_s": 27.4, "val_loss": 1.69183, "forward_latency_ms_b1": 4.004, "weight_memory_kib": 3209.5, "macs_per_token_at_full_context": 534656}
+{"variant": "moe-top1", "seed": 2, "stored_parameters": 821632, "train_wall_time_s": 26.7, "val_loss": 1.70394, "forward_latency_ms_b1": 4.363, "weight_memory_kib": 3209.5, "macs_per_token_at_full_context": 534656}
+{"variant": "moe-top1", "seed": 3, "stored_parameters": 821632, "train_wall_time_s": 27.0, "val_loss": 1.68538, "forward_latency_ms_b1": 3.867, "weight_memory_kib": 3209.5, "macs_per_token_at_full_context": 534656}
+{"variant": "sparse-50", "seed": 1, "stored_parameters": 820096, "train_wall_time_s": 15.2, "val_loss": 1.74823, "mlp_weight_sparsity": 0.5, "forward_latency_ms_b1": 1.331, "weight_memory_kib": 3203.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "sparse-50", "seed": 2, "stored_parameters": 820096, "train_wall_time_s": 14.9, "val_loss": 1.73394, "mlp_weight_sparsity": 0.5, "forward_latency_ms_b1": 1.323, "weight_memory_kib": 3203.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "sparse-50", "seed": 3, "stored_parameters": 820096, "train_wall_time_s": 14.9, "val_loss": 1.73854, "mlp_weight_sparsity": 0.5, "forward_latency_ms_b1": 1.468, "weight_memory_kib": 3203.5, "macs_per_token_at_full_context": 1450112}
+{"variant": "qat-int4", "seed": 1, "stored_parameters": 818048, "train_wall_time_s": 11.0, "val_loss": 1.7298, "forward_latency_ms_b1": 0.894, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "qat-int4", "seed": 2, "stored_parameters": 818048, "train_wall_time_s": 11.1, "val_loss": 1.72712, "forward_latency_ms_b1": 0.925, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "qat-int4", "seed": 3, "stored_parameters": 818048, "train_wall_time_s": 11.2, "val_loss": 1.71906, "forward_latency_ms_b1": 0.948, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "ptq-int4", "seed": 1, "stored_parameters": 818048, "train_wall_time_s": 9.3, "val_loss": 1.74704, "forward_latency_ms_b1": 1.299, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "ptq-int4", "seed": 2, "stored_parameters": 818048, "train_wall_time_s": 9.2, "val_loss": 1.74099, "forward_latency_ms_b1": 1.01, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "ptq-int4", "seed": 3, "stored_parameters": 818048, "train_wall_time_s": 9.3, "val_loss": 1.72735, "forward_latency_ms_b1": 0.991, "weight_memory_kib": 507.5, "macs_per_token_at_full_context": 925824}
+{"variant": "distill", "seed": 1, "stored_parameters": 818048, "train_wall_time_s": 12.6, "val_loss": 1.72288, "forward_latency_ms_b1": 1.938, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "distill", "seed": 2, "stored_parameters": 818048, "train_wall_time_s": 12.5, "val_loss": 1.68227, "forward_latency_ms_b1": 0.911, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "distill", "seed": 3, "stored_parameters": 818048, "train_wall_time_s": 12.5, "val_loss": 1.68009, "forward_latency_ms_b1": 0.889, "weight_memory_kib": 3195.5, "macs_per_token_at_full_context": 925824}
+{"variant": "recursive", "seed": 1, "stored_parameters": 839680, "train_wall_time_s": 17.8, "val_loss": 1.61527, "forward_latency_ms_b1": 1.535, "weight_memory_kib": 3280.0, "macs_per_token_at_full_context": 3424512}
+{"variant": "recursive", "seed": 2, "stored_parameters": 839680, "train_wall_time_s": 17.7, "val_loss": 1.60752, "forward_latency_ms_b1": 1.589, "weight_memory_kib": 3280.0, "macs_per_token_at_full_context": 3424512}
+{"variant": "recursive", "seed": 3, "stored_parameters": 839680, "train_wall_time_s": 17.7, "val_loss": 1.60039, "forward_latency_ms_b1": 1.509, "weight_memory_kib": 3280.0, "macs_per_token_at_full_context": 3424512}
+{
+  "version": "awen.three-seed-ablation-verdict.v1",
+  "registration": "e043",
+  "mechanical_verdict": "pass",
+  "networks": 30,
+  "P1": "kept",
+  "primary_variant": "recursive",
+  "paired_loss_contrasts_nats_per_char": {
+    "untied-head": {
+      "gains_by_seed": {
+        "1": -0.0023699999999999832,
+        "2": -0.010889999999999844,
+        "3": -0.01536000000000004
+      },
+      "mean": -0.009539999999999957,
+      "sample_sd": 0.0065993863351072385,
+      "ci95_t_df2": [
+        -0.025933784470066182,
+        0.006853784470066267
+      ]
+    },
+    "low-rank": {
+      "gains_by_seed": {
+        "1": -0.25051,
+        "2": -0.2618699999999998,
+        "3": -0.28393
+      },
+      "mean": -0.2654366666666666,
+      "sample_sd": 0.01699308486806719,
+      "ci95_t_df2": [
+        -0.3076498296279937,
+        -0.22322350370533947
+      ]
+    },
+    "tensor-train": {
+      "gains_by_seed": {
+        "1": 0.013910000000000089,
+        "2": 0.010099999999999998,
+        "3": -0.005049999999999999
+      },
+      "mean": 0.00632000000000003,
+      "sample_sd": 0.010029292098647873,
+      "ci95_t_df2": [
+        -0.018594142725347727,
+        0.031234142725347788
+      ]
+    },
+    "moe-top1": {
+      "gains_by_seed": {
+        "1": 0.02903000000000011,
+        "2": 0.011160000000000059,
+        "3": 0.01698999999999984
+      },
+      "mean": 0.019060000000000004,
+      "sample_sd": 0.009113062053997053,
+      "ci95_t_df2": [
+        -0.003578101118706368,
+        0.04169810111870638
+      ]
+    },
+    "sparse-50": {
+      "gains_by_seed": {
+        "1": -0.027369999999999894,
+        "2": -0.018839999999999968,
+        "3": -0.036170000000000035
+      },
+      "mean": -0.027459999999999967,
+      "sample_sd": 0.008665350541091837,
+      "ci95_t_df2": [
+        -0.048985924065471864,
+        -0.0059340759345280665
+      ]
+    },
+    "qat-int4": {
+      "gains_by_seed": {
+        "1": -0.008939999999999948,
+        "2": -0.01201999999999992,
+        "3": -0.016690000000000094
+      },
+      "mean": -0.012549999999999987,
+      "sample_sd": 0.0039020891840142015,
+      "ci95_t_df2": [
+        -0.022243326896987284,
+        -0.002856673103012691
+      ]
+    },
+    "ptq-int4": {
+      "gains_by_seed": {
+        "1": -0.02617999999999987,
+        "2": -0.02588999999999997,
+        "3": -0.024980000000000002
+      },
+      "mean": -0.02568333333333328,
+      "sample_sd": 0.0006261256529908839,
+      "ci95_t_df2": [
+        -0.02723871568028073,
+        -0.02412795098638583
+      ]
+    },
+    "distill": {
+      "gains_by_seed": {
+        "1": -0.0020199999999999108,
+        "2": 0.03283000000000014,
+        "3": 0.022279999999999855
+      },
+      "mean": 0.017696666666666694,
+      "sample_sd": 0.01787136909510105,
+      "ci95_t_df2": [
+        -0.026698275264752783,
+        0.06209160859808617
+      ]
+    },
+    "recursive": {
+      "gains_by_seed": {
+        "1": 0.10559000000000007,
+        "2": 0.10758000000000001,
+        "3": 0.10197999999999996
+      },
+      "mean": 0.10505000000000002,
+      "sample_sd": 0.0028387849513480563,
+      "ci95_t_df2": [
+        0.09799806724654178,
+        0.11210193275345826
+      ]
+    }
+  },
+  "historical_loss_means": {
+    "baseline": 1.7182,
+    "untied-head": 1.7246,
+    "low-rank": 1.9742,
+    "tensor-train": 1.7059,
+    "moe-top1": 1.6957,
+    "sparse-50": 1.7412,
+    "qat-int4": 1.7298,
+    "ptq-int4": 1.7443,
+    "distill": 1.6983,
+    "recursive": 1.6114
+  },
+  "utc_after_training": "2026-12-11T06:53:52.620469+00:00"
+}

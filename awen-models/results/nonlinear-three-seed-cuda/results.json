@@ -1,0 +1,208 @@
+{
+  "harness": "awen.nonlinear-ablation.v1",
+  "dataset": {
+    "name": "tiny-shakespeare",
+    "url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "characters": 1115394,
+    "license": "Public domain text (Shakespeare); file from the MIT-licensed karpathy/char-rnn repository"
+  },
+  "steps": 1500,
+  "batch_size": 32,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "parameter_tolerance": 0.03,
+  "variants": {
+    "baseline-gelu-mlp": {
+      "n_layer": 4,
+      "ffn": "gelu",
+      "ffn_hidden": 512
+    },
+    "gated-multiplicative": {
+      "n_layer": 4,
+      "ffn": "gated",
+      "ffn_hidden": 341
+    },
+    "low-rank-wide-mlp": {
+      "n_layer": 4,
+      "ffn": "lowrank",
+      "ffn_hidden": 1024,
+      "ffn_rank": 56
+    },
+    "recursive-shared-block": {
+      "n_layer": 4,
+      "shared_layers": true,
+      "n_embd": 256,
+      "n_head": 8,
+      "ffn_hidden": 1024
+    }
+  },
+  "runs": [
+    {
+      "variant": "baseline-gelu-mlp",
+      "seed": 1,
+      "parameters": 818048,
+      "val_loss": 1.72086,
+      "train_loss": 1.5525,
+      "train_wall_time_s": 10.8,
+      "forward_latency_ms_b1": 0.871,
+      "train_step_memory_mib_estimate": 158.15
+    },
+    {
+      "variant": "baseline-gelu-mlp",
+      "seed": 2,
+      "parameters": 818048,
+      "val_loss": 1.7151,
+      "train_loss": 1.55014,
+      "train_wall_time_s": 9.4,
+      "forward_latency_ms_b1": 0.902,
+      "train_step_memory_mib_estimate": 158.15
+    },
+    {
+      "variant": "baseline-gelu-mlp",
+      "seed": 3,
+      "parameters": 818048,
+      "val_loss": 1.70236,
+      "train_loss": 1.5433,
+      "train_wall_time_s": 9.5,
+      "forward_latency_ms_b1": 0.957,
+      "train_step_memory_mib_estimate": 158.15
+    },
+    {
+      "variant": "gated-multiplicative",
+      "seed": 1,
+      "parameters": 818216,
+      "val_loss": 1.62034,
+      "train_loss": 1.43492,
+      "train_wall_time_s": 10.5,
+      "forward_latency_ms_b1": 1.045,
+      "train_step_memory_mib_estimate": 187.4
+    },
+    {
+      "variant": "gated-multiplicative",
+      "seed": 2,
+      "parameters": 818216,
+      "val_loss": 1.63063,
+      "train_loss": 1.44426,
+      "train_wall_time_s": 10.4,
+      "forward_latency_ms_b1": 1.323,
+      "train_step_memory_mib_estimate": 187.4
+    },
+    {
+      "variant": "gated-multiplicative",
+      "seed": 3,
+      "parameters": 818216,
+      "val_loss": 1.61299,
+      "train_loss": 1.43247,
+      "train_wall_time_s": 10.5,
+      "forward_latency_ms_b1": 0.915,
+      "train_step_memory_mib_estimate": 187.4
+    },
+    {
+      "variant": "low-rank-wide-mlp",
+      "seed": 1,
+      "parameters": 811904,
+      "val_loss": 1.97137,
+      "train_loss": 1.88108,
+      "train_wall_time_s": 11.0,
+      "forward_latency_ms_b1": 1.388,
+      "train_step_memory_mib_estimate": 229.02
+    },
+    {
+      "variant": "low-rank-wide-mlp",
+      "seed": 2,
+      "parameters": 811904,
+      "val_loss": 1.97697,
+      "train_loss": 1.88387,
+      "train_wall_time_s": 11.0,
+      "forward_latency_ms_b1": 0.97,
+      "train_step_memory_mib_estimate": 229.02
+    },
+    {
+      "variant": "low-rank-wide-mlp",
+      "seed": 3,
+      "parameters": 811904,
+      "val_loss": 1.98654,
+      "train_loss": 1.89218,
+      "train_wall_time_s": 11.0,
+      "forward_latency_ms_b1": 0.92,
+      "train_step_memory_mib_estimate": 229.02
+    },
+    {
+      "variant": "recursive-shared-block",
+      "seed": 1,
+      "parameters": 839680,
+      "val_loss": 1.61527,
+      "train_loss": 1.41728,
+      "train_wall_time_s": 18.7,
+      "forward_latency_ms_b1": 1.493,
+      "train_step_memory_mib_estimate": 307.77
+    },
+    {
+      "variant": "recursive-shared-block",
+      "seed": 2,
+      "parameters": 839680,
+      "val_loss": 1.60752,
+      "train_loss": 1.41291,
+      "train_wall_time_s": 19.5,
+      "forward_latency_ms_b1": 1.461,
+      "train_step_memory_mib_estimate": 307.77
+    },
+    {
+      "variant": "recursive-shared-block",
+      "seed": 3,
+      "parameters": 839680,
+      "val_loss": 1.60039,
+      "train_loss": 1.40773,
+      "train_wall_time_s": 18.6,
+      "forward_latency_ms_b1": 0.911,
+      "train_step_memory_mib_estimate": 307.77
+    }
+  ],
+  "summary": {
+    "baseline-gelu-mlp": {
+      "parameters": 818048,
+      "val_loss_mean": 1.7128,
+      "val_loss_stdev": 0.0095,
+      "forward_latency_ms_b1_mean": 0.91,
+      "train_step_memory_mib_estimate": 158.15
+    },
+    "gated-multiplicative": {
+      "parameters": 818216,
+      "val_loss_mean": 1.6213,
+      "val_loss_stdev": 0.0089,
+      "forward_latency_ms_b1_mean": 1.094,
+      "train_step_memory_mib_estimate": 187.4
+    },
+    "low-rank-wide-mlp": {
+      "parameters": 811904,
+      "val_loss_mean": 1.9783,
+      "val_loss_stdev": 0.0077,
+      "forward_latency_ms_b1_mean": 1.093,
+      "train_step_memory_mib_estimate": 229.02
+    },
+    "recursive-shared-block": {
+      "parameters": 839680,
+      "val_loss_mean": 1.6077,
+      "val_loss_stdev": 0.0074,
+      "forward_latency_ms_b1_mean": 1.288,
+      "train_step_memory_mib_estimate": 307.77
+    }
+  },
+  "hardware": {
+    "device": "cuda",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "processor": "x86_64",
+    "cpu_count": 24,
+    "torch_threads": 2,
+    "torch": "2.13.0+cu129",
+    "python": "3.12.16",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "evidence": "loss and latency measured on the hardware recorded above; memory is a lower-bound estimate (parameters, gradients, AdamW state, saved activations)",
+  "checkpoint_rule": "last"
+}

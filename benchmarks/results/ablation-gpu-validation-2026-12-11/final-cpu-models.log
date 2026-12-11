@@ -1,0 +1,24 @@
+...sssssssssss............s............................................. [ 21%]
+........................................................................ [ 43%]
+.......s....s.....s.....s.....s.....s.....s.....s....s.....s......s..... [ 65%]
+s....................................................................... [ 87%]
+.........s........s.......................                               [100%]
+=========================== short test summary info ============================
+SKIPPED [10] awen-models/tests/test_ablation_devices.py:44: CUDA not available
+SKIPPED [1] awen-models/tests/test_ablation_devices.py:61: CUDA not available
+SKIPPED [1] awen-models/tests/test_accuracy_energy_mac_results.py:85: assumption set changed after the E-038 run; stored result stays pinned to its own hash
+SKIPPED [1] awen-models/tests/test_energy_per_token_control_results.py:88: hardware_assumptions.yaml changed since the stored run; rerun E-034 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_dac_results.py:76: hardware_assumptions.yaml changed since the stored run; rerun E-026 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_host_transfer_energy_results.py:93: hardware_assumptions.yaml changed since the stored run; rerun E-035 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_host_transfer_results.py:83: hardware_assumptions.yaml changed since the stored run; rerun E-028 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_laser_results.py:90: hardware_assumptions.yaml changed since the stored run; rerun E-032 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_memory_energy_results.py:102: hardware_assumptions.yaml changed since the stored run; rerun E-030 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_memory_movement_results.py:94: hardware_assumptions.yaml changed since the stored run; rerun E-029 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_modulator_results.py:88: hardware_assumptions.yaml changed since the stored run; rerun E-027 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_results.py:66: hardware_assumptions.yaml changed since the stored run; rerun E-025 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_thermal_results.py:88: hardware_assumptions.yaml changed since the stored run; rerun E-033 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_total_results.py:139: hardware_assumptions.yaml changed since the stored run; rerun E-036 as a new registration
+SKIPPED [1] awen-models/tests/test_energy_per_token_weight_hold_results.py:99: hardware_assumptions.yaml changed since the stored run; rerun E-031 as a new registration
+SKIPPED [1] awen-models/tests/test_runtime.py:37: native extension installed
+SKIPPED [1] awen-models/tests/test_runtime_devices.py:89: CUDA not available on this host
+304 passed, 26 skipped in 98.53s (0:01:38)

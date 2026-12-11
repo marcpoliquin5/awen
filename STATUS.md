@@ -1,13 +1,14 @@
 # AWEN status
 
-Updated 2026-12-11 ET. Main includes #315 (`002bf4a`) and E-041 registration #316 (`d255cda`).
-#315 passed gate 48725587158 at `7b85085`: filelock 4.5.0, other pins unchanged;
-both hashed installs, 594 affected cases and 71/90-pin audits pass
-([security records](benchmarks/results/filelock-security-2026-12-11/README.md)); all 60 GitHub filelock alerts are fixed.
-The broader matrix records 838 Python cases and 459 Rust tests ([scope](benchmarks/results/laptop-validation-2026-12-10/README.md)).
-E-041: nine networks, 81 accuracies, pass, P1 kept (+46.17 pp, t 95% CI [40.41, 51.92] pp),
-L1 illustrative noise model ([records](awen-models/results/photon-three-seed/README.md)).
-Eight new validator tests pass (36 research tests total); defaults and prior results are unchanged.
+Updated 2026-12-11 ET. #315 merged (`002bf4a`) after gate 48725587158 passed at `7b85085`.
+Both locks use filelock 4.5.0, other pins unchanged; 594 affected cases, both hashed installs and audits pass;
+all 60 GitHub filelock alerts fixed ([records](benchmarks/results/filelock-security-2026-12-11/README.md)).
+The earlier matrix covers 838 Python cases and 459 Rust tests ([scope](benchmarks/results/laptop-validation-2026-12-10/README.md)).
+Three-seed gaps E-003/E-005/E-008 now have E-042/E-041/E-043 reruns: 51 training runs, all mechanical pass.
+E-041: +46.17 pp noise-accuracy gain, t 95% CI [40.41, 51.92] pp ([L1 limits](awen-models/results/photon-three-seed/README.md)).
+E-042 gated: +0.09145 nats/char; E-043 recursive: +0.10505, costing 3.699x baseline MACs
+([GPU results](awen-models/results/efficiency-three-seed-cuda/README.md)); unfavorable variants are retained.
+GPU determinism warnings are preserved; no device-physics default or prior result changed.
 Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 Older merge/gate history and `0235668` / `14385b9` truth-table provenance: [history](docs/history/status-2026-11-09.md), section 1.
 
@@ -79,7 +80,7 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 | Adapters to Meep, SAX, gdsfactory, Perceval, MrMustard | 8, 11 | own reference solvers (L0) | adapters + oracle comparisons |
 | Reproduce ≥3 published photonic results | 11 | analytic checks only | 3 reproductions |
 | Multiplexing-aware lowering pass, H1-H4 keep/kill report | 10 | pilots on a branch; H1-H4 registered (#133) | full runs, lowering pass, report |
-| ≥3 seeds on matched experiments | 14 | E-005 rerun with all three seeds as E-041: primary gain +46.17 pp, paired t 95% CI [40.41, 51.92] pp, L1 illustrative compact model ([record](awen-models/results/photon-three-seed/README.md)); E-003 and E-008 remain at two seeds | register and rerun E-003 / E-008 with at least three seeds |
+| ≥3 seeds on matched experiments | 14 | E-003/E-005/E-008 rerun in E-042/E-041/E-043 with three seeds each; 51 full training runs, all mechanical pass, primary predictions kept; limits and unfavorable variants in the linked results | additional datasets / independent-model and sourced-device validation |
 | docs/install.md with pinned CUDA 12.8+ / cu128 lockfile | 4 | `docs/install.md` and hashed CPU lockfile (#179), fresh-clone install from it in the required gate (#181); hashed CUDA 12.9 lockfile `requirements/cu129-py312.txt` (#183; installed and validated on the laptop 2026-12-10; cu129 instead of cu128, see D-022); CPU fallback check for every example, `scripts/examples_cpu.py --run`, run by the fresh-clone gate step (#185: 6 of 6 Python examples pass with `CUDA_VISIBLE_DEVICES` empty; the 5 Rust, C, C++ and JSON examples are covered by named gate steps) | laptop run and filelock 4.5.0 security refresh validated; merged in #315 |
 | Session reports in `docs/sessions/` | 3, 17 | one report per session since 2026-10-18 (`ls docs/sessions/`); late filings and the one missing report (2026-10-28-04, slice shipped as #177) are listed in [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 4) | every session |
 
@@ -131,10 +132,10 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 
 CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit and a bounded, retried `apt-get update`, so a stalled mirror fails that step instead of cancelling the whole gate.
 
-1. **Remaining three-seed replications.** E-005's gap is closed by the E-041 rerun of all three seeds in
-   one environment. Register and run E-003 and E-008 separately with at least three seeds; retain negative
-   results and distinguish model quality from execution smoke tests. The filelock/compatibility fixes are
-   merged in #315; passing software checks does not settle physics or model-quality research.
+1. **Phase 2 quality and validation.** The historical three-seed gaps are covered by E-041 to E-043,
+   using one environment per study and retaining unfavorable results. Next: source-calibrated noise and
+   independent-model validation, published photonic reproductions and model/domain evaluation after Marc's
+   base/data decisions. Passing software checks does not settle physical performance or model quality.
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
    - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
@@ -142,7 +143,7 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
      registration that E-040 deferred;
    - the energy accounting has no continuous thermo-optic hold-power term (E-031 charges P_pi*tau per write only);
      adding one needs a registered time/rate model.
-3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-047; the PACE descriptor draft #138; landing
+3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-049; the PACE descriptor draft #138; landing
    the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and
    #303 (carried into #305), #210 (superseded by #302), #206 (main already past that serde_json).
 

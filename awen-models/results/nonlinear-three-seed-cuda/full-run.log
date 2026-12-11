@@ -1,0 +1,71 @@
+{"registration": "e042", "preflight": "pass", "networks": 12}
+/usr/local/lib/python3.12/site-packages/torch/autograd/graph.py:979: UserWarning: Memory Efficient attention defaults to a non-deterministic algorithm. To explicitly enable determinism call torch.use_deterministic_algorithms(True, warn_only=False). (Triggered internally at /__w/pytorch/pytorch/aten/src/ATen/native/transformers/cuda/attention_backward.cu:833.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{"variant": "baseline-gelu-mlp", "seed": 1, "parameters": 818048, "val_loss": 1.72086, "train_loss": 1.5525, "train_wall_time_s": 10.8, "forward_latency_ms_b1": 0.871, "train_step_memory_mib_estimate": 158.15}
+{"variant": "baseline-gelu-mlp", "seed": 2, "parameters": 818048, "val_loss": 1.7151, "train_loss": 1.55014, "train_wall_time_s": 9.4, "forward_latency_ms_b1": 0.902, "train_step_memory_mib_estimate": 158.15}
+{"variant": "baseline-gelu-mlp", "seed": 3, "parameters": 818048, "val_loss": 1.70236, "train_loss": 1.5433, "train_wall_time_s": 9.5, "forward_latency_ms_b1": 0.957, "train_step_memory_mib_estimate": 158.15}
+{"variant": "gated-multiplicative", "seed": 1, "parameters": 818216, "val_loss": 1.62034, "train_loss": 1.43492, "train_wall_time_s": 10.5, "forward_latency_ms_b1": 1.045, "train_step_memory_mib_estimate": 187.4}
+{"variant": "gated-multiplicative", "seed": 2, "parameters": 818216, "val_loss": 1.63063, "train_loss": 1.44426, "train_wall_time_s": 10.4, "forward_latency_ms_b1": 1.323, "train_step_memory_mib_estimate": 187.4}
+{"variant": "gated-multiplicative", "seed": 3, "parameters": 818216, "val_loss": 1.61299, "train_loss": 1.43247, "train_wall_time_s": 10.5, "forward_latency_ms_b1": 0.915, "train_step_memory_mib_estimate": 187.4}
+{"variant": "low-rank-wide-mlp", "seed": 1, "parameters": 811904, "val_loss": 1.97137, "train_loss": 1.88108, "train_wall_time_s": 11.0, "forward_latency_ms_b1": 1.388, "train_step_memory_mib_estimate": 229.02}
+{"variant": "low-rank-wide-mlp", "seed": 2, "parameters": 811904, "val_loss": 1.97697, "train_loss": 1.88387, "train_wall_time_s": 11.0, "forward_latency_ms_b1": 0.97, "train_step_memory_mib_estimate": 229.02}
+{"variant": "low-rank-wide-mlp", "seed": 3, "parameters": 811904, "val_loss": 1.98654, "train_loss": 1.89218, "train_wall_time_s": 11.0, "forward_latency_ms_b1": 0.92, "train_step_memory_mib_estimate": 229.02}
+{"variant": "recursive-shared-block", "seed": 1, "parameters": 839680, "val_loss": 1.61527, "train_loss": 1.41728, "train_wall_time_s": 18.7, "forward_latency_ms_b1": 1.493, "train_step_memory_mib_estimate": 307.77}
+{"variant": "recursive-shared-block", "seed": 2, "parameters": 839680, "val_loss": 1.60752, "train_loss": 1.41291, "train_wall_time_s": 19.5, "forward_latency_ms_b1": 1.461, "train_step_memory_mib_estimate": 307.77}
+{"variant": "recursive-shared-block", "seed": 3, "parameters": 839680, "val_loss": 1.60039, "train_loss": 1.40773, "train_wall_time_s": 18.6, "forward_latency_ms_b1": 0.911, "train_step_memory_mib_estimate": 307.77}
+{
+  "version": "awen.three-seed-ablation-verdict.v1",
+  "registration": "e042",
+  "mechanical_verdict": "pass",
+  "networks": 12,
+  "P1": "kept",
+  "primary_variant": "gated-multiplicative",
+  "paired_loss_contrasts_nats_per_char": {
+    "gated-multiplicative": {
+      "gains_by_seed": {
+        "1": 0.10052000000000016,
+        "2": 0.08447000000000005,
+        "3": 0.08937000000000017
+      },
+      "mean": 0.09145333333333346,
+      "sample_sd": 0.008225316609914426,
+      "ci95_t_df2": [
+        0.07102051415079022,
+        0.11188615251587669
+      ]
+    },
+    "low-rank-wide-mlp": {
+      "gains_by_seed": {
+        "1": -0.25051,
+        "2": -0.2618699999999998,
+        "3": -0.2841799999999999
+      },
+      "mean": -0.2655199999999999,
+      "sample_sd": 0.01712918853886541,
+      "ci95_t_df2": [
+        -0.3080712632226773,
+        -0.22296873677732257
+      ]
+    },
+    "recursive-shared-block": {
+      "gains_by_seed": {
+        "1": 0.10559000000000007,
+        "2": 0.10758000000000001,
+        "3": 0.10197000000000012
+      },
+      "mean": 0.10504666666666673,
+      "sample_sd": 0.0028441929142259386,
+      "ci95_t_df2": [
+        0.0979812997886793,
+        0.11211203354465417
+      ]
+    }
+  },
+  "historical_loss_means": {
+    "baseline-gelu-mlp": 1.7181,
+    "gated-multiplicative": 1.6252,
+    "low-rank-wide-mlp": 1.9742,
+    "recursive-shared-block": 1.6114
+  },
+  "utc_after_training": "2026-12-11T06:46:56.772568+00:00"
+}

@@ -1,0 +1,476 @@
+{
+  "harness": "awen.efficiency-ablation.v1",
+  "dataset": {
+    "name": "tiny-shakespeare",
+    "url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt",
+    "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+    "characters": 1115394,
+    "license": "Public domain text (Shakespeare); file from the MIT-licensed karpathy/char-rnn repository"
+  },
+  "steps": 1500,
+  "batch_size": 32,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "parameter_tolerance": 0.03,
+  "runs": [
+    {
+      "variant": "baseline",
+      "seed": 1,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 10.3,
+      "val_loss": 1.72086,
+      "forward_latency_ms_b1": 0.974,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "baseline",
+      "seed": 2,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 9.2,
+      "val_loss": 1.7151,
+      "forward_latency_ms_b1": 1.05,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "baseline",
+      "seed": 3,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 9.3,
+      "val_loss": 1.70237,
+      "forward_latency_ms_b1": 1.051,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "untied-head",
+      "seed": 1,
+      "stored_parameters": 818144,
+      "train_wall_time_s": 9.5,
+      "val_loss": 1.72323,
+      "forward_latency_ms_b1": 1.138,
+      "weight_memory_kib": 3195.9,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "untied-head",
+      "seed": 2,
+      "stored_parameters": 818144,
+      "train_wall_time_s": 9.3,
+      "val_loss": 1.72599,
+      "forward_latency_ms_b1": 0.99,
+      "weight_memory_kib": 3195.9,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "untied-head",
+      "seed": 3,
+      "stored_parameters": 818144,
+      "train_wall_time_s": 9.4,
+      "val_loss": 1.71773,
+      "forward_latency_ms_b1": 0.866,
+      "weight_memory_kib": 3195.9,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "low-rank",
+      "seed": 1,
+      "stored_parameters": 811904,
+      "train_wall_time_s": 10.7,
+      "val_loss": 1.97137,
+      "forward_latency_ms_b1": 1.314,
+      "weight_memory_kib": 3171.5,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "low-rank",
+      "seed": 2,
+      "stored_parameters": 811904,
+      "train_wall_time_s": 10.8,
+      "val_loss": 1.97697,
+      "forward_latency_ms_b1": 1.29,
+      "weight_memory_kib": 3171.5,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "low-rank",
+      "seed": 3,
+      "stored_parameters": 811904,
+      "train_wall_time_s": 10.7,
+      "val_loss": 1.9863,
+      "forward_latency_ms_b1": 0.938,
+      "weight_memory_kib": 3171.5,
+      "macs_per_token_at_full_context": 917632
+    },
+    {
+      "variant": "tensor-train",
+      "seed": 1,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.9,
+      "val_loss": 1.70695,
+      "forward_latency_ms_b1": 1.879,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "tensor-train",
+      "seed": 2,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.9,
+      "val_loss": 1.705,
+      "forward_latency_ms_b1": 1.319,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "tensor-train",
+      "seed": 3,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.9,
+      "val_loss": 1.70742,
+      "forward_latency_ms_b1": 1.615,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "moe-top1",
+      "seed": 1,
+      "stored_parameters": 821632,
+      "train_wall_time_s": 27.4,
+      "val_loss": 1.69183,
+      "forward_latency_ms_b1": 4.004,
+      "weight_memory_kib": 3209.5,
+      "macs_per_token_at_full_context": 534656
+    },
+    {
+      "variant": "moe-top1",
+      "seed": 2,
+      "stored_parameters": 821632,
+      "train_wall_time_s": 26.7,
+      "val_loss": 1.70394,
+      "forward_latency_ms_b1": 4.363,
+      "weight_memory_kib": 3209.5,
+      "macs_per_token_at_full_context": 534656
+    },
+    {
+      "variant": "moe-top1",
+      "seed": 3,
+      "stored_parameters": 821632,
+      "train_wall_time_s": 27.0,
+      "val_loss": 1.68538,
+      "forward_latency_ms_b1": 3.867,
+      "weight_memory_kib": 3209.5,
+      "macs_per_token_at_full_context": 534656
+    },
+    {
+      "variant": "sparse-50",
+      "seed": 1,
+      "stored_parameters": 820096,
+      "train_wall_time_s": 15.2,
+      "val_loss": 1.74823,
+      "mlp_weight_sparsity": 0.5,
+      "forward_latency_ms_b1": 1.331,
+      "weight_memory_kib": 3203.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "sparse-50",
+      "seed": 2,
+      "stored_parameters": 820096,
+      "train_wall_time_s": 14.9,
+      "val_loss": 1.73394,
+      "mlp_weight_sparsity": 0.5,
+      "forward_latency_ms_b1": 1.323,
+      "weight_memory_kib": 3203.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "sparse-50",
+      "seed": 3,
+      "stored_parameters": 820096,
+      "train_wall_time_s": 14.9,
+      "val_loss": 1.73854,
+      "mlp_weight_sparsity": 0.5,
+      "forward_latency_ms_b1": 1.468,
+      "weight_memory_kib": 3203.5,
+      "macs_per_token_at_full_context": 1450112
+    },
+    {
+      "variant": "qat-int4",
+      "seed": 1,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 11.0,
+      "val_loss": 1.7298,
+      "forward_latency_ms_b1": 0.894,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "qat-int4",
+      "seed": 2,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 11.1,
+      "val_loss": 1.72712,
+      "forward_latency_ms_b1": 0.925,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "qat-int4",
+      "seed": 3,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 11.2,
+      "val_loss": 1.71906,
+      "forward_latency_ms_b1": 0.948,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "ptq-int4",
+      "seed": 1,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 9.3,
+      "val_loss": 1.74704,
+      "forward_latency_ms_b1": 1.299,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "ptq-int4",
+      "seed": 2,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 9.2,
+      "val_loss": 1.74099,
+      "forward_latency_ms_b1": 1.01,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "ptq-int4",
+      "seed": 3,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 9.3,
+      "val_loss": 1.72735,
+      "forward_latency_ms_b1": 0.991,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "distill",
+      "seed": 1,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.6,
+      "val_loss": 1.72288,
+      "forward_latency_ms_b1": 1.938,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "distill",
+      "seed": 2,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.5,
+      "val_loss": 1.68227,
+      "forward_latency_ms_b1": 0.911,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "distill",
+      "seed": 3,
+      "stored_parameters": 818048,
+      "train_wall_time_s": 12.5,
+      "val_loss": 1.68009,
+      "forward_latency_ms_b1": 0.889,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824
+    },
+    {
+      "variant": "recursive",
+      "seed": 1,
+      "stored_parameters": 839680,
+      "train_wall_time_s": 17.8,
+      "val_loss": 1.61527,
+      "forward_latency_ms_b1": 1.535,
+      "weight_memory_kib": 3280.0,
+      "macs_per_token_at_full_context": 3424512
+    },
+    {
+      "variant": "recursive",
+      "seed": 2,
+      "stored_parameters": 839680,
+      "train_wall_time_s": 17.7,
+      "val_loss": 1.60752,
+      "forward_latency_ms_b1": 1.589,
+      "weight_memory_kib": 3280.0,
+      "macs_per_token_at_full_context": 3424512
+    },
+    {
+      "variant": "recursive",
+      "seed": 3,
+      "stored_parameters": 839680,
+      "train_wall_time_s": 17.7,
+      "val_loss": 1.60039,
+      "forward_latency_ms_b1": 1.509,
+      "weight_memory_kib": 3280.0,
+      "macs_per_token_at_full_context": 3424512
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "stored_parameters": 818048,
+      "val_loss_mean": 1.7128,
+      "val_loss_stdev": 0.0095,
+      "forward_latency_ms_b1_mean": 1.025,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.0,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "untied-head": {
+      "stored_parameters": 818144,
+      "val_loss_mean": 1.7223,
+      "val_loss_stdev": 0.0042,
+      "forward_latency_ms_b1_mean": 0.998,
+      "weight_memory_kib": 3195.9,
+      "macs_per_token_at_full_context": 917632,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 0.991,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "low-rank": {
+      "stored_parameters": 811904,
+      "val_loss_mean": 1.9782,
+      "val_loss_stdev": 0.0075,
+      "forward_latency_ms_b1_mean": 1.181,
+      "weight_memory_kib": 3171.5,
+      "macs_per_token_at_full_context": 917632,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 0.991,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "tensor-train": {
+      "stored_parameters": 818048,
+      "val_loss_mean": 1.7065,
+      "val_loss_stdev": 0.0013,
+      "forward_latency_ms_b1_mean": 1.604,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 1450112,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.566,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "moe-top1": {
+      "stored_parameters": 821632,
+      "val_loss_mean": 1.6937,
+      "val_loss_stdev": 0.0094,
+      "forward_latency_ms_b1_mean": 4.078,
+      "weight_memory_kib": 3209.5,
+      "macs_per_token_at_full_context": 534656,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 0.577,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "sparse-50": {
+      "stored_parameters": 820096,
+      "val_loss_mean": 1.7402,
+      "val_loss_stdev": 0.0073,
+      "forward_latency_ms_b1_mean": 1.374,
+      "weight_memory_kib": 3203.5,
+      "macs_per_token_at_full_context": 1450112,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.566,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "qat-int4": {
+      "stored_parameters": 818048,
+      "val_loss_mean": 1.7253,
+      "val_loss_stdev": 0.0056,
+      "forward_latency_ms_b1_mean": 0.922,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.0,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "ptq-int4": {
+      "stored_parameters": 818048,
+      "val_loss_mean": 1.7385,
+      "val_loss_stdev": 0.0101,
+      "forward_latency_ms_b1_mean": 1.1,
+      "weight_memory_kib": 507.5,
+      "macs_per_token_at_full_context": 925824,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.0,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "distill": {
+      "stored_parameters": 818048,
+      "val_loss_mean": 1.6951,
+      "val_loss_stdev": 0.0241,
+      "forward_latency_ms_b1_mean": 1.246,
+      "weight_memory_kib": 3195.5,
+      "macs_per_token_at_full_context": 925824,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 1.0,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    },
+    "recursive": {
+      "stored_parameters": 839680,
+      "val_loss_mean": 1.6077,
+      "val_loss_stdev": 0.0074,
+      "forward_latency_ms_b1_mean": 1.544,
+      "weight_memory_kib": 3280.0,
+      "macs_per_token_at_full_context": 3424512,
+      "energy_per_token_estimate": {
+        "relative_to_baseline": 3.699,
+        "label": "estimated: proportional to MACs; no pJ/MAC supplied"
+      }
+    }
+  },
+  "hardware": {
+    "device": "cuda",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+    "processor": "x86_64",
+    "cpu_count": 24,
+    "torch_threads": 2,
+    "torch": "2.13.0+cu129",
+    "python": "3.12.16",
+    "cpu_model": "Intel(R) Core(TM) Ultra 9 275HX",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+  },
+  "evidence": "val loss, latency measured on the hardware above; weight memory computed from stored values (sparse index overhead excluded); energy is an estimate, not measured",
+  "pareto_front_loss_vs_params": [
+    "low-rank",
+    "moe-top1",
+    "distill",
+    "recursive"
+  ],
+  "pareto_front_loss_vs_latency": [
+    "baseline",
+    "untied-head",
+    "qat-int4",
+    "distill",
+    "recursive"
+  ],
+  "pareto_front_loss_vs_memory": [
+    "moe-top1",
+    "qat-int4",
+    "distill",
+    "recursive"
+  ]
+}

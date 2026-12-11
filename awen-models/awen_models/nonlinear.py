@@ -26,6 +26,7 @@ import torch
 
 from .config import MiniConfig
 from .data import TINY_SHAKESPEARE, download_tiny_shakespeare
+from .device import resolve_device
 from .model import AwenMini
 from .train import TrainSettings, hardware_record, train
 
@@ -59,15 +60,20 @@ def check_parameter_budget(vocab_size: int) -> dict[str, int]:
 
 @torch.no_grad()
 def measure_latency_ms(model: AwenMini, repeats: int = 30) -> float:
-    """Median wall time of one full-context forward pass for batch size 1."""
+    """Median full-context batch-1 wall time, synchronizing CUDA completion."""
     model.eval()
-    idx = torch.zeros(1, model.config.block_size, dtype=torch.long)
+    device = next(model.parameters()).device
+    idx = torch.zeros(1, model.config.block_size, dtype=torch.long, device=device)
     for _ in range(5):
         model(idx)
+    if device.type == "cuda":
+        torch.cuda.synchronize(device)
     samples = []
     for _ in range(repeats):
         start = time.perf_counter()
         model(idx)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
         samples.append((time.perf_counter() - start) * 1e3)
     return statistics.median(samples)
 
@@ -82,7 +88,8 @@ def measure_training_peak_mib(model: AwenMini, batch_size: int) -> float:
     is a lower-bound estimate, not an RSS measurement.
     """
     model.train()
-    idx = torch.zeros(batch_size, model.config.block_size, dtype=torch.long)
+    idx = torch.zeros(batch_size, model.config.block_size, dtype=torch.long,
+                      device=next(model.parameters()).device)
     saved_bytes = 0
 
     def pack(tensor: torch.Tensor) -> torch.Tensor:
@@ -105,7 +112,10 @@ def run(
     batch_size: int = 32,
     variants: Optional[list[str]] = None,
     text: Optional[str] = None,
+    device: str = "cpu",
+    keep_best: bool = True,
 ) -> dict[str, Any]:
+    resolved = resolve_device(device)
     corpus = text if text is not None else download_tiny_shakespeare()
     vocab = len(set(corpus))
     names = variants or list(VARIANTS)
@@ -119,7 +129,8 @@ def run(
                 eval_interval=max(1, steps // 4),
                 eval_batches=20,
                 seed=seed,
-                device="cpu",
+                device=str(resolved),
+                keep_best=keep_best,
                 warmup_steps=min(100, max(1, steps // 10)),
             )
             result = train(corpus, variant_config(name, vocab), settings, log=False)
@@ -160,9 +171,11 @@ def run(
         "variants": {name: VARIANTS[name] for name in names},
         "runs": runs,
         "summary": summary,
-        "hardware": hardware_record(torch.device("cpu")),
+        "hardware": hardware_record(resolved),
         "evidence": "loss and latency measured on the hardware recorded above; memory is a lower-bound estimate (parameters, gradients, AdamW state, saved activations)",
     }
+    if not keep_best:
+        report["checkpoint_rule"] = "last"
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(report, indent=2) + "\n")
     plot_pareto(report, out / "pareto.png")
@@ -212,8 +225,11 @@ def main(argv: Optional[list[str]] = None) -> None:
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2])
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--last-checkpoint", action="store_true")
     args = parser.parse_args(argv)
-    run(args.steps, args.seeds, Path(args.out), batch_size=args.batch_size)
+    run(args.steps, args.seeds, Path(args.out), batch_size=args.batch_size,
+        device=args.device, keep_best=not args.last_checkpoint)
 
 
 if __name__ == "__main__":
