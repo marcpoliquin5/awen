@@ -1,6 +1,7 @@
 # AWEN status
 
-Updated 2026-12-11 ET. Main `002bf4a`: #315 merged after exact-head gate run 48725587158
+Updated 2026-12-11 ET. Main includes #315 (`002bf4a`) and E-041 registration #316 (`d255cda`).
+#315 merged after exact-head gate run 48725587158
 passed at `7b85085`. Both CPU/CUDA locks now pin filelock 4.5.0; other package versions are unchanged.
 Both hashed installs, 594 distinct affected cases and normalized 71/90-pin audits pass with zero known
 vulnerabilities ([security records](benchmarks/results/filelock-security-2026-12-11/README.md)).

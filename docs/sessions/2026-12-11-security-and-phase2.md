@@ -11,6 +11,7 @@ constraints. Other package versions are unchanged. Both hashed installs and audi
 pass; the CPU/CUDA reruns cover 594 distinct passing cases, no failures. The historical
 December 10 findings are retained. [Security records](../../benchmarks/results/filelock-security-2026-12-11/README.md).
 
+E-041 registration #316 merged as `d255cda` after gate 48727683928 passed at `41e4793`.
 E-041 was preregistered in a separate commit/PR before training and completed on the
 CPU: nine networks, 72 noisy and nine ideal accuracies, mechanical pass, P1 kept.
 The same-model primary mean gain is 46.17 pp (paired t 95% interval [40.41, 51.92] pp).
