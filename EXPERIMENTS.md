@@ -58,8 +58,9 @@ Session 2026-11-01-04 registered E-022 (#213) without running it; session 2026-1
 Session 2026-11-02-02 registered E-023 (#217) without running it; session 2026-11-02-03 ran it unchanged (#219).
 Session 2026-11-02-04 registered E-024 (#221) without running it; session 2026-11-03-01 ran it unchanged (#223, verdict pass).
 
-Gaps against v2: E-003, E-005 and E-008 have 2 seeds, not 3; E-005 does not yet evaluate under
-an independently parameterized noise model (sim-to-real control; model B registered as E-022 and run 2026-11-02: the advantage reverses at the sourced primary point); `awen-spec/hardware_assumptions.yaml`
+Gaps against v2: E-003 and E-008 still have 2 seeds, not 3; E-005 now has the separate
+three-seed replication E-041. Independent noise model B was registered as E-022 and run 2026-11-02:
+the advantage reverses at the sourced primary point; `awen-spec/hardware_assumptions.yaml`
 exists (merged in #126 and #130) and `awen-compiler` can apply it opt-in (#134, #135; before/after outputs in
 `awen-compiler/results/assumptions-wiring/`), but no experiment above was run with it; the device literals the compiler
 still hard-codes instead are listed in `awen-spec/hardcoded_device_defaults.yaml` (213 entries: 145 in `awen-compiler`, 66 in `awen-runtime`, 2 in awen-mlir, none in `awen-native`, checked in CI;
@@ -110,3 +111,5 @@ Session 2026-11-12-01 ran no experiment: it added an AWEN-estimated photodetecto
 2026-12-11 ET, at Marc's request to continue feasible Phase 2 work, registered E-041 (D-047) without running it: rerun all three MNIST noise-training seeds in one fixed environment.
 
 2026-12-11 ET ran E-041 at `f6ad5d0` after preregistration `5228cef`: pass, all input/dataset pins and historical analytic anchors verified, nine networks and 81 accuracies. P1 kept (+46.17 pp primary gain, paired t 95% CI [40.41, 51.92] pp). L1 under the illustrative contract, not hardware transfer.
+
+2026-12-11 ET fixed both filelock pins in #315 (merged `002bf4a` after required gate 48725587158): 4.5.0, both hashed installs and 594 distinct affected cases pass, both normalized lock audits have zero known vulnerabilities. The prior dated audit remains unchanged.

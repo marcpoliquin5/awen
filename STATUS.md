@@ -1,13 +1,16 @@
 # AWEN status
 
-Updated 2026-12-11 ET. Main `b3a0401`: #313 (E-040 engine/results and installed-wheel lookup fix) merged after
-required gate run 48709092877 passed at head `add9189`. E-040 passed all 240 points, six anchors and 12 captures;
-P1 kept, max ratio 1.0699653746510076. Laptop validation now covers 837 distinct Python cases and 459 Rust tests,
-CPU/CUDA execution, ABI/MLIR and clean-clone checks; [records, compatibility fixes and remaining gaps](benchmarks/results/laptop-validation-2026-12-10/README.md).
-Compatibility fixes and laptop evidence accompany the CPU/CUDA lockfile security refresh to filelock 4.5.0.
-Both hashed installs, 594 distinct affected test cases and the normalized 71/90-pin audits pass with zero known
-vulnerabilities ([new records](benchmarks/results/filelock-security-2026-12-11/README.md)); the historical audit
-records are unchanged. No device-physics default or registered result was changed.
+Updated 2026-12-11 ET. Main `002bf4a`: #315 merged after exact-head gate run 48725587158
+passed at `7b85085`. Both CPU/CUDA locks now pin filelock 4.5.0; other package versions are unchanged.
+Both hashed installs, 594 distinct affected cases and normalized 71/90-pin audits pass with zero known
+vulnerabilities ([security records](benchmarks/results/filelock-security-2026-12-11/README.md)).
+The broader laptop matrix records 838 Python cases (including the new security regression) and 459 Rust tests;
+[scope and historical records](benchmarks/results/laptop-validation-2026-12-10/README.md).
+E-041 also completed: nine MNIST networks, 72 noisy and nine ideal accuracies; mechanical pass, P1 kept
+(+46.17 pp primary paired gain, t 95% CI [40.41, 51.92] pp), L1 under the illustrative compact noise model
+([records and limits](awen-models/results/photon-three-seed/README.md)). Its eight validator tests pass,
+36 research tests total. No device-physics default or prior registered result changed.
+E-040 remains passed (#313): 240 points, six anchors and 12 captures; P1 kept.
 Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
 The full merge chain and gate-run list from `0235668` (#125) to `fed7c1a` (#282) moved to [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 1).
 Truth-table test counts were measured at `0235668`; the inventory counts at `14385b9` (gate runs for those commits: same file, section 1).
@@ -81,7 +84,7 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 | Reproduce ≥3 published photonic results | 11 | analytic checks only | 3 reproductions |
 | Multiplexing-aware lowering pass, H1-H4 keep/kill report | 10 | pilots on a branch; H1-H4 registered (#133) | full runs, lowering pass, report |
 | ≥3 seeds on matched experiments | 14 | E-005 rerun with all three seeds as E-041: primary gain +46.17 pp, paired t 95% CI [40.41, 51.92] pp, L1 illustrative compact model ([record](awen-models/results/photon-three-seed/README.md)); E-003 and E-008 remain at two seeds | register and rerun E-003 / E-008 with at least three seeds |
-| docs/install.md with pinned CUDA 12.8+ / cu128 lockfile | 4 | `docs/install.md` and hashed CPU lockfile (#179), fresh-clone install from it in the required gate (#181); hashed CUDA 12.9 lockfile `requirements/cu129-py312.txt` (#183; installed and validated on the laptop 2026-12-10; cu129 instead of cu128, see D-022); CPU fallback check for every example, `scripts/examples_cpu.py --run`, run by the fresh-clone gate step (#185: 6 of 6 Python examples pass with `CUDA_VISIBLE_DEVICES` empty; the 5 Rust, C, C++ and JSON examples are covered by named gate steps) | laptop run and filelock 4.5.0 security refresh validated; final gate controls merge |
+| docs/install.md with pinned CUDA 12.8+ / cu128 lockfile | 4 | `docs/install.md` and hashed CPU lockfile (#179), fresh-clone install from it in the required gate (#181); hashed CUDA 12.9 lockfile `requirements/cu129-py312.txt` (#183; installed and validated on the laptop 2026-12-10; cu129 instead of cu128, see D-022); CPU fallback check for every example, `scripts/examples_cpu.py --run`, run by the fresh-clone gate step (#185: 6 of 6 Python examples pass with `CUDA_VISIBLE_DEVICES` empty; the 5 Rust, C, C++ and JSON examples are covered by named gate steps) | laptop run and filelock 4.5.0 security refresh validated; merged in #315 |
 | Session reports in `docs/sessions/` | 3, 17 | one report per session since 2026-10-18 (`ls docs/sessions/`); late filings and the one missing report (2026-10-28-04, slice shipped as #177) are listed in [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 4) | every session |
 
 ## Phase 1 plan (one task per session)
@@ -132,10 +135,10 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 
 CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit and a bounded, retried `apt-get update`, so a stalled mirror fails that step instead of cancelling the whole gate.
 
-1. **Close validation findings.** E-040 is merged (#313), and local CPU/CUDA/ABI/MLIR software checks passed.
-   The independent compatibility fixes and both regenerated locks (filelock 4.5.0) pass local retesting;
-   land them only after the final required gate is green. [Validation evidence](benchmarks/results/laptop-validation-2026-12-10/README.md).
-   Passing software checks does not settle the remaining physics or model-quality research.
+1. **Remaining three-seed replications.** E-005's gap is closed by the E-041 rerun of all three seeds in
+   one environment. Register and run E-003 and E-008 separately with at least three seeds; retain negative
+   results and distinguish model quality from execution smoke tests. The filelock/compatibility fixes are
+   merged in #315; passing software checks does not settle physics or model-quality research.
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
    - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
@@ -143,7 +146,7 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
      registration that E-040 deferred;
    - the energy accounting has no continuous thermo-optic hold-power term (E-031 charges P_pi*tau per write only);
      adding one needs a registered time/rate model.
-3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-046; the PACE descriptor draft #138; landing
+3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-047; the PACE descriptor draft #138; landing
    the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and
    #303 (carried into #305), #210 (superseded by #302), #206 (main already past that serde_json).
 

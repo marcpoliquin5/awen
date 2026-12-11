@@ -3,6 +3,7 @@
 Marc requested the filelock fix in both lockfiles, affected retesting, a green merge
 of #315, and continued feasible Phase 2 work on the laptop.
 
+#315 merged as `002bf4a` after required gate 48725587158 passed at exact head `7b85085`.
 Both locks now use filelock 4.5.0 with distribution hashes and reproducible generator
 constraints. Other package versions are unchanged. Both hashed installs and audits
 pass; the CPU/CUDA reruns cover 594 distinct passing cases, no failures. The historical
