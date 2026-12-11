@@ -529,7 +529,7 @@ def run(steps: int, seeds: list[int], out: Path, variants: Optional[list[str]] =
 
 def summarize(runs: list[dict], steps: int, seeds: list[int], counts: dict[str, int], out: Path,
               tiny_shakespeare: bool = True, characters: int = 0, pj_per_mac: Optional[float] = None,
-              device: str = "cpu") -> dict:
+              device: str = "cpu", hardware: Optional[dict] = None) -> dict:
     names = list(dict.fromkeys(r["variant"] for r in runs))
     summary = {}
     for name in names:
@@ -553,7 +553,8 @@ def summarize(runs: list[dict], steps: int, seeds: list[int], counts: dict[str, 
     report = {"harness": "awen.efficiency-ablation.v1",
               "dataset": TINY_SHAKESPEARE if tiny_shakespeare else {"name": "custom", "characters": characters},
               "steps": steps, "batch_size": 32, "seeds": seeds, "parameter_tolerance": PARAMETER_TOLERANCE,
-              "runs": runs, "summary": summary, "hardware": hardware_record(torch.device(device)),
+              "runs": runs, "summary": summary,
+              "hardware": hardware if hardware is not None else hardware_record(torch.device(device)),
               "evidence": ("val loss, latency measured on the hardware above; weight memory computed from "
                            "stored values (sparse index overhead excluded); energy is an estimate, not measured"),
               "pareto_front_loss_vs_params": pareto_front(
@@ -608,10 +609,14 @@ def main(argv=None):
         torch.set_num_threads(a.threads)
     if a.merge:
         parts = [json.loads(Path(p).read_text()) for p in a.merge]
+        hardware = parts[0]["hardware"]
+        if any(p["hardware"] != hardware for p in parts):
+            raise ValueError("cannot merge runs from different hardware or environments")
         runs = [r for p in parts for r in p["runs"]]
         seeds = sorted({r["seed"] for r in runs})
         counts = {r["variant"]: r["stored_parameters"] for r in runs}
-        summarize(runs, parts[0]["steps"], seeds, counts, Path(a.out), pj_per_mac=a.pj_per_mac)
+        summarize(runs, parts[0]["steps"], seeds, counts, Path(a.out), pj_per_mac=a.pj_per_mac,
+                  hardware=hardware)
         return
     run(a.steps, a.seeds, Path(a.out), a.variants, pj_per_mac=a.pj_per_mac, device=a.device)
 

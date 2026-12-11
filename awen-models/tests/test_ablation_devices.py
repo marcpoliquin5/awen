@@ -1,5 +1,7 @@
 """Device placement and completed-work timing for the ablation harnesses."""
 import math
+import json
+from pathlib import Path
 
 import pytest
 import torch
@@ -26,6 +28,17 @@ def test_cpu_profiles_do_not_synchronize_cuda(monkeypatch):
     model = ef.build("baseline", 65)
     assert nl.measure_latency_ms(model, repeats=2) > 0
     assert nl.measure_training_peak_mib(model, batch_size=2) > 0
+
+
+def test_saved_gpu_records_keep_their_original_hardware_when_merged(tmp_path, monkeypatch):
+    original = json.loads((Path(__file__).parents[1] / "results/efficiency/results.json").read_text())
+    hardware = {**original["hardware"], "device": "cuda", "gpu": "synthetic GPU metadata"}
+    def unexpected(*args, **kwargs):
+        raise AssertionError("merging records queried the current hardware")
+    monkeypatch.setattr(ef, "hardware_record", unexpected)
+    counts = {row["variant"]: row["stored_parameters"] for row in original["runs"]}
+    merged = ef.summarize(original["runs"], 1500, [1, 2], counts, tmp_path, hardware=hardware)
+    assert merged["hardware"] == hardware
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA not available")
