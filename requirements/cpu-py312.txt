@@ -3,6 +3,8 @@
 # Install: python -m pip install --require-hashes -r requirements/cpu-py312.txt (see docs/install.md).
 --index-url https://pypi.org/simple
 --extra-index-url https://download.pytorch.org/whl/cpu
+# Historical opentelemetry-api cutoff: 2026-10-29T17:30:00Z (preserves the existing 1.45.2 pin).
+# Security override: requirements/security-overrides.txt; filelock cutoff 2026-12-11T00:00:00Z.
 annotated-doc==0.0.5 \
     --hash=sha256:117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101 \
     --hash=sha256:c7e58ce09192557605d8bbd92836d7e1d520ac9580096042c0bfd197efacf1bb
@@ -118,10 +120,11 @@ fastapi==0.162.0 \
     --hash=sha256:3785963de305dd09912426cb81f2d230fce98ab3521cdfe97265c8d14983128c \
     --hash=sha256:6a22c1e2e6e32e0633ee7e170f00009a29b8228b16feb219ee42f32fd8d88a8f
     # via awen-studio (awen-studio/pyproject.toml)
-filelock==4.2.4 \
-    --hash=sha256:301241438c57936ef93f4243a94f2559022268bfcf9b375a9a72eb0f8db8358e \
-    --hash=sha256:c6d8663535e1650ee430507b4ffbac7b464dd64b7647ea0112a9f406499d163d
+filelock==4.5.0 \
+    --hash=sha256:1b2ac1aef79147ee7493314a3e2699cf5d84987f18880b3fd6454fbd16c65a7b \
+    --hash=sha256:a8ddb01559ffd4c9c946fca85ab44e6f02510d6274b95a6a6c465644b953fa36
     # via
+    #   -c requirements/security-overrides.txt
     #   huggingface-hub
     #   torch
 flatbuffers==25.12.19 \
@@ -1181,6 +1184,7 @@ pyyaml==6.0.3 \
     --hash=sha256:fa160448684b4e94d80416c0fa4aac48967a969efe22931448d853ada8baf926 \
     --hash=sha256:fc09d0aa354569bc501d4e787133afc08552722d3ab34836a80547331bb5d4a0
     # via
+    #   awen-models (awen-models/pyproject.toml)
     #   huggingface-hub
     #   transformers
 referencing==0.37.0 \

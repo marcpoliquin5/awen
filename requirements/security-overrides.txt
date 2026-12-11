@@ -1,0 +1,3 @@
+# Targeted security update for the CPython 3.12 lockfiles.
+# Audits of 4.2.4 report fixes through 4.3.0; 4.5.0 is the verified current release.
+filelock==4.5.0

@@ -104,6 +104,10 @@ EXCLUDE_NEWER=2026-11-30T00:00:00Z ./scripts/lock_cpu.sh  # move the resolution 
 ```
 
 The script resolves with `uv pip compile` up to a fixed resolution date, so a rerun gives the same pins.
+Both generators apply `requirements/security-overrides.txt`: filelock 4.5.0 has its own
+2026-12-11T00:00:00Z cutoff. The historical opentelemetry-api cutoff is explicitly
+2026-10-29T17:30:00Z to retain the existing 1.45.2 pin (uploaded at 17:29Z that day).
+The security refresh changes only filelock; all other package versions are retained.
 `scripts/tests/test_cpu_lockfile.py` checks that every pin is exact and hashed, that every declared dependency is
 pinned inside its declared range, that the script lists every Python package in the repository, and that PyTorch is
 the CPU build.
