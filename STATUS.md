@@ -1,20 +1,15 @@
 # AWEN status
 
 Updated 2026-12-11 ET. Main includes #315 (`002bf4a`) and E-041 registration #316 (`d255cda`).
-#315 merged after exact-head gate run 48725587158
-passed at `7b85085`. Both CPU/CUDA locks now pin filelock 4.5.0; other package versions are unchanged.
-Both hashed installs, 594 distinct affected cases and normalized 71/90-pin audits pass with zero known
-vulnerabilities ([security records](benchmarks/results/filelock-security-2026-12-11/README.md)).
-The broader laptop matrix records 838 Python cases (including the new security regression) and 459 Rust tests;
-[scope and historical records](benchmarks/results/laptop-validation-2026-12-10/README.md).
-E-041 also completed: nine MNIST networks, 72 noisy and nine ideal accuracies; mechanical pass, P1 kept
-(+46.17 pp primary paired gain, t 95% CI [40.41, 51.92] pp), L1 under the illustrative compact noise model
-([records and limits](awen-models/results/photon-three-seed/README.md)). Its eight validator tests pass,
-36 research tests total. No device-physics default or prior registered result changed.
-E-040 remains passed (#313): 240 points, six anchors and 12 captures; P1 kept.
+#315 passed gate 48725587158 at `7b85085`: filelock 4.5.0, other pins unchanged;
+both hashed installs, 594 affected cases and 71/90-pin audits pass
+([security records](benchmarks/results/filelock-security-2026-12-11/README.md)); all 60 GitHub filelock alerts are fixed.
+The broader matrix records 838 Python cases and 459 Rust tests ([scope](benchmarks/results/laptop-validation-2026-12-10/README.md)).
+E-041: nine networks, 81 accuracies, pass, P1 kept (+46.17 pp, t 95% CI [40.41, 51.92] pp),
+L1 illustrative noise model ([records](awen-models/results/photon-three-seed/README.md)).
+Eight new validator tests pass (36 research tests total); defaults and prior results are unchanged.
 Governing brief: AWEN Master Prompt v2 (Marc, 2026-10-18).
-The full merge chain and gate-run list from `0235668` (#125) to `fed7c1a` (#282) moved to [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 1).
-Truth-table test counts were measured at `0235668`; the inventory counts at `14385b9` (gate runs for those commits: same file, section 1).
+Older merge/gate history and `0235668` / `14385b9` truth-table provenance: [history](docs/history/status-2026-11-09.md), section 1.
 
 ## Current phase
 
