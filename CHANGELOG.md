@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Models: preserve the original E-029 unsourced-memory explanation when replaying its pinned assumption
+  set; newer assumption sets retain the explicit registration-exclusion explanation. No number changes.
+
 - Models: E-040 capability lookup also finds the checkout when `awen_models` is installed as a wheel;
   regression coverage for the installed-package path. Energy calculations and registered inputs are unchanged.
 
