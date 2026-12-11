@@ -24,5 +24,10 @@ nondeterminism warnings in the full runs were registered and retained. E-041's
 separate CPU MNIST experiment and the prior filelock-validation matrix remain in
 their own immutable dated records.
 
+The combined tree at `f6b106a` then passed all 283 research/script cases (51 + 232),
+repository policy, all JSON/schema checks, the unchanged device-default inventory
+and safe model loading. This includes E-041's eight validator tests and the STATUS
+line/link guard. Those commands and outputs are retained as `combined-*` records.
+
 JUnit and logs are covered by `SHA256SUMS`. Required CI independently retests the
 final combined tree before merge; do not substitute these records for that gate.

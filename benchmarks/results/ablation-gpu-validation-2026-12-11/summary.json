@@ -1,0 +1,19 @@
+{
+  "version": "awen.ablation-validation.v1",
+  "experiment_source_commit": "5fff49cb3c81a544c25d6db186db2d7b8d7cd25c",
+  "combined_validation_commit": "f6b106acb4fc09e3296cc724780edaa761039e42",
+  "existing_harness_cases_passed": 26,
+  "final_device_cases_passed": 14,
+  "new_synthetic_verdict_cases_passed": 15,
+  "combined_research_cases_passed": 51,
+  "combined_script_cases_passed": 232,
+  "full_gpu_network_runs": 42,
+  "optimizer_updates_per_gpu_run": 1500,
+  "full_gpu_optimizer_updates": 63000,
+  "experimental_input_checks": 17,
+  "notes": [
+    "Legacy CPU-default harness tests preceded final device-metadata preservation; final device checks include that change.",
+    "The complete current tree still requires the exact-head CI gate before merge.",
+    "Attention nondeterminism warnings were preregistered and retained; no bit-identical CUDA claim."
+  ]
+}
