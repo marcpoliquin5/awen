@@ -6,16 +6,16 @@ Repository archive branch: `archive/chatgpt-library-2026-12-12`. The main branch
 Original files are eligible for removal only after the complete original byte stream is durably stored and independently hash-verified. Pending files must remain in the Library. Temporary Actions artifacts are not durable backups.
 
 - Identified: 678 files, 21659991084 bytes.
-- Verified archived copies: 20 files, 1754068313 bytes. 5 text files in GitHub, 15 binary files in private Drive.
-- Removed from active Library: 20 files (1754068313 bytes); tool confirmed all moved to trash, including 5 GitHub text originals and 15 private Drive binary originals. Quota recovery is not independently measured.
-- Pending: 658 files (19905922771 bytes). Private Drive transfer works; split oversize files into 64 MiB parts and verify original and ordered part SHA-256 hashes. No unverified originals may be deleted.
+- Verified archived copies: 82 original files, 5744215885 bytes (GitHub text and private Google Drive binary backups).
+- Removed from active Library: 82 originals (5744215885 bytes); 80 recorded as moved to trash, 2 independently reconciled as absent with verified backups. Quota recovery is not independently measured.
+- Pending: 596 original files (15915775199 bytes). Private Drive transfer works; split oversize files into 64 MiB parts and verify original and ordered part SHA-256 hashes. No unverified originals may be deleted.
 - Archive copies of the ledgers are snapshots; future writers must use the GitHub destination, not obsolete Library links.
 
 | Original filename | Bytes | Status | Git blob SHA / destination |
 |---|---:|---|---|
 | pin-actions.patch | 7037 | Verified in GitHub; original moved to Library trash | `daaebc568cd3ac978706d1b4e14825fce026f119` / `archive/chatgpt-library/pin-actions.patch` |
 | AWEN Unified Program Ledger.md | 503456 | Verified in GitHub; original moved to Library trash | `86bd6eb53a8104ad075dbacff98959c3c0f820e3` / `archive/chatgpt-library/AWEN Unified Program Ledger.md` |
-| AWEN_PHY-065_SHG_solver_replay.tar.gz | 315892 | Verified Google Drive backup; original eligible for trash | SHA-256 `44e47aa0ecc6c1d6b1cc8dea6b8d8bc32fd5cd633e1d0790044d362fb1b05c5d`; private Drive: AWEN Research Archive/AWEN_PHY-065_SHG_solver_replay.tar.gz |
+| AWEN_PHY-065_SHG_solver_replay.tar.gz | 315892 | Verified Google Drive backup; original absent from active Library (reconciled) | SHA-256 `44e47aa0ecc6c1d6b1cc8dea6b8d8bc32fd5cd633e1d0790044d362fb1b05c5d`; private Drive: AWEN Research Archive/AWEN_PHY-065_SHG_solver_replay.tar.gz |
 | AWEN_PHY064_Slab_Cutoff.tar.gz | 55977 | Pending — retain original | — |
 | AWEN_PHY063_Scattering_Critical.tar.gz | 30569 | Pending — retain original | — |
 | AWEN_PHY062_Critical_Angle.tar.gz | 36144 | Pending — retain original | — |
@@ -173,7 +173,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-032Q-40grid-blank-t45-08-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `e825b4ecf2dc7311ba59a7eae37aa5675bffd3dd66625880dde060af13f51033`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-08-fragment0.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-08-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `eb240808bddfcc3852345e12ad28b448579dd219ffdd15503dd4537ed8440542`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-08-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-06-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `943d4c33dcd213a468d6a0a745485db59d6758514022a3efaa2e65e708e3fd3f`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-06-fragment1.zstpart |
-| AWEN-PHY-032Q-40grid-blank-t45-06-fragment0.zstpart | 78118912 | Verified Google Drive backup; original eligible for trash | SHA-256 `aa0d34ffa832b75cf413df2f7d76f14514756ebdaf6c93a22c2957a53d4ec5c5`; private Drive: AWEN Research Archive/AWEN-PHY-032Q-40grid-blank-t45-06-fragment0.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-06-fragment0.zstpart | 78118912 | Verified Google Drive backup; original absent from active Library (reconciled) | SHA-256 `aa0d34ffa832b75cf413df2f7d76f14514756ebdaf6c93a22c2957a53d4ec5c5`; private Drive: AWEN Research Archive/AWEN-PHY-032Q-40grid-blank-t45-06-fragment0.zstpart |
 | AWEN-PHY-032R-Common-Physical-Aperture-Rescore.tar.gz | 29374143 | Pending — retain original | — |
 | AWEN-PHY-032Q-40grid-blank-t45-04-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `81f57465ad9d1cf605cac3fdb93245c22ed3b2fa757ace6d8414d6cbedbed2d9`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-04-fragment0.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `b36756a5cb29da3a1a654f73ac81f3d83bdff4e7f39185e63b8a247f2ee3508d`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart |
