@@ -162,6 +162,41 @@ impl PhotonicNoiseContract {
         contract.validate()?;
         Ok((contract, report))
     }
+
+    /// A copy of this contract with the E-047 noise mapping (D-059, D-061) applied at `corner`
+    /// where the set has a value: `thermal_noise_electrons` from `noise_mapping.thermal_noise_electrons`
+    /// (electrons) and `crosstalk_db` from `noise_mapping.adjacent_crosstalk` (dB). Opt-in (D-064): the
+    /// default contract and [`Self::with_assumptions`] are unchanged. The mapped values are L0 estimates
+    /// built from published points of different chips (E-047), not a measured device. A crosstalk
+    /// term that is `None` (switched off) stays off.
+    pub fn with_noise_mapping(
+        &self,
+        assumptions: &HardwareAssumptions,
+        corner: Corner,
+    ) -> Result<(Self, AssumptionReport)> {
+        let mut report = AssumptionReport::new(assumptions, corner);
+        let mut contract = self.clone();
+        contract.thermal_noise_electrons = report.resolve(
+            assumptions,
+            "thermal_noise_electrons",
+            "noise_mapping.thermal_noise_electrons",
+            "electrons",
+            1.0,
+            contract.thermal_noise_electrons,
+        )?;
+        if let Some(crosstalk) = contract.crosstalk_db {
+            contract.crosstalk_db = Some(report.resolve(
+                assumptions,
+                "crosstalk_db",
+                "noise_mapping.adjacent_crosstalk",
+                "dB",
+                1.0,
+                crosstalk,
+            )?);
+        }
+        contract.validate()?;
+        Ok((contract, report))
+    }
 }
 
 impl CostModelInputs {

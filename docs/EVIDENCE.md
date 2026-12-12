@@ -123,6 +123,12 @@ photonic-hardware measurement.
 | Cost model, autotuner, awenBLAS photonic paths | compact model / estimated | `awen-compiler`, `awen-runtime` |
 | AWEN Studio | a local app; every response is labeled measured, simulated or estimated by the backend it calls | `awen-studio/` |
 
+**Noise-contract label (D-064).** Every simulated accuracy, photon-budget or energy figure above that says "under
+the default contract" uses `PhotonicNoiseContract::default()` (thermal noise 100 electrons, crosstalk -35 dB). E-047
+maps stored measurements to about 7 times that thermal noise (706.5 electrons); with it, MNIST accuracy needs roughly
+3 to 10 times more photons per MAC (E-048, E-049). Read default-contract figures as optimistic. The sourced values
+are opt-in through `PhotonicNoiseContract::with_noise_mapping` (Rust) and `awen_native.sourced_contract()` (Python).
+
 ## Blocked
 
 | Boundary | Why | What exists instead |

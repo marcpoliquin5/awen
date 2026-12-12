@@ -258,3 +258,42 @@ fn photodetector_quantum_efficiency_estimate_is_stored_but_not_applied() {
             .all(|f| f.field != "quantum_efficiency"));
     }
 }
+
+#[test]
+fn noise_mapping_is_opt_in_and_sets_the_e047_values() {
+    // D-064: the E-047 values are applied only through with_noise_mapping; the default is unchanged
+    let set = bundled();
+    let default = PhotonicNoiseContract::default();
+    assert_eq!(default.thermal_noise_electrons, 100.0);
+    assert_eq!(default.crosstalk_db, Some(-35.0));
+    let (typical, report) = default.with_noise_mapping(&set, Corner::Typical).unwrap();
+    assert_eq!(typical.thermal_noise_electrons, 706.5);
+    assert_eq!(typical.crosstalk_db, Some(-26.73));
+    assert_eq!(typical.photons_per_mac, default.photons_per_mac);
+    assert_eq!(typical.rin_db_per_hz, default.rin_db_per_hz);
+    assert!(report.fields.iter().all(|f| f.from_assumptions));
+    assert!(report
+        .fields
+        .iter()
+        .all(|f| f.source_type == Some(SourceType::Estimate)));
+    // the low corner has no thermal value, so that field keeps the default and says so
+    let (low, report) = default.with_noise_mapping(&set, Corner::Low).unwrap();
+    assert_eq!(low.thermal_noise_electrons, 100.0);
+    assert_eq!(low.crosstalk_db, Some(-42.43));
+    let thermal = report
+        .fields
+        .iter()
+        .find(|f| f.field == "thermal_noise_electrons")
+        .unwrap();
+    assert!(!thermal.from_assumptions);
+    let (high, _) = default.with_noise_mapping(&set, Corner::High).unwrap();
+    assert_eq!(
+        (high.thermal_noise_electrons, high.crosstalk_db),
+        (2821.0, Some(-1.83))
+    );
+    // a switched-off crosstalk term stays off
+    let (ideal, _) = PhotonicNoiseContract::ideal()
+        .with_noise_mapping(&set, Corner::Typical)
+        .unwrap();
+    assert_eq!(ideal.crosstalk_db, None);
+}

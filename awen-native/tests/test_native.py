@@ -96,3 +96,18 @@ def test_compile_program_uses_the_rust_compiler():
     artifact = awen_native.compile_program(program, capabilities)
     assert artifact["placement"][0]["op_id"] == "test_projection"
     assert artifact["backend_id"] == capabilities["backend_id"]
+
+
+def test_sourced_contract_is_opt_in_and_sets_the_e047_values():
+    """D-064: sourced_contract applies the E-047 noise mapping; default_contract is unchanged."""
+    default = awen_native.default_contract()
+    assert (default["thermal_noise_electrons"], default["crosstalk_db"]) == (100.0, -35.0)
+    sourced, report = awen_native.sourced_contract(with_report=True)
+    assert (sourced["thermal_noise_electrons"], sourced["crosstalk_db"]) == (706.5, -26.73)
+    assert {k: v for k, v in sourced.items() if k not in ("thermal_noise_electrons", "crosstalk_db")} == {
+        k: v for k, v in default.items() if k not in ("thermal_noise_electrons", "crosstalk_db")}
+    assert all(f["from_assumptions"] for f in report["fields"])
+    high = awen_native.sourced_contract("high")
+    assert (high["thermal_noise_electrons"], high["crosstalk_db"]) == (2821.0, -1.83)
+    with pytest.raises(ValueError):
+        awen_native.sourced_contract("worst")
