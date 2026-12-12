@@ -170,17 +170,17 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-032U-Direct-Yee-Material-Operator-Diagnostic.tar.gz | 54171 | Pending — retain original | — |
 | AWEN-PHY-032T-Early-Complex-Incident-Profile-Failure.tar.gz | 5129 | Pending — retain original | — |
 | AWEN-PHY-032Q-Portable-40-Grid-Reference-Checkpoint-Index.tar.gz | 4501631 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-08-fragment0.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-08-fragment1.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-06-fragment1.zstpart | 78118912 | Pending — retain original | — |
+| AWEN-PHY-032Q-40grid-blank-t45-08-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `e825b4ecf2dc7311ba59a7eae37aa5675bffd3dd66625880dde060af13f51033`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-08-fragment0.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-08-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `eb240808bddfcc3852345e12ad28b448579dd219ffdd15503dd4537ed8440542`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-08-fragment1.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-06-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `943d4c33dcd213a468d6a0a745485db59d6758514022a3efaa2e65e708e3fd3f`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-06-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-06-fragment0.zstpart | 78118912 | Pending — retain original | — |
 | AWEN-PHY-032R-Common-Physical-Aperture-Rescore.tar.gz | 29374143 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-04-fragment0.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-03-fragment0.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-03-fragment1.zstpart | 78118912 | Pending — retain original | — |
+| AWEN-PHY-032Q-40grid-blank-t45-04-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `81f57465ad9d1cf605cac3fdb93245c22ed3b2fa757ace6d8414d6cbedbed2d9`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-04-fragment0.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `b36756a5cb29da3a1a654f73ac81f3d83bdff4e7f39185e63b8a247f2ee3508d`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-03-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `8b75fea37e6aa93984deb1eb4a6ed4c003898d2fe9d09e346df4e6f8bc802dee`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-03-fragment0.zstpart |
+| AWEN-PHY-032Q-40grid-blank-t45-03-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `d215f9ae20f6bfdef8deeadf867471e5395201a48dc263db21a430d0a20a48fa`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-03-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-01-fragment0.zstpart | 78118912 | Pending — retain original | — |
-| AWEN-PHY-032Q-40grid-blank-t45-01-fragment1.zstpart | 78118912 | Pending — retain original | — |
+| AWEN-PHY-032Q-40grid-blank-t45-01-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `d203bc932da9be600d5b463c5d3ee2b737afec9d8538a648dd24a6b048a78428`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-01-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-00.zstpart | 156237824 | Pending — retain original | — |
 | AWEN-PHY-032Q-40grid-blank-t45-05.zstpart | 156237824 | Pending — retain original | — |
 | AWEN-PHY-032Q-40grid-blank-t45-09.zstpart | 9243327 | Pending — retain original | — |
@@ -193,7 +193,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-032O-Finer-Registration-Early-Checkpoints.tar.gz | 8714457 | Pending — retain original | — |
 | AWEN-PHY-034B-External-Dispersion-Native-AWEN-Circuit.tar.gz | 1097694 | Pending — retain original | — |
 | AWEN-PHY-034A-Published-Coherent-Reflectometry-Raw-Replay.tar.gz | 7456869 | Pending — retain original | — |
-| AWEN-PHY-032P-Shifted-Checkpoint-Exact-Replay.tar.gz | 98576504 | Pending — retain original | — |
+| AWEN-PHY-032P-Shifted-Checkpoint-Exact-Replay.tar.gz | 98576504 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `d2442c30e2fbbb79d772c8721a4159711e281767f06c2d3fdffeb8e8b5ef2491`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032P-Shifted-Checkpoint-Exact-Replay.tar.gz |
 | AWEN-PHY-032P-Shifted-Receiver-Checkpoint-Protocol.tar.gz | 7065 | Pending — retain original | — |
 | AWEN-PHY-032LM-Registration-vs-Boundary-Control.tar.gz | 10781367 | Pending — retain original | — |
 | AWEN-PHY-032O-Held-32-Grid-Registration-Protocol.tar.gz | 9238 | Pending — retain original | — |
