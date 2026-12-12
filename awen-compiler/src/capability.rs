@@ -261,9 +261,9 @@ impl DeviceCapabilities {
             supported_wavelengths_nm: (0..16).map(|index| 1530.0 + index as f64 * 1.6).collect(),
             modulation_rate_gbaud: 20.0,
             coherence_mode: CoherenceMode::Both,
-            adc_bits: 10,
-            dac_bits: 10,
-            effective_bits: 8,
+            adc_bits: 8,
+            dac_bits: 8,
+            effective_bits: 7,
             bit_slicing_modes: vec![BitSlicingMode::None, BitSlicingMode::TwosComplement],
             saturation_mode: SaturationMode::Clamp,
             input_dynamic_range: DynamicRange {
@@ -297,7 +297,7 @@ impl DeviceCapabilities {
             laser_power_mw: 500.0,
             total_power_budget_mw: 2_000.0,
             dac_energy_pj_per_sample: 2.0,
-            adc_energy_pj_per_sample: 4.0,
+            adc_energy_pj_per_sample: 2.17,
         };
         capabilities.calibration_profile = Some(CalibrationProfile {
             snapshot_version: CALIBRATION_SNAPSHOT_VERSION.to_string(),

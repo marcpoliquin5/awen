@@ -485,6 +485,7 @@ result 5.0-0023 (Fujitsu, 8x H100-NVL, llama2-70b-99 Offline, closed), 4952.0464
 from the raw analyzer log at the pinned results commit, 18084.9 tokens/s, 0.27382 J/token. It is the only
 closed-division v5.0 result with power. Sources gain one documented form: a benchmark results record with a
 pinned MLCommons commit and result ID instead of a DOI (the source test checks both forms).
+Marc approved this source form and the inclusion of result 5.0-0023 in #331 on 2026-12-12 ET.
 Rejected: TDP, peak FLOPS or vendor efficiency claims (benchmark-claims rule); converting to energy per MAC
 here (needs a registered MACs-per-token rule; that is the E-040 crossover registration); results without
 power or from the open division. Reversible: remove the entry.
@@ -672,3 +673,105 @@ See research/experiments/noise-mapping-retrain/PREREGISTRATION.md.
 Rejected: searching training points after seeing results; modeling crosstalk in the training surrogate in the same
 experiment (a code change, and E-048 found it inert); changing a default before this result.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-064 · Noise defaults after E-047 to E-049: keep the defaults, sourced values opt-in, label results
+Decided by: Marc, 2026-12-12 ("B now, C later"), on the proposal in docs/proposals/2026-12-12-noise-contract-defaults.md.
+Option B now: `PhotonicNoiseContract::default()` keeps thermal noise 100 electrons and crosstalk -35 dB, so stored
+results keep reproducing. The E-047 values become a one-call opt-in: `PhotonicNoiseContract::with_noise_mapping`
+(maps `noise_mapping.thermal_noise_electrons` and `noise_mapping.adjacent_crosstalk` at a corner, with an assumption
+report) and `awen_native.sourced_contract()`; `with_assumptions` is unchanged. New registrations state which contract
+they use, and any accuracy, photon-budget or energy figure made under the default contract is labelled as using it
+(thermal noise about 7 times below E-047; docs/EVIDENCE.md). Named `sourced_contract` rather than the proposal's
+`measured_contract` because the values are L0 estimates from published points of different chips, not a measured
+device. Option C later: a version-2 contract with sourced defaults once a measured receiver at the PACE operating
+rate is sourced (E-047 follow-up (b)), keeping version 1 for stored results. Marc's answer did not separate the HAL
+crosstalk (-20 dB) and the PACE-like descriptor fractions; they keep their defaults under the same labelling rule,
+with no opt-in API yet. Evidence: E-047, E-048, E-049.
+Rejected: A (stored results stop reproducing; promotes a mixed-source L0 estimate to a default); D (inherits the
+optimism without warning). Reversible: a new decision.
+
+## D-065 · Waveguide nonlinearity inputs, a hysteresis bound and A100 dispatch latency (11 unsourced to 9)
+Decided by: agent, 2026-12-12 ET, under Marc's request to keep going on the remaining defaults.
+Data only. gilmolina2018 (full text, checked): a 450 x 220 nm SOI strip at 1550 nm with 1.4 dB/cm loss, A_eff about
+0.11 um2 (computed by the authors), measured TPA (1.5 +/- 0.1) cm/GW and an 800 ps carrier lifetime (from Aldaya
+et al. 2017), stored as `waveguide.*` inputs for a registered power-limit rule. xue2025: thermo-optic index
+stability |delta n_eff| < 4e-6 after a long hold, converted with the paper's own ratio to an upper bound of 0.025 rad
+(`phase_shifter.hysteresis_bound`, an AWEN estimate; a hold, not an up/down sweep). siefert2023: A100 empty-kernel
+launch latency 1.77-1.83 us (`host_link.gpu_kernel_launch_latency_a100`). The HAL hysteresis default (0.01 rad) and
+the cost model's scheduling latency (250 ns) now compare against them. Not stored: a thermo-optic phase-noise value
+from a preprint with unstated units; SNSPD absolute latency (not yet characterized, per Allmaras et al. 2019) and
+time-tagger latency (no readable source). Reversible: data entries with notes.
+
+## D-066 · Register power-limit and per-sample phase-noise rules (E-050)
+Decided by: agent, 2026-12-12 ET (registered before any run), under Marc's request to keep going on the remaining
+defaults. R4a: the input power where silicon strip TPA loss equals linear loss (P = alpha_lin A_eff / beta, from the
+gilmolina2018 inputs, free carriers excluded, an upper bound); R4b: detector saturation times 64-way fan-out and path
+loss; the device limit is their minimum, compared with the HAL's 50 mW power defaults. R5: sigma_rw * sqrt(T) from the
+elmas2025 random-walk rates at the PACE clock and the descriptor's 20 GS/s, compared with its 1e-5 rad phase noise.
+15 L0 values; inputs read at `d633f28` (head of #352). Central values computed by hand while writing and disclosed.
+See research/experiments/limits-mapping-rules/PREREGISTRATION.md.
+Rejected: including free-carrier absorption without a stored cross section; treating the input-fiber random walk as a
+measured on-chip phase noise. Registration and run are separate PRs. Reversible: a new registration.
+
+## D-067 · PACE reference descriptor precision: DAC 8, ADC 8, effective 7 bits; ADC energy later
+Decided by: Marc, 2026-12-12 ("Bits now, energy later"), on the #138 proposal.
+`DeviceCapabilities::pace_like_128()` takes the PACE precisions: `dac_bits` 10 to 8 (hua2025 weight DAC,
+`dac.weight_dac_bits`), `adc_bits` 10 to 8 (hua2025 8-bit readout, `adc.pace_comparator_resolution`, D-060) and
+`effective_bits` 8 to 7 (floor of the measured 7.61-bit system ENOB; the field holds whole bits). Consequences: on this
+reference descriptor the cost model's estimated error rises and the accuracy autotune selects three bit slices for F16
+instead of two (the one test expectation changed). `adc_energy_pj_per_sample` stays 4.0 pJ (`differs_from_assumption`)
+until a measured 6-8 bit, multi-GS/s ADC is read in its paper and stored; #138's 6.35 pJ came from a 10-bit, 0.5 GS/s
+design. The JSON descriptor `awen-compiler/capabilities/pace_like_128.json` still states 10/10/8 and is updated in a
+follow-up with its integrity fields. #138 is closed as superseded.
+Rejected: C (fractional effective bits, a public API change); taking 6.35 pJ as an ADC floor for a lower-resolution,
+faster converter. Reversible: a new decision.
+
+## D-068 · Compare the DAC and modulator energy defaults with the stored published designs (9 unsourced to 7)
+Decided by: agent, 2026-12-12 ET. Corrects D-057, which said these two waited on Marc's decision on #138; #138 never
+covered them. `dac.energy_per_conversion` and `modulator.energy_per_symbol` stay null on purpose (the stored designs
+are separate points, not a curve), but the measured points are stored: DAC 5.2, 5.71 and 16.875 pJ per conversion
+(sedighi2012, kim2016, palmers2010) and silicon ring modulator 0.91 and 3.65 fJ per symbol (timurdogan2014). The PACE
+descriptor's DAC energy (2.0 pJ) and the cost model's modulator energy (1.0 pJ) now compare against those points
+(`differs_from_assumption`), as the host-transfer energy already does. No value or mapping changes.
+Reversible: inventory edits with notes.
+
+## D-069 · Store the E-050 limits and compare three defaults (7 unsourced to 4)
+Decided by: agent, 2026-12-12 ET, after the registered E-050 run (pass, P1 to P4 kept, byte-identical on repeat).
+Stored as `limits_mapping.*` L0 estimates: device optical power limit 236.4 mW (221.6-253.3), waveguide-limited
+(detector saturation allows 2.2-3.8 W), and per-sample phase noise 1.77e-6 rad (1.06e-6 to 7.91e-6). The HAL power
+handling and maximum sustained power (50 mW) and the PACE descriptor's phase noise (1e-5 rad) now compare against them.
+No code default changes. The four still unsourced are GPU energy per MAC (two entries; needs #331's measured MLPerf
+baseline and a registered MACs-per-token rule) and the quantum simulator's detection and electronics latencies (no
+measured value found; SNSPD absolute latency is not yet characterized). Reversible: data entries with notes.
+
+## D-070 · The PACE descriptor JSON follows D-067 (DAC 8, ADC 8, effective 7 bits)
+Decided by: agent, 2026-12-12 ET, at Marc's request ("Yes, update JSON"), completing D-067.
+`awen-compiler/capabilities/pace_like_128.json` takes the same precisions as `DeviceCapabilities::pace_like_128()`.
+No integrity field changes: the topology fingerprint covers backend id, core size, channels, wavelengths and physical
+design, and the calibration fingerprint is a fixed profile identifier; no stored result pins the file's hash.
+Consequence: the Python capability negotiation (`awen_py.capabilities`), which does not consider bit slicing, now
+rejects a request for 8 effective bits on this descriptor with `precision_insufficient`; the Rust negotiation, which
+allows bit slicing, is unchanged in outcome. The reference-eligibility test now requests 7 bits, and a new test checks
+the 8-bit rejection. Reversible: a new decision.
+
+## D-071 · Store measured 7-8 bit, multi-GS/s ADC points for the descriptor's ADC energy
+Decided by: agent, 2026-12-12 ET, at Marc's request to keep going on the ADC energy (D-067 left it for later).
+Data only. New `adc.gsps_low_resolution_designs` points, each checked on Crossref with its title and abstract:
+yonar2023 (8 b, 1.25 GS/s, 5 nm, 1.52 pJ), lyu2020 (7 b, 4 GS/s, 28 nm, 2.93 pJ), tao2026 (8 b, 4.8 GS/s, 28 nm,
+2.17 pJ, power including input buffer and calibration) and kull2018 (8 b, 48 and 72 GS/s, 14 nm, 2.0 and 3.3 pJ, the
+authors' figures). The PACE descriptor's ADC energy (4.0 pJ) now compares against these instead of the two
+10-bit designs. Kept separate from `adc.published_designs` on purpose: the E-036 to E-040 energy accounting reads
+that group, and adding these would lower its ADC envelope from 6.35 pJ to about 1.5 pJ without a registration. The
+descriptor value itself is Marc's choice (D-067). Not stored: designs read from their titles only (Wang & Kuo 2023,
+Kull 2013 and 2014) and a value derived from a figure of merit (Liu 2022).
+Reversible: data entries with notes.
+
+## D-072 · PACE reference descriptor ADC energy: 2.17 pJ per sample (tao2026)
+Decided by: Marc, 2026-12-12 ("2.17 pJ (Tao 2026)"), completing D-067's "energy later".
+`DeviceCapabilities::pace_like_128()` and `capabilities/pace_like_128.json` take `adc_energy_pj_per_sample` 2.17 pJ
+(was 4.0): the tao2026 8-bit, 4.8 GS/s, 28 nm ADC, 10.4 mW / 4.8 GS/s, the one stored design whose measured power
+includes its input buffer and calibration. The stored point is rounded to the same 2.17 pJ, so the inventory entry is
+`matches_assumption`. Not at the descriptor's 20 GS/s; the stored 7-8 bit designs span 1.52-3.3 pJ (D-071), and no
+TIA or driver is included. Consequence: the descriptor's cost estimates use a lower ADC energy. The energy
+accounting (E-036 to E-040) is unaffected: it reads `adc.published_designs`, not this descriptor.
+Rejected: kull2018 2.0 pJ (faster, but about 4.7 effective bits at Nyquist); keeping 4.0 pJ. Reversible: a new decision.

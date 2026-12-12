@@ -1,0 +1,551 @@
+{
+  "status": "absolute GPU energy unvalidated: counter and power telemetry disagree",
+  "cause": "not established; no guessed conversion or trial deletion",
+  "mechanical_verdict": "pass",
+  "ratio_range": [
+    0.1374702062388089,
+    1.0279195819058229
+  ],
+  "negative_incremental_trials": [
+    {
+      "condition": "gemm-64-float32",
+      "repeat": 1
+    },
+    {
+      "condition": "gemm-64-float16",
+      "repeat": 1
+    },
+    {
+      "condition": "gemm-64-bfloat16",
+      "repeat": 1
+    },
+    {
+      "condition": "forward-1",
+      "repeat": 1
+    },
+    {
+      "condition": "generate-64",
+      "repeat": 2
+    },
+    {
+      "condition": "gemm-64-float32",
+      "repeat": 2
+    }
+  ],
+  "idle_flagged_trials": 36,
+  "comparisons": [
+    {
+      "condition": "gemm-64-float32",
+      "repeat": 1,
+      "counter_average_W": 141.4222821387007,
+      "power_integral_average_W": 19.44143266591232,
+      "power_integral_over_counter_ratio": 0.1374702062388089,
+      "idle_before_counter_W": 814.7620190786704,
+      "idle_before_power_integral_W": 5.622011072739928,
+      "idle_after_counter_W": 511.9163646227445,
+      "idle_after_power_integral_W": 7.326012450707076,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.4326778059036912e-09
+      }
+    },
+    {
+      "condition": "gemm-64-float16",
+      "repeat": 1,
+      "counter_average_W": 81.27950042508112,
+      "power_integral_average_W": 19.024170300017914,
+      "power_integral_over_counter_ratio": 0.23403397624740185,
+      "idle_before_counter_W": 111.86894236334996,
+      "idle_before_power_integral_W": 5.2325601067831915,
+      "idle_after_counter_W": 175.67834682238492,
+      "idle_after_power_integral_W": 7.751246607735075,
+      "secondary_integrated_power_J_per": {
+        "MAC": 6.634505100908948e-10
+      }
+    },
+    {
+      "condition": "gemm-64-bfloat16",
+      "repeat": 1,
+      "counter_average_W": 49.38701326709459,
+      "power_integral_average_W": 19.030937594777587,
+      "power_integral_over_counter_ratio": 0.3853572698191586,
+      "idle_before_counter_W": 84.05635885184175,
+      "idle_before_power_integral_W": 5.227463731725378,
+      "idle_after_counter_W": 124.39304462253902,
+      "idle_after_power_integral_W": 7.11267130834741,
+      "secondary_integrated_power_J_per": {
+        "MAC": 7.110094704709244e-10
+      }
+    },
+    {
+      "condition": "gemm-512-float32",
+      "repeat": 1,
+      "counter_average_W": 122.45424708261639,
+      "power_integral_average_W": 109.42542199794593,
+      "power_integral_over_counter_ratio": 0.8936424242095082,
+      "idle_before_counter_W": 72.35971832850198,
+      "idle_before_power_integral_W": 4.895395470386732,
+      "idle_after_counter_W": 75.61689093021033,
+      "idle_after_power_integral_W": 10.27661319659348,
+      "secondary_integrated_power_J_per": {
+        "MAC": 2.5446566181273444e-11
+      }
+    },
+    {
+      "condition": "gemm-512-float16",
+      "repeat": 1,
+      "counter_average_W": 101.45660006048206,
+      "power_integral_average_W": 93.40690577350992,
+      "power_integral_over_counter_ratio": 0.9206523488072581,
+      "idle_before_counter_W": 104.57994702895282,
+      "idle_before_power_integral_W": 5.250737168602014,
+      "idle_after_counter_W": 60.536946197619265,
+      "idle_after_power_integral_W": 9.387255381373572,
+      "secondary_integrated_power_J_per": {
+        "MAC": 8.986855259097824e-12
+      }
+    },
+    {
+      "condition": "gemm-512-bfloat16",
+      "repeat": 1,
+      "counter_average_W": 120.17008905957994,
+      "power_integral_average_W": 111.15971960715243,
+      "power_integral_over_counter_ratio": 0.9250187971504946,
+      "idle_before_counter_W": 29.579149539971002,
+      "idle_before_power_integral_W": 5.376813722942669,
+      "idle_after_counter_W": 64.37977520419126,
+      "idle_after_power_integral_W": 10.273076980079031,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.4935621689715568e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float32",
+      "repeat": 1,
+      "counter_average_W": 121.5255108875298,
+      "power_integral_average_W": 113.62207161124292,
+      "power_integral_over_counter_ratio": 0.9349623833712782,
+      "idle_before_counter_W": 105.83404074512303,
+      "idle_before_power_integral_W": 5.1905222736823635,
+      "idle_after_counter_W": 40.21471457287152,
+      "idle_after_power_integral_W": 12.771404979181465,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.716797322270464e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float16",
+      "repeat": 1,
+      "counter_average_W": 121.31131175808189,
+      "power_integral_average_W": 114.02313382900518,
+      "power_integral_over_counter_ratio": 0.9398928404084013,
+      "idle_before_counter_W": 88.08121423001013,
+      "idle_before_power_integral_W": 5.20662168457251,
+      "idle_after_counter_W": 22.859312812240116,
+      "idle_after_power_integral_W": 10.131675362290006,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.729087248313912e-12
+      }
+    },
+    {
+      "condition": "gemm-2048-bfloat16",
+      "repeat": 1,
+      "counter_average_W": 119.05115269398135,
+      "power_integral_average_W": 113.67926622253911,
+      "power_integral_over_counter_ratio": 0.954961427830063,
+      "idle_before_counter_W": 64.3247796785284,
+      "idle_before_power_integral_W": 5.191773250072517,
+      "idle_after_counter_W": 46.12368845751343,
+      "idle_after_power_integral_W": 10.775884227480823,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.35888354633983e-12
+      }
+    },
+    {
+      "condition": "forward-1",
+      "repeat": 1,
+      "counter_average_W": 55.9732480632535,
+      "power_integral_average_W": 51.40584769617226,
+      "power_integral_over_counter_ratio": 0.918418393870662,
+      "idle_before_counter_W": 93.65679237722352,
+      "idle_before_power_integral_W": 5.578635049430302,
+      "idle_after_counter_W": 19.503693818935822,
+      "idle_after_power_integral_W": 9.928899695594126,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.05068666372119121,
+        "input_position": 0.00039598956032180633
+      }
+    },
+    {
+      "condition": "forward-32",
+      "repeat": 1,
+      "counter_average_W": 109.70643872259036,
+      "power_integral_average_W": 108.14328582003917,
+      "power_integral_over_counter_ratio": 0.9857670225830589,
+      "idle_before_counter_W": 88.60504306441648,
+      "idle_before_power_integral_W": 5.373148220170925,
+      "idle_after_counter_W": 34.07930641583049,
+      "idle_after_power_integral_W": 15.093866744931344,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.20263410302166415,
+        "input_position": 4.9471216558023475e-05
+      }
+    },
+    {
+      "condition": "generate-64",
+      "repeat": 1,
+      "counter_average_W": 54.23502926824944,
+      "power_integral_average_W": 43.38681759721906,
+      "power_integral_over_counter_ratio": 0.7999711854105771,
+      "idle_before_counter_W": 33.86004745996607,
+      "idle_before_power_integral_W": 5.425784185332485,
+      "idle_after_counter_W": 25.260339266629646,
+      "idle_after_power_integral_W": 8.519900839471894,
+      "secondary_integrated_power_J_per": {
+        "generation": 2.574427980362645,
+        "new_token": 0.040225437193166326
+      }
+    },
+    {
+      "condition": "gemm-512-float16",
+      "repeat": 2,
+      "counter_average_W": 96.23462355686391,
+      "power_integral_average_W": 92.8570485917984,
+      "power_integral_over_counter_ratio": 0.9646557595117986,
+      "idle_before_counter_W": 55.047019925153094,
+      "idle_before_power_integral_W": 5.743757424040957,
+      "idle_after_counter_W": 77.76120463343536,
+      "idle_after_power_integral_W": 13.124991098143399,
+      "secondary_integrated_power_J_per": {
+        "MAC": 8.94346092095054e-12
+      }
+    },
+    {
+      "condition": "gemm-512-bfloat16",
+      "repeat": 2,
+      "counter_average_W": 108.08332343549199,
+      "power_integral_average_W": 106.3071372973893,
+      "power_integral_over_counter_ratio": 0.9832936689673342,
+      "idle_before_counter_W": 52.14041998051034,
+      "idle_before_power_integral_W": 5.333337646006293,
+      "idle_after_counter_W": 42.22619907304192,
+      "idle_after_power_integral_W": 8.909150018721535,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.460781807228204e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float32",
+      "repeat": 2,
+      "counter_average_W": 114.86565089043417,
+      "power_integral_average_W": 114.72976705665432,
+      "power_integral_over_counter_ratio": 0.9987954027737092,
+      "idle_before_counter_W": 28.979944288505383,
+      "idle_before_power_integral_W": 5.601699863403688,
+      "idle_after_counter_W": 31.38218573752117,
+      "idle_after_power_integral_W": 12.649148788669407,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.7338685753154835e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float16",
+      "repeat": 2,
+      "counter_average_W": 112.67623570814135,
+      "power_integral_average_W": 111.96603717722273,
+      "power_integral_over_counter_ratio": 0.9936940702386615,
+      "idle_before_counter_W": 46.12243478038577,
+      "idle_before_power_integral_W": 5.556620028670727,
+      "idle_after_counter_W": 69.47284590996763,
+      "idle_after_power_integral_W": 8.888911162683163,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.71620614826661e-12
+      }
+    },
+    {
+      "condition": "gemm-2048-bfloat16",
+      "repeat": 2,
+      "counter_average_W": 113.18437051220438,
+      "power_integral_average_W": 113.1814471723961,
+      "power_integral_over_counter_ratio": 0.999970568868809,
+      "idle_before_counter_W": 24.21167813493714,
+      "idle_before_power_integral_W": 5.470248591864914,
+      "idle_after_counter_W": 60.394928676521474,
+      "idle_after_power_integral_W": 10.355242640144366,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.352531928307352e-12
+      }
+    },
+    {
+      "condition": "forward-1",
+      "repeat": 2,
+      "counter_average_W": 55.540583265140086,
+      "power_integral_average_W": 52.0136511634837,
+      "power_integral_over_counter_ratio": 0.936493972138804,
+      "idle_before_counter_W": 63.851540096362115,
+      "idle_before_power_integral_W": 5.338668448075436,
+      "idle_after_counter_W": 14.9337781537264,
+      "idle_after_power_integral_W": 10.038470563054615,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.051244402206834634,
+        "input_position": 0.0004003468922408956
+      }
+    },
+    {
+      "condition": "forward-32",
+      "repeat": 2,
+      "counter_average_W": 106.32333178762866,
+      "power_integral_average_W": 105.95145396899412,
+      "power_integral_over_counter_ratio": 0.9964991920247759,
+      "idle_before_counter_W": 31.92501131281916,
+      "idle_before_power_integral_W": 5.638218273470967,
+      "idle_after_counter_W": 41.425472715778035,
+      "idle_after_power_integral_W": 12.279141422571527,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.19935897976971886,
+        "input_position": 4.867162592034152e-05
+      }
+    },
+    {
+      "condition": "generate-64",
+      "repeat": 2,
+      "counter_average_W": 50.73173980642,
+      "power_integral_average_W": 43.44877247449941,
+      "power_integral_over_counter_ratio": 0.8563556883132375,
+      "idle_before_counter_W": 63.053897826999,
+      "idle_before_power_integral_W": 5.871665462694719,
+      "idle_after_counter_W": 69.24491956745416,
+      "idle_after_power_integral_W": 8.77983255063793,
+      "secondary_integrated_power_J_per": {
+        "generation": 2.5836022416078186,
+        "new_token": 0.040368785025122166
+      }
+    },
+    {
+      "condition": "gemm-64-float32",
+      "repeat": 2,
+      "counter_average_W": 33.550037825050644,
+      "power_integral_average_W": 26.008627072401726,
+      "power_integral_over_counter_ratio": 0.7752189759890851,
+      "idle_before_counter_W": 34.36297465116075,
+      "idle_before_power_integral_W": 5.089366977260867,
+      "idle_after_counter_W": 46.93839584874043,
+      "idle_after_power_integral_W": 8.688147608939742,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.6984427742264857e-09
+      }
+    },
+    {
+      "condition": "gemm-64-float16",
+      "repeat": 2,
+      "counter_average_W": 29.029804100489248,
+      "power_integral_average_W": 19.272384758981918,
+      "power_integral_over_counter_ratio": 0.6638455950501227,
+      "idle_before_counter_W": 15.524762788036293,
+      "idle_before_power_integral_W": 5.118828204589059,
+      "idle_after_counter_W": 32.15304793229462,
+      "idle_after_power_integral_W": 7.092774858125633,
+      "secondary_integrated_power_J_per": {
+        "MAC": 6.666753915145259e-10
+      }
+    },
+    {
+      "condition": "gemm-64-bfloat16",
+      "repeat": 2,
+      "counter_average_W": 25.886625510293083,
+      "power_integral_average_W": 19.62329274909721,
+      "power_integral_over_counter_ratio": 0.7580491681613056,
+      "idle_before_counter_W": 18.20706982192102,
+      "idle_before_power_integral_W": 4.976131387949526,
+      "idle_after_counter_W": 21.885079938766253,
+      "idle_after_power_integral_W": 7.467753027778249,
+      "secondary_integrated_power_J_per": {
+        "MAC": 7.375944812728759e-10
+      }
+    },
+    {
+      "condition": "gemm-512-float32",
+      "repeat": 2,
+      "counter_average_W": 102.7749842139977,
+      "power_integral_average_W": 103.83356489598918,
+      "power_integral_over_counter_ratio": 1.0102966453972015,
+      "idle_before_counter_W": 14.5739111862685,
+      "idle_before_power_integral_W": 4.984552677601824,
+      "idle_after_counter_W": 28.18682729973497,
+      "idle_after_power_integral_W": 8.444262341207784,
+      "secondary_integrated_power_J_per": {
+        "MAC": 2.5026663979930427e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-bfloat16",
+      "repeat": 3,
+      "counter_average_W": 109.19769884489658,
+      "power_integral_average_W": 111.75862669640995,
+      "power_integral_over_counter_ratio": 1.0234510786270568,
+      "idle_before_counter_W": 42.147677903932504,
+      "idle_before_power_integral_W": 5.163122227441877,
+      "idle_after_counter_W": 30.256203918373284,
+      "idle_after_power_integral_W": 11.26532766290385,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.305424038159281e-12
+      }
+    },
+    {
+      "condition": "forward-1",
+      "repeat": 3,
+      "counter_average_W": 55.62039060789735,
+      "power_integral_average_W": 51.574589931200144,
+      "power_integral_over_counter_ratio": 0.9272629567947447,
+      "idle_before_counter_W": 15.804670726853248,
+      "idle_before_power_integral_W": 5.568134614882981,
+      "idle_after_counter_W": 30.253193025400318,
+      "idle_after_power_integral_W": 9.268295262344559,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.05101830682244724,
+        "input_position": 0.0003985805220503691
+      }
+    },
+    {
+      "condition": "forward-32",
+      "repeat": 3,
+      "counter_average_W": 107.80347478135509,
+      "power_integral_average_W": 109.6407429205351,
+      "power_integral_over_counter_ratio": 1.0170264463331153,
+      "idle_before_counter_W": 43.1785524847022,
+      "idle_before_power_integral_W": 5.429507742892906,
+      "idle_after_counter_W": 15.323079413131726,
+      "idle_after_power_integral_W": 12.374416040281016,
+      "secondary_integrated_power_J_per": {
+        "forward": 0.2015768851039139,
+        "input_position": 4.921310671482273e-05
+      }
+    },
+    {
+      "condition": "generate-64",
+      "repeat": 3,
+      "counter_average_W": 47.93153208055159,
+      "power_integral_average_W": 43.14385068180899,
+      "power_integral_over_counter_ratio": 0.9001112391424353,
+      "idle_before_counter_W": 17.085432862332983,
+      "idle_before_power_integral_W": 5.897144852992601,
+      "idle_after_counter_W": 49.731821480683294,
+      "idle_after_power_integral_W": 8.729678339387263,
+      "secondary_integrated_power_J_per": {
+        "generation": 2.5614628460423425,
+        "new_token": 0.0400228569694116
+      }
+    },
+    {
+      "condition": "gemm-64-float32",
+      "repeat": 3,
+      "counter_average_W": 31.162991741874432,
+      "power_integral_average_W": 25.849784431334836,
+      "power_integral_over_counter_ratio": 0.8295035812070304,
+      "idle_before_counter_W": 24.61410661332715,
+      "idle_before_power_integral_W": 5.194177908345839,
+      "idle_after_counter_W": 37.02167428858554,
+      "idle_after_power_integral_W": 8.10551518424241,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.7103281464557253e-09
+      }
+    },
+    {
+      "condition": "gemm-64-float16",
+      "repeat": 3,
+      "counter_average_W": 24.039868327698077,
+      "power_integral_average_W": 19.141085503131453,
+      "power_integral_over_counter_ratio": 0.7962210294440479,
+      "idle_before_counter_W": 17.453512140399823,
+      "idle_before_power_integral_W": 5.394788557732159,
+      "idle_after_counter_W": 22.47763690904715,
+      "idle_after_power_integral_W": 7.767392783355718,
+      "secondary_integrated_power_J_per": {
+        "MAC": 6.7571425718702e-10
+      }
+    },
+    {
+      "condition": "gemm-64-bfloat16",
+      "repeat": 3,
+      "counter_average_W": 25.825163347675772,
+      "power_integral_average_W": 19.665631875361704,
+      "power_integral_over_counter_ratio": 0.7613820651307899,
+      "idle_before_counter_W": 22.84932332006846,
+      "idle_before_power_integral_W": 5.005230827204056,
+      "idle_after_counter_W": 20.32767811594206,
+      "idle_after_power_integral_W": 7.905475495669074,
+      "secondary_integrated_power_J_per": {
+        "MAC": 7.443289823420493e-10
+      }
+    },
+    {
+      "condition": "gemm-512-float32",
+      "repeat": 3,
+      "counter_average_W": 105.04175285142442,
+      "power_integral_average_W": 107.96978512921073,
+      "power_integral_over_counter_ratio": 1.0279195819058229,
+      "idle_before_counter_W": 9.482599504370048,
+      "idle_before_power_integral_W": 5.2987344298440835,
+      "idle_after_counter_W": 29.417290050814444,
+      "idle_after_power_integral_W": 9.650299417426115,
+      "secondary_integrated_power_J_per": {
+        "MAC": 2.545292345692899e-11
+      }
+    },
+    {
+      "condition": "gemm-512-float16",
+      "repeat": 3,
+      "counter_average_W": 91.44213880626178,
+      "power_integral_average_W": 93.63216865411162,
+      "power_integral_over_counter_ratio": 1.0239477653504925,
+      "idle_before_counter_W": 21.20989086878242,
+      "idle_before_power_integral_W": 5.133509015621682,
+      "idle_after_counter_W": 35.15700794793093,
+      "idle_after_power_integral_W": 9.330960748631563,
+      "secondary_integrated_power_J_per": {
+        "MAC": 8.990984347701348e-12
+      }
+    },
+    {
+      "condition": "gemm-512-bfloat16",
+      "repeat": 3,
+      "counter_average_W": 106.57291674569838,
+      "power_integral_average_W": 109.46812892572119,
+      "power_integral_over_counter_ratio": 1.0272384434652215,
+      "idle_before_counter_W": 35.48500344760136,
+      "idle_before_power_integral_W": 5.528443932651532,
+      "idle_after_counter_W": 43.27245160733116,
+      "idle_after_power_integral_W": 10.879642747804956,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.4844659684065088e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float32",
+      "repeat": 3,
+      "counter_average_W": 112.93840388775752,
+      "power_integral_average_W": 114.25532956519727,
+      "power_integral_over_counter_ratio": 1.0116232914669698,
+      "idle_before_counter_W": 32.75435083691896,
+      "idle_before_power_integral_W": 5.294731720704718,
+      "idle_after_counter_W": 25.72638474011281,
+      "idle_after_power_integral_W": 14.665701491507363,
+      "secondary_integrated_power_J_per": {
+        "MAC": 1.726434793227539e-11
+      }
+    },
+    {
+      "condition": "gemm-2048-float16",
+      "repeat": 3,
+      "counter_average_W": 107.36932327880876,
+      "power_integral_average_W": 110.05834637472203,
+      "power_integral_over_counter_ratio": 1.025037963801522,
+      "idle_before_counter_W": 26.186353553695252,
+      "idle_before_power_integral_W": 5.2957063953182475,
+      "idle_after_counter_W": 27.54687706373957,
+      "idle_after_power_integral_W": 10.83837036060308,
+      "secondary_integrated_power_J_per": {
+        "MAC": 4.6556494640982724e-12
+      }
+    }
+  ]
+}

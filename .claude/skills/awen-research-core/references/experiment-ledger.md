@@ -55,7 +55,7 @@ magnitude over the light. That gap is AWEN's central research target.
 - **D-053**: harris2014 P_pi*tau is 66.9 mW*us = 66,900 pJ, not 66.9 pJ. E-031 to E-040 used the wrong
   heater point; their heater terms carry a source-error notice.
 - **E-044 / E-045 / E-046** (D-051 / D-052 / D-054): continuous heater hold, laptop GPU telemetry, corrected
-  heater grid. Run in PR #336 (not merged when written): E-046 P1/P3 kept, P2 not kept; E-045 GPU energy
+  heater grid. Runs and evidence in PR #336: E-046 P1/P3 kept, P2 not kept; E-045 GPU energy
   flagged unvalidated (counter vs integrated power disagree).
 - **D-055 / D-056** (#337, #338): `design_choice` status for 70 defaults AWEN sets; eight measured sources
   (MZI loss 0.22 dB, GPU launch overhead, PCIe latency, TIA noise, SNSPD values, silicon dn/dT).

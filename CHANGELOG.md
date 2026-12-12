@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- Models/research: opt-in `residency_hold_v1` adds explicitly timed continuous heater
+  holding separately from transient programming. E-046 passes 1,620 corrected-source
+  scenarios: P1/P3 kept, P2 not kept; the original E-044 source-error record remains.
+  E-045 preserves 36 GPU trials / 14,625 samples; mechanical pass, but counter/power
+  disagreement leaves absolute GPU energy unvalidated. All six negative incremental
+  values and idle flags remain. CPU regression suite: 615 pass, 27 conditional skips.
+  No physics default, historical output or whole-system energy claim changes.
+
+- Compiler: the PACE reference descriptor ADC energy is 2.17 pJ per sample (was 4.0), the measured tao2026 8-bit
+  4.8 GS/s ADC, in `pace_like_128()` and its JSON (D-072, Marc).
+- Spec: measured 7-8 bit ADCs at 1.25-72 GS/s (1.5-3.3 pJ per conversion) stored as
+  `adc.gsps_low_resolution_designs`, separate from the points the energy accounting reads (D-071).
+- Compiler: `capabilities/pace_like_128.json` now states DAC 8, ADC 8 and 7 effective bits, matching
+  `pace_like_128()` (D-070, completing D-067). Python negotiation now rejects 8-bit requests on it.
+- Models: `awen_models.limits_mapping` (E-050) and its registered run: pass, P1-P4 kept. Spec: device optical power
+  limit 236.4 mW and per-sample phase noise 1.77e-6 rad stored as estimates; three defaults compared (D-069).
+  Unsourced 7 to 4.
+- Spec: the PACE descriptor DAC energy and the cost-model modulator energy now compare against the stored measured
+  DAC and ring-modulator points (D-068, correcting D-057). Unsourced 9 to 7. No value changed.
+- Compiler: the PACE reference descriptor `pace_like_128()` now has DAC 8, ADC 8 and 7 effective bits (was 10, 10, 8),
+  matching hua2025; the accuracy autotune on it selects three bit slices for F16. ADC energy unchanged (D-067, Marc).
+- Spec: silicon strip-waveguide loss, effective area, TPA and carrier lifetime (gilmolina2018), a thermo-optic
+  hysteresis bound (xue2025) and A100 kernel launch latency (siefert2023); two more defaults compared (D-065).
+  Unsourced 11 to 9. Data only.
+- Compiler/native: opt-in E-047 noise mapping, `PhotonicNoiseContract::with_noise_mapping` and
+  `awen_native.sourced_contract()` (thermal noise 706.5 electrons, crosstalk -26.73 dB at the typical corner, with an
+  assumption report). Defaults unchanged; default-contract figures are labelled optimistic in `docs/EVIDENCE.md`
+  (D-064, Marc: option B now, C later).
 - Models: `awen_models.noise_mapping_retrain` (E-049, `awen.noise-mapping-retrain.v1`) and its registered run: pass;
   retraining under the E-047 noise recovers +38.7 pp at 1000 photons/MAC and about 88% at 3000, while 94% or more
   still needs about 10,000 photons/MAC. Results in `awen-models/results/noise-mapping-retrain/`. L1; no default changed.

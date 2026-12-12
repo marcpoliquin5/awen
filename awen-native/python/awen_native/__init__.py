@@ -24,6 +24,7 @@ __all__ = [
     "default_contract",
     "effective_bits_from_sigma",
     "ideal_contract",
+    "sourced_contract",
     "photonic_gemm",
     "op_table",
     "predicted_noise",
@@ -40,6 +41,20 @@ def _contract_json(contract: Optional[Mapping[str, Any]]) -> Optional[str]:
 def default_contract() -> dict:
     """Default noise contract: an illustrative operating point, not a measured device."""
     return json.loads(_native.default_contract_json())
+
+
+def sourced_contract(corner: str = "typical", with_report: bool = False):
+    """Default contract with the E-047 noise mapping applied (D-064, opt-in).
+
+    Sets ``thermal_noise_electrons`` and ``crosstalk_db`` from the bundled assumption set's
+    ``noise_mapping`` entries at ``corner`` ("low", "typical" or "high"). The values are L0 estimates
+    built from published points of different chips (E-047), not a measured device. Results made with
+    :func:`default_contract` should be labelled as using the default contract, whose thermal noise is
+    about 7 times below the E-047 value (D-064). With ``with_report=True`` returns
+    ``(contract, report)``.
+    """
+    out = json.loads(_native.sourced_contract_json(corner))
+    return (out["contract"], out["report"]) if with_report else out["contract"]
 
 
 def ideal_contract() -> dict:

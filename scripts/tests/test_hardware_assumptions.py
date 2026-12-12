@@ -1,6 +1,7 @@
 """awen-spec/hardware_assumptions.yaml: structure, sources and the derived estimates."""
 
 from pathlib import Path
+import re
 
 import pytest
 import yaml  # required: CI pins pyyaml==6.0.3; a missing yaml must fail, not skip
@@ -27,10 +28,14 @@ def test_version_and_sources():
         assert src["type"] in {"measured", "vendor", "estimate"}, name
         if "doi" in src:
             assert src["doi"].startswith("10."), name
-        else:  # benchmark results record: must be pinned to one MLCommons commit and result ID
-            assert src["url"].startswith("https://github.com/mlcommons/inference_results_v"), name
-            assert len(src["commit"]) == 40 and all(c in "0123456789abcdef" for c in src["commit"]), name
-            assert src["commit"] in src["url"] and src["result_id"], name
+        else:
+            # MLCommons source records must resolve to a fixed repository revision.
+            match = re.fullmatch(
+                r"https://github\.com/mlcommons/inference_results_v(\d+\.\d+)/tree/([0-9a-f]{40})/.+",
+                src["url"],
+            )
+            assert match and match[2] == src["commit"], name
+            assert re.fullmatch(re.escape(match[1]) + r"-\d{4}", src["result_id"]), name
             assert src["type"] == "measured", name
 
 
@@ -108,7 +113,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 88
+    assert len(ALL_PARAMS) == 97
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -440,6 +445,46 @@ def test_d061_noise_mapping_entries_equal_the_stored_e047_result():
         assert nm[f"pace_like_{name}_noise_fraction"]["typical"] == pytest.approx(
             c[f"descriptor.{name}_noise_fraction"]["typical"], rel=1e-3)
     assert all(e["source_type"] == "estimate" and "E-047" in e["notes"] for e in nm.values())
+
+
+def test_d065_waveguide_hysteresis_and_dispatch():
+    p = DATA["parameters"]
+    w = p["waveguide"]
+    assert (w["strip_propagation_loss"]["typical"], w["strip_effective_area"]["typical"],
+            w["strip_tpa_coefficient"]["typical"], w["free_carrier_lifetime"]["typical"]) == (1.4, 0.11, 1.5, 0.8)
+    assert all(e["source"] == "gilmolina2018" for e in w.values())
+    h = p["phase_shifter"]["hysteresis_bound"]
+    assert h["high"] == pytest.approx(4e-6 * 32.10 / 5.18e-3, abs=5e-4) and h["source_type"] == "estimate"
+    g = p["host_link"]["gpu_kernel_launch_latency_a100"]
+    assert (g["low"], g["high"], g["source"]) == (1770.0, 1830.0, "siefert2023")
+    for name, doi in (("gilmolina2018", "10.1063/1.5023589"), ("xue2025", "10.1364/OE.570940"),
+                      ("siefert2023", "10.1145/3624062.3624203")):
+        assert DATA["sources"][name]["doi"] == doi and DATA["sources"][name]["type"] == "measured"
+
+
+def test_d069_limits_mapping_entries_equal_the_stored_e050_result():
+    import json
+    result = json.loads((PATH.parents[1] / "awen-models/results/limits-mapping/results.json").read_text(encoding="utf-8"))
+    assert result["verdict"] == "pass" and result["registration"] == "e050"
+    lm = DATA["parameters"]["limits_mapping"]
+    assert lm["device_optical_power_limit"]["typical"] == round(result["central"]["hal.power_handling_mw"], 1)
+    assert lm["per_sample_phase_noise"]["typical"] == pytest.approx(result["central"]["descriptor.phase_noise_radians"], rel=1e-3)
+    assert all(e["source_type"] == "estimate" and "E-050" in e["notes"] for e in lm.values())
+
+
+def test_d071_gsps_adc_points_are_separate_and_match_their_derivations():
+    adc = DATA["parameters"]["adc"]
+    g = adc["gsps_low_resolution_designs"]
+    assert g["kind"] == "points" and not {"low", "typical", "high"} & set(g)
+    by = {(pt["source"], pt["sample_rate_GSps"]): pt for pt in g["points"]}
+    assert by[("yonar2023", 1.25)]["energy_per_conversion_pJ"] == pytest.approx(1.9 / 1.25, rel=1e-3)
+    assert by[("lyu2020", 4.0)]["energy_per_conversion_pJ"] == pytest.approx(11.7 / 4.0, rel=1e-3)
+    assert by[("tao2026", 4.8)]["energy_per_conversion_pJ"] == pytest.approx(10.4 / 4.8, rel=2e-3)  # 2.17, D-072
+    assert (by[("kull2018", 48.0)]["energy_per_conversion_pJ"], by[("kull2018", 72.0)]["energy_per_conversion_pJ"]) == (2.0, 3.3)
+    for pt in g["points"]:
+        assert 7 <= pt["nominal_bits"] <= 8 and pt["sample_rate_GSps"] >= 1.0
+    # the energy accounting reads published_designs only; it keeps its two original points
+    assert {pt["source"] for pt in adc["published_designs"]["points"]} == {"ramkaj2020", "lagos2021"}
 
 
 def test_electronic_baseline_mlperf_v50_power_point():

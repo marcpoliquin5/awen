@@ -1,0 +1,8 @@
+{
+  "verdict": "pass",
+  "trials": 36,
+  "raw_windows": 109,
+  "global_counter_monotonic": true,
+  "validator_sha256": "52dab829b204ecb4029d077a215965fc7062279896777a942b97a6eca2e33d64",
+  "raw_samples": 14625
+}
