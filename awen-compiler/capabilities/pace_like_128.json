@@ -100,5 +100,5 @@
   "laser_power_mw": 500.0,
   "total_power_budget_mw": 2000.0,
   "dac_energy_pj_per_sample": 2.0,
-  "adc_energy_pj_per_sample": 4.0
+  "adc_energy_pj_per_sample": 2.17
 }

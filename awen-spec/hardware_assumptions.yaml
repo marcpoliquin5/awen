@@ -389,7 +389,7 @@ parameters:
         - {source: lyu2020, nominal_bits: 7, enob_bits: 6.33, sample_rate_GSps: 4.0, process_nm: 28,
            energy_per_conversion_pJ: 2.925, derivation: "power / sample rate = 11.7 mW / 4 GS/s; ENOB = (39.9 - 1.76) / 6.02"}
         - {source: tao2026, nominal_bits: 8, enob_bits: 7.07, sample_rate_GSps: 4.8, process_nm: 28,
-           energy_per_conversion_pJ: 2.167, derivation: "power / sample rate = 10.4 mW / 4.8 GS/s; ENOB = (44.3 - 1.76) / 6.02"}
+           energy_per_conversion_pJ: 2.17, derivation: "power / sample rate = 10.4 mW / 4.8 GS/s = 2.167, rounded to 3 significant figures; ENOB = (44.3 - 1.76) / 6.02"}
         - {source: kull2018, nominal_bits: 8, enob_bits: 4.69, sample_rate_GSps: 48.0, process_nm: 14,
            energy_per_conversion_pJ: 2.0, derivation: "authors' 2.0 pJ/conversion at 48 GS/s; ENOB = (30 - 1.76) / 6.02 at Nyquist"}
         - {source: kull2018, nominal_bits: 8, enob_bits: 4.69, sample_rate_GSps: 72.0, process_nm: 14,

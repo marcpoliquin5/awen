@@ -53,8 +53,8 @@ def test_inventory_summary():
         "design_choice": 99,
         "numeric_guard": 28,
         "definitional": 49,
-        "differs_from_assumption": 52,
-        "matches_assumption": 5,
+        "differs_from_assumption": 51,
+        "matches_assumption": 6,
     }
     assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 27
     assert sum(b["file"].startswith("awen-runtime/") for b in INVENTORY["blocks"]) == 29

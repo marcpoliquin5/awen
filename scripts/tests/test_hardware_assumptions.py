@@ -468,7 +468,7 @@ def test_d071_gsps_adc_points_are_separate_and_match_their_derivations():
     by = {(pt["source"], pt["sample_rate_GSps"]): pt for pt in g["points"]}
     assert by[("yonar2023", 1.25)]["energy_per_conversion_pJ"] == pytest.approx(1.9 / 1.25, rel=1e-3)
     assert by[("lyu2020", 4.0)]["energy_per_conversion_pJ"] == pytest.approx(11.7 / 4.0, rel=1e-3)
-    assert by[("tao2026", 4.8)]["energy_per_conversion_pJ"] == pytest.approx(10.4 / 4.8, rel=1e-3)
+    assert by[("tao2026", 4.8)]["energy_per_conversion_pJ"] == pytest.approx(10.4 / 4.8, rel=2e-3)  # 2.17, D-072
     assert (by[("kull2018", 48.0)]["energy_per_conversion_pJ"], by[("kull2018", 72.0)]["energy_per_conversion_pJ"]) == (2.0, 3.3)
     for pt in g["points"]:
         assert 7 <= pt["nominal_bits"] <= 8 and pt["sample_rate_GSps"] >= 1.0
