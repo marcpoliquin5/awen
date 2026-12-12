@@ -69,8 +69,8 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032bk-state-t130.part.002 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.011 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.010 | 65011712 | Pending — retain original | — |
-| awen-032bk-state-t130.part.001 | 65011712 | Pending — retain original | — |
-| awen-032bk-state-t130.part.004 | 65011712 | Pending — retain original | — |
+| awen-032bk-state-t130.part.001 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `8d33ee1db982654f0bf7d6f9970b23ac459efcdd6c7d8eb8908aa75745acae70`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.001 |
+| awen-032bk-state-t130.part.004 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `07d13f23d60ebb31084e0ae7888751bee81ed4c4a75f11dc551a1ec68354b4be`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.004 |
 | awen-032bk-state-t130.part.003 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.005 | 65011712 | Pending — retain original | — |
 | AWEN-PHY-032BK-Whole-Grid-Stretch-Reference-Protocol.tar.gz | 8852 | Pending — retain original | — |
@@ -82,13 +82,13 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032bi-state-t100.part.011 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.001 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.012 | 15907443 | Pending — retain original | — |
-| awen-032bi-state-t100.part.008 | 65011712 | Pending — retain original | — |
+| awen-032bi-state-t100.part.008 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `df857260bb330cade665fbd2c76be883c2dc8c244b508568c01ce25690daf4d8`; Google Drive / AWEN Scientific Archive / awen-032bi-state-t100.part.008 |
 | awen-032bi-state-t100.part.004 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.000 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.002 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.003 | 65011712 | Pending — retain original | — |
 | awen-032bi-state-t100.part.010 | 65011712 | Pending — retain original | — |
-| awen-032bi-state-t100.part.009 | 65011712 | Pending — retain original | — |
+| awen-032bi-state-t100.part.009 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `d43c2841b87564085a4dfff310b0961b21bf5821f8f1b172cfe14dd26e05b614`; Google Drive / AWEN Scientific Archive / awen-032bi-state-t100.part.009 |
 | awen-032bi-state-t100.part.006 | 65011712 | Pending — retain original | — |
 | AWEN-PHY-032BI-Dense-Complex-Fields-t73-t100.tar.gz | 35949496 | Pending — retain original | — |
 | AWEN-PHY-032BI-Dense-Complex-Fields-t14-t71.tar.gz | 52286276 | Pending — retain original | — |
@@ -105,9 +105,9 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032bf-state-t130.part.004 | 65011712 | Pending — retain original | — |
 | awen-032bf-state-t130.part.003 | 65011712 | Pending — retain original | — |
 | awen-032bf-state-t130.part.002 | 65011712 | Pending — retain original | — |
-| awen-032bf-state-t130.part.000 | 65011712 | Pending — retain original | — |
-| awen-032bf-state-t130.part.008 | 65011712 | Pending — retain original | — |
-| awen-032bf-state-t130.part.010 | 65011712 | Pending — retain original | — |
+| awen-032bf-state-t130.part.000 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `ed18c6a6cb5a07a03bf493042bb1e6df60d88563b503ad3a501ff93b2a8ce7dc`; Google Drive / AWEN Scientific Archive / awen-032bf-state-t130.part.000 |
+| awen-032bf-state-t130.part.008 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `e83b49a88cf0d2f51c8b44e8de0887fec4d16e2bc7b45ce523c00b6527bf2e59`; Google Drive / AWEN Scientific Archive / awen-032bf-state-t130.part.008 |
+| awen-032bf-state-t130.part.010 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `2e266d1663c326bdff56a82b310d11c33211c9a4fb23b16f57889176eed63615`; Google Drive / AWEN Scientific Archive / awen-032bf-state-t130.part.010 |
 | awen-032bf-state-t130.part.005 | 65011712 | Pending — retain original | — |
 | awen-032bf-state-t130.part.009 | 65011712 | Pending — retain original | — |
 | awen-032bf-state-t130.part.011 | 65011712 | Pending — retain original | — |
@@ -125,7 +125,7 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032be-state-t130.part.004 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.008 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.011 | 24635006 | Pending — retain original | — |
-| awen-032be-state-t130.part.009 | 65011712 | Pending — retain original | — |
+| awen-032be-state-t130.part.009 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `0a2cd67090aa8d117abcd5adb15528ddca098106a8a7027bc459a4a8bd89200c`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.009 |
 | awen-032be-state-t130.part.000 | 65011712 | Pending — retain original | — |
 | AWEN-PHY-032BE-Durable-t45-Checkpoint-Index.tar.gz | 4367174 | Pending — retain original | — |
 | awen-032be-state-t45.part.009 | 65011712 | Pending — retain original | — |
@@ -136,7 +136,7 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032be-state-t45.part.007 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t45.part.005 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t45.part.003 | 65011712 | Pending — retain original | — |
-| awen-032be-state-t45.part.008 | 65011712 | Pending — retain original | — |
+| awen-032be-state-t45.part.008 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `e9bc20c34772e3ed3a600dcd4bd5d27361ac2afbf201d3498e46e5245e1affe4`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.008 |
 | awen-032be-state-t45.part.006 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t45.part.000 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t45.part.004 | 65011712 | Pending — retain original | — |
@@ -179,7 +179,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `b36756a5cb29da3a1a654f73ac81f3d83bdff4e7f39185e63b8a247f2ee3508d`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-04-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-03-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `8b75fea37e6aa93984deb1eb4a6ed4c003898d2fe9d09e346df4e6f8bc802dee`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-03-fragment0.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-03-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `d215f9ae20f6bfdef8deeadf867471e5395201a48dc263db21a430d0a20a48fa`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-03-fragment1.zstpart |
-| AWEN-PHY-032Q-40grid-blank-t45-01-fragment0.zstpart | 78118912 | Pending — retain original | — |
+| AWEN-PHY-032Q-40grid-blank-t45-01-fragment0.zstpart | 78118912 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `df58652fa7856e685971b49b993bd2e2323c801711a241a7a644ab938de557cb`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-01-fragment0.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-01-fragment1.zstpart | 78118912 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `d203bc932da9be600d5b463c5d3ee2b737afec9d8538a648dd24a6b048a78428`; Google Drive / AWEN Scientific Archive / AWEN-PHY-032Q-40grid-blank-t45-01-fragment1.zstpart |
 | AWEN-PHY-032Q-40grid-blank-t45-00.zstpart | 156237824 | Pending — retain original | — |
 | AWEN-PHY-032Q-40grid-blank-t45-05.zstpart | 156237824 | Pending — retain original | — |
