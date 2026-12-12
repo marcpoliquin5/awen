@@ -297,7 +297,7 @@ impl DeviceCapabilities {
             laser_power_mw: 500.0,
             total_power_budget_mw: 2_000.0,
             dac_energy_pj_per_sample: 2.0,
-            adc_energy_pj_per_sample: 4.0,
+            adc_energy_pj_per_sample: 2.17,
         };
         capabilities.calibration_profile = Some(CalibrationProfile {
             snapshot_version: CALIBRATION_SNAPSHOT_VERSION.to_string(),
