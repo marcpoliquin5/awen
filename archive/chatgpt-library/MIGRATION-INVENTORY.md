@@ -530,17 +530,17 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-018U40E-t100.part00.sub0.bin | 62914560 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t100.part00.sub1.bin | 62914560 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t100.part00.sub2.bin | 62914560 | Pending — retain original | — |
-| AWEN-PHY-018U40E-t100.part02.bin | 188743680 | Pending — retain original | — |
+| AWEN-PHY-018U40E-t100.part02.bin | 188743680 | SHA-256 verified split backup in private Google Drive; eligible for Library removal | Original SHA-256 `a7733b5f36b8f42b0ad7725e8141ec5076640cdbadaab117d2f1222acf4dc1fa`; Google Drive / AWEN Scientific Archive; concatenate 3 parts in ascending numeric order (AWEN-PHY-018U40E-t100.part02.bin.migration-part-000 onward); ordered part SHA-256 and size: 0: ed61c87beaf4faf17597fa2cdb63d88c5c368f39ba9b27be5cb99531fb0dd4f2 (67108864 bytes); 1: 7fa44ce36b0e6f5b886f808b8eec54e3e15d8ef805dcaf7dbed42ff7dcf10055 (67108864 bytes); 2: c1d3aa5c51fa71af04989dd1c9a9a13a7c78ddf7f40908d35bf3f5713627ff07 (54525952 bytes) |
 | AWEN-PHY-018U40E-t100.aggregate.sha256 | 68 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t100.part05.bin | 6712057 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t100.parts.sha256 | 594 | Pending — retain original | — |
 | AWEN-PHY-018U40E-early-exact-t100.tar.gz | 20970 | Pending — retain original | — |
 | AWEN-PHY-018U40E-independent-scorer.tar.gz | 5145 | Pending — retain original | — |
-| AWEN-PHY-018U40E-t55.part03.bin | 188743680 | Pending — retain original | — |
-| AWEN-PHY-018U40E-t55.part01.bin | 188743680 | Pending — retain original | — |
+| AWEN-PHY-018U40E-t55.part03.bin | 188743680 | SHA-256 verified split backup in private Google Drive; eligible for Library removal | Original SHA-256 `52334b7d0e8da283156e3f4e79971c60b0810e42c7f1e3c7dc62c7c1aeb14ab0`; Google Drive / AWEN Scientific Archive; concatenate 3 parts in ascending numeric order (AWEN-PHY-018U40E-t55.part03.bin.migration-part-000 onward); ordered part SHA-256 and size: 0: d792573681a46699bc364d1646e42746d0c74cf14c8f35854b3b4abdb73ae9db (67108864 bytes); 1: 3e21775f5bd8974d3132c2f7908fab03bd133a98d0554afcf1b14273c1945283 (67108864 bytes); 2: 7bf521aadcf1f1889c2356b745eb442d37a4b97b535a9d06c51ccf5164b88a40 (54525952 bytes) |
+| AWEN-PHY-018U40E-t55.part01.bin | 188743680 | SHA-256 verified split backup in private Google Drive; eligible for Library removal | Original SHA-256 `9b329ea41a1c10dd41336b4a5eb0adf8ad42f05f7dcd58c49c365334ccdad07d`; Google Drive / AWEN Scientific Archive; concatenate 3 parts in ascending numeric order (AWEN-PHY-018U40E-t55.part01.bin.migration-part-000 onward); ordered part SHA-256 and size: 0: c0e367c200e0f3a2c333857dd711e371c4277d0952211e2323160a16c01ce448 (67108864 bytes); 1: 511d5677288ae28541a1cf209762234c8130fbebf6504bfc1080af1f1fe89559 (67108864 bytes); 2: d2ecc5f84450d393b649287b7015868cdd0014aa831c49d78a969e966999be82 (54525952 bytes) |
 | AWEN-PHY-018U40E-t55.aggregate.sha256 | 68 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t55.parts.sha256 | 588 | Pending — retain original | — |
-| AWEN-PHY-018U40E-t55.part04.bin | 188743680 | Pending — retain original | — |
+| AWEN-PHY-018U40E-t55.part04.bin | 188743680 | SHA-256 verified split backup in private Google Drive; eligible for Library removal | Original SHA-256 `4c0a2172b199dd4db2c72ffcb5bc26b1bc4d7951325412afdef02279d6e185c7`; Google Drive / AWEN Scientific Archive; concatenate 3 parts in ascending numeric order (AWEN-PHY-018U40E-t55.part04.bin.migration-part-000 onward); ordered part SHA-256 and size: 0: e5b18ce633d6554e8025ecb599a682207e7c8db2e7826224d50c40a447a6bc22 (67108864 bytes); 1: abef7cfd25f644cbdc180ab33e1dd8202580cf9ddbda82817d15f2d15e044195 (67108864 bytes); 2: 3f42aaf5d9b2931023a50ed9bf45c2292e90b7bf37c53763d1e3ea13943920d0 (54525952 bytes) |
 | AWEN-PHY-018U40E-t55.part02.bin | 188743680 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t55.part00.bin | 188743680 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t55.part05.bin | 3645833 | Pending — retain original | — |
@@ -553,7 +553,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-023D-return-loss-design-criterion.tar.gz | 26536 | Pending — retain original | — |
 | AWEN-PHY-018U40E-checkpoint-runner.tar.gz | 7413 | Pending — retain original | — |
 | AWEN-PHY-023C-passive-operator-audit.tar.gz | 626192 | Pending — retain original | — |
-| AWEN-PHY-024D-3D-t45-checkpoint.tar.gz | 209945639 | Pending — retain original | — |
+| AWEN-PHY-024D-3D-t45-checkpoint.tar.gz | 209945639 | SHA-256 verified split backup in private Google Drive; eligible for Library removal | Original SHA-256 `41331b11a5f2dfc8efd33f068cc979521bc426259f350b41df23589f09f30fdf`; Google Drive / AWEN Scientific Archive; concatenate 4 parts in ascending numeric order (AWEN-PHY-024D-3D-t45-checkpoint.tar.gz.migration-part-000 onward); ordered part SHA-256 and size: 0: 27c33c799c7ddd67c9190b1910b6ad272035b40f5d708cb9e9db0e1b71344857 (67108864 bytes); 1: a0336a960317c7f2ad7f00c68f98a164bc8ccafcbf83941fac04df6c1716248b (67108864 bytes); 2: 7b574f950b58ccb5d5882beaa09211854cf738d059a7a3011a2a0de315e1f2c7 (67108864 bytes); 3: 3a8f188137a588a37362bf2423aa11970d348ed908f9293ab871e707242d4edb (8619047 bytes) |
 | AWEN-PHY-024D-3D-checkpoint-runner.tar.gz | 5742 | Pending — retain original | — |
 | AWEN-PHY-023B-matched-reflection-controls.tar.gz | 9236 | Pending — retain original | — |
 | AWEN-PHY-024-checkpoint-DFT-precision.tar.gz | 35675 | Pending — retain original | — |
