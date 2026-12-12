@@ -6,7 +6,9 @@
 use awen_compiler::dark_current::{DarkCurrentOptions, DARK_CURRENT_VERSION};
 use awen_compiler::ir::GemmShape;
 use awen_compiler::noise::{self, PhotonicNoiseContract};
-use awen_compiler::{CompileOptions, DeviceCapabilities, TensorProgram};
+use awen_compiler::{
+    CompileOptions, Corner, DeviceCapabilities, HardwareAssumptions, TensorProgram,
+};
 use numpy::{PyArray2, PyReadonlyArray2, PyUntypedArrayMethods};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
@@ -34,6 +36,31 @@ fn default_contract_json() -> PyResult<String> {
 #[pyfunction]
 fn ideal_contract_json() -> PyResult<String> {
     serde_json::to_string(&PhotonicNoiseContract::ideal()).map_err(value_error)
+}
+
+/// The default contract with the E-047 noise mapping applied at `corner` ("low", "typical" or
+/// "high") from the bundled assumption set (D-064), as JSON with its assumption report:
+/// `{"contract": ..., "report": ...}`. The mapped values are L0 estimates from published points of
+/// different chips (E-047), not a measured device; the default contract itself is unchanged.
+#[pyfunction]
+#[pyo3(signature = (corner = "typical"))]
+fn sourced_contract_json(corner: &str) -> PyResult<String> {
+    let corner = match corner {
+        "low" => Corner::Low,
+        "typical" => Corner::Typical,
+        "high" => Corner::High,
+        other => {
+            return Err(value_error(format!(
+                "corner must be low, typical or high, got {other:?}"
+            )))
+        }
+    };
+    let assumptions = HardwareAssumptions::bundled().map_err(value_error)?;
+    let (contract, report) = PhotonicNoiseContract::default()
+        .with_noise_mapping(&assumptions, corner)
+        .map_err(value_error)?;
+    serde_json::to_string(&serde_json::json!({"contract": contract, "report": report}))
+        .map_err(value_error)
 }
 
 /// Validate a contract and return it normalized as JSON.
@@ -181,6 +208,7 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     )?;
     m.add_function(wrap_pyfunction!(default_contract_json, m)?)?;
     m.add_function(wrap_pyfunction!(ideal_contract_json, m)?)?;
+    m.add_function(wrap_pyfunction!(sourced_contract_json, m)?)?;
     m.add_function(wrap_pyfunction!(validate_contract, m)?)?;
     m.add_function(wrap_pyfunction!(predicted_noise, m)?)?;
     m.add_function(wrap_pyfunction!(effective_bits_from_sigma, m)?)?;

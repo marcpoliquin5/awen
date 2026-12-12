@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Compiler/native: opt-in E-047 noise mapping, `PhotonicNoiseContract::with_noise_mapping` and
+  `awen_native.sourced_contract()` (thermal noise 706.5 electrons, crosstalk -26.73 dB at the typical corner, with an
+  assumption report). Defaults unchanged; default-contract figures are labelled optimistic in `docs/EVIDENCE.md`
+  (D-064, Marc: option B now, C later).
 - Models: `awen_models.noise_mapping_retrain` (E-049, `awen.noise-mapping-retrain.v1`) and its registered run: pass;
   retraining under the E-047 noise recovers +38.7 pp at 1000 photons/MAC and about 88% at 3000, while 94% or more
   still needs about 10,000 photons/MAC. Results in `awen-models/results/noise-mapping-retrain/`. L1; no default changed.

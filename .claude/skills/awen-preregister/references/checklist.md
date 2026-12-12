@@ -15,5 +15,7 @@
 - [ ] `EXPERIMENTS.md` row (status registered) + dated bottom line; `DECISIONS.md` entry with rejected
       alternatives and "Reversible: a new registration."
 - [ ] No driver code for the experiment in the registration PR (only in the run PR, tested on synthetic inputs).
+- [ ] The noise contract is named: `default_contract()` (labelled optimistic, thermal noise about 7x below E-047,
+      D-064) or `sourced_contract()` / `with_noise_mapping`.
 - [ ] Decisions reserved for Marc are listed in the PR body, not made.
 - [ ] Ideas marked patent-worthy were raised with Marc before pushing (public repo = public disclosure).

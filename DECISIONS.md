@@ -660,3 +660,19 @@ See research/experiments/noise-mapping-retrain/PREREGISTRATION.md.
 Rejected: searching training points after seeing results; modeling crosstalk in the training surrogate in the same
 experiment (a code change, and E-048 found it inert); changing a default before this result.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-064 · Noise defaults after E-047 to E-049: keep the defaults, sourced values opt-in, label results
+Decided by: Marc, 2026-12-12 ("B now, C later"), on the proposal in docs/proposals/2026-12-12-noise-contract-defaults.md.
+Option B now: `PhotonicNoiseContract::default()` keeps thermal noise 100 electrons and crosstalk -35 dB, so stored
+results keep reproducing. The E-047 values become a one-call opt-in: `PhotonicNoiseContract::with_noise_mapping`
+(maps `noise_mapping.thermal_noise_electrons` and `noise_mapping.adjacent_crosstalk` at a corner, with an assumption
+report) and `awen_native.sourced_contract()`; `with_assumptions` is unchanged. New registrations state which contract
+they use, and any accuracy, photon-budget or energy figure made under the default contract is labelled as using it
+(thermal noise about 7 times below E-047; docs/EVIDENCE.md). Named `sourced_contract` rather than the proposal's
+`measured_contract` because the values are L0 estimates from published points of different chips, not a measured
+device. Option C later: a version-2 contract with sourced defaults once a measured receiver at the PACE operating
+rate is sourced (E-047 follow-up (b)), keeping version 1 for stored results. Marc's answer did not separate the HAL
+crosstalk (-20 dB) and the PACE-like descriptor fractions; they keep their defaults under the same labelling rule,
+with no opt-in API yet. Evidence: E-047, E-048, E-049.
+Rejected: A (stored results stop reproducing; promotes a mixed-source L0 estimate to a default); D (inherits the
+optimism without warning). Reversible: a new decision.
