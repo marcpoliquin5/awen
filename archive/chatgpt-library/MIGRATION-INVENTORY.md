@@ -6,7 +6,7 @@ Repository archive branch: `archive/chatgpt-library-2026-12-12`. The main branch
 Original files are eligible for removal only after the complete original byte stream is durably stored and independently hash-verified. Pending files must remain in the Library. Temporary Actions artifacts are not durable backups.
 
 - Identified: 678 files, 21659991084 bytes.
-- Verified archived copies: 82 original files, 5744215885 bytes (GitHub text and private Google Drive binary backups).
+- Verified archived copies: 83 original files, 5932959565 bytes (GitHub text and private Google Drive binary backups).
 - Removed from active Library: 82 originals (5744215885 bytes); 80 recorded as moved to trash, 2 independently reconciled as absent with verified backups. Quota recovery is not independently measured.
 - Pending: 596 original files (15915775199 bytes). Private Drive transfer works; split oversize files into 64 MiB parts and verify original and ordered part SHA-256 hashes. No unverified originals may be deleted.
 - Archive copies of the ledgers are snapshots; future writers must use the GitHub destination, not obsolete Library links.
@@ -542,7 +542,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-018U40E-t55.parts.sha256 | 588 | Pending — retain original | — |
 | AWEN-PHY-018U40E-t55.part04.bin | 188743680 | SHA-256 verified split backup in private Google Drive; original moved to Library trash | Original SHA-256 `4c0a2172b199dd4db2c72ffcb5bc26b1bc4d7951325412afdef02279d6e185c7`; Google Drive / AWEN Scientific Archive; concatenate 3 parts in ascending numeric order (AWEN-PHY-018U40E-t55.part04.bin.migration-part-000 onward); ordered part SHA-256 and size: 0: e5b18ce633d6554e8025ecb599a682207e7c8db2e7826224d50c40a447a6bc22 (67108864 bytes); 1: abef7cfd25f644cbdc180ab33e1dd8202580cf9ddbda82817d15f2d15e044195 (67108864 bytes); 2: 3f42aaf5d9b2931023a50ed9bf45c2292e90b7bf37c53763d1e3ea13943920d0 (54525952 bytes) |
 | AWEN-PHY-018U40E-t55.part02.bin | 188743680 | Pending — retain original | — |
-| AWEN-PHY-018U40E-t55.part00.bin | 188743680 | Pending — retain original | — |
+| AWEN-PHY-018U40E-t55.part00.bin | 188743680 | SHA-256 verified split backup; original retained pending removal | Original SHA-256 `0509be8ca9821cab1dcdf53061ad8836329150218a4148a554b74210c04f02f6`; AWEN Scientific Archive; concatenate AWEN-PHY-018U40E-t55.part00.bin.migration-part-000 through 002 in order; 000: 90a00c140b126048932eda36df7a077a388b9024092e5fda5ea072565fd26ee1 (67108864); 001: 2f65c08f22dadeebcde21a087e26562f549567b2ed9339254504ef17782a4c39 (67108864); 002: dbc0178affb4f521c57eeec59ecbc4a5cf3ebdd7e11257038a8cc7d36d21b1c3 (54525952); restored aggregate verified; source version 0 |
 | AWEN-PHY-018U40E-t55.part05.bin | 3645833 | Pending — retain original | — |
 | AWEN-PHY-018U40E-structured-cache.tar.gz | 638920 | Pending — retain original | — |
 | AWEN-PHY-018U40E-staged-t100-t155-runner.tar.gz | 7561 | Pending — retain original | — |
