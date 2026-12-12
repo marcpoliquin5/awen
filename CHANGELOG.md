@@ -10,6 +10,8 @@
   values and idle flags remain. CPU regression suite: 615 pass, 27 conditional skips.
   No physics default, historical output or whole-system energy claim changes.
 
+- Compiler: the PACE reference descriptor ADC energy is 2.17 pJ per sample (was 4.0), the measured tao2026 8-bit
+  4.8 GS/s ADC, in `pace_like_128()` and its JSON (D-072, Marc).
 - Spec: measured 7-8 bit ADCs at 1.25-72 GS/s (1.5-3.3 pJ per conversion) stored as
   `adc.gsps_low_resolution_designs`, separate from the points the energy accounting reads (D-071).
 - Compiler: `capabilities/pace_like_128.json` now states DAC 8, ADC 8 and 7 effective bits, matching

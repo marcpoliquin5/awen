@@ -73,11 +73,27 @@ before any corrected grid outcome. No experiment input/protocol was changed.
 3. Physical photonic validation: no heater bank, chip, phase/residency mapping,
    achieved rate, crosstalk/offset/driver/control/cooling calibration. E-046's
    hypothetical scalar-heater bank is not a fabricated SVD topology.
-4. Remaining Phase 2 noise/domain work: source-calibrated device noise, published
-   photonic reproductions and independent models; larger-model/domain evaluation
-   still needs Marc's base/data decisions. Historical energy grids beyond E-046's
-   27 selected anchors retain their original erroneous transient and need separately
-   registered corrected reruns before reuse as physical estimates.
+4. Remaining Phase 2 noise and domain work: Claude's E-047 through E-050 supply
+   reference mappings, MNIST evaluation, retraining and limits. Physical calibration
+   and independent-model validation remain open. Larger-model and domain evaluation
+   still need Marc's base and data decisions. Historical energy grids beyond E-046's
+   27 selected anchors require the corrected transient before quantitative reuse.
+
+## December 12 handoff
+
+The [phase tracker](https://github.com/marcpoliquin5/awen/issues/321) is the shared
+ownership record. Claude's merged work covers the design-choice labels, the new
+source values, E-047 through E-050, and the PACE descriptor precision and ADC
+energy changes through PR #359. There are four remaining unsourced inventory
+entries, two GPU energy assumptions and two quantum simulator timing assumptions.
+The ADC descriptor's 2.17 pJ point is measured at 4.8 GS/s and does not close
+readout-chain energy at the descriptor's 20 GS/s. Its source entry is separate
+from the historical ADC points used by E-036 through E-040.
+
+PR #336 carries the heater and laptop evidence. Duet owns the measured server
+baseline and matched-workload crossover, starting with PR #331 and its open
+source-format decision. The framework workstream owns tickets #322 through #325.
+Check the tracker, open PRs and new registrations before taking another slice.
 
 No photonic/electronic crossover, energy-saving, wall-energy, physical photonic
 performance or model-quality claim follows from these measurements.

@@ -752,3 +752,13 @@ that group, and adding these would lower its ADC envelope from 6.35 pJ to about 
 descriptor value itself is Marc's choice (D-067). Not stored: designs read from their titles only (Wang & Kuo 2023,
 Kull 2013 and 2014) and a value derived from a figure of merit (Liu 2022).
 Reversible: data entries with notes.
+
+## D-072 · PACE reference descriptor ADC energy: 2.17 pJ per sample (tao2026)
+Decided by: Marc, 2026-12-12 ("2.17 pJ (Tao 2026)"), completing D-067's "energy later".
+`DeviceCapabilities::pace_like_128()` and `capabilities/pace_like_128.json` take `adc_energy_pj_per_sample` 2.17 pJ
+(was 4.0): the tao2026 8-bit, 4.8 GS/s, 28 nm ADC, 10.4 mW / 4.8 GS/s, the one stored design whose measured power
+includes its input buffer and calibration. The stored point is rounded to the same 2.17 pJ, so the inventory entry is
+`matches_assumption`. Not at the descriptor's 20 GS/s; the stored 7-8 bit designs span 1.52-3.3 pJ (D-071), and no
+TIA or driver is included. Consequence: the descriptor's cost estimates use a lower ADC energy. The energy
+accounting (E-036 to E-040) is unaffected: it reads `adc.published_designs`, not this descriptor.
+Rejected: kull2018 2.0 pJ (faster, but about 4.7 effective bits at Nyquist); keeping 4.0 pJ. Reversible: a new decision.
