@@ -7,13 +7,14 @@ Original files are eligible for removal only after the complete original byte st
 
 - Identified: 678 files, 21659991084 bytes.
 - Verified archived copies: 5 files, 608442 bytes.
+- Removed from active Library: 5 files (608442 bytes); tool confirmed all moved to trash.
 - Pending: 673 files. Binary upload bridge unavailable; do not delete pending originals.
 - Archive copies of the ledgers are snapshots; future writers must use the GitHub destination, not obsolete Library links.
 
 | Original filename | Bytes | Status | Git blob SHA / destination |
 |---|---:|---|---|
-| pin-actions.patch | 7037 | Verified in GitHub; eligible for Library removal | `daaebc568cd3ac978706d1b4e14825fce026f119` / `archive/chatgpt-library/pin-actions.patch` |
-| AWEN Unified Program Ledger.md | 503456 | Verified in GitHub; eligible for Library removal | `86bd6eb53a8104ad075dbacff98959c3c0f820e3` / `archive/chatgpt-library/AWEN Unified Program Ledger.md` |
+| pin-actions.patch | 7037 | Verified in GitHub; original moved to Library trash | `daaebc568cd3ac978706d1b4e14825fce026f119` / `archive/chatgpt-library/pin-actions.patch` |
+| AWEN Unified Program Ledger.md | 503456 | Verified in GitHub; original moved to Library trash | `86bd6eb53a8104ad075dbacff98959c3c0f820e3` / `archive/chatgpt-library/AWEN Unified Program Ledger.md` |
 | AWEN_PHY-065_SHG_solver_replay.tar.gz | 315892 | Pending — retain original | — |
 | AWEN_PHY064_Slab_Cutoff.tar.gz | 55977 | Pending — retain original | — |
 | AWEN_PHY063_Scattering_Critical.tar.gz | 30569 | Pending — retain original | — |
@@ -23,7 +24,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN_PHY060_Intensity_Semantics.tar.gz | 3868402 | Pending — retain original | — |
 | AWEN-PHY-059-waveform-source-alignment.tar.gz | 607666 | Pending — retain original | — |
 | AWEN-PHY-058-published-convolution-replay.tar.gz | 94540 | Pending — retain original | — |
-| AWEN Research Ledger — 2026-08-21 to 2026-12-11.md | 84547 | Verified in GitHub; eligible for Library removal | `a9eb070006b1ffb717cb43d568862b1f6df1c5a9` / `archive/chatgpt-library/AWEN Research Ledger — 2026-08-21 to 2026-12-11.md` |
+| AWEN Research Ledger — 2026-08-21 to 2026-12-11.md | 84547 | Verified in GitHub; original moved to Library trash | `a9eb070006b1ffb717cb43d568862b1f6df1c5a9` / `archive/chatgpt-library/AWEN Research Ledger — 2026-08-21 to 2026-12-11.md` |
 | AWEN-PHY-057-row-streaming-heap-and-latency.tar.gz | 11973878 | Pending — retain original | — |
 | AWEN-PHY-056-logical-row-replay.tar.gz | 6952923 | Pending — retain original | — |
 | AWEN-PHY-055-repeated-input-noise.tar.gz | 1830336 | Pending — retain original | — |
@@ -50,8 +51,8 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN_PHY-035_Balanced_Readout_Statistics.zip | 143084 | Pending — retain original | — |
 | AWEN_E-040_Registered_Linux_Results.zip | 293909 | Pending — retain original | — |
 | AWEN_PHY-001S_Score_Sensitivity.zip | 533152 | Pending — retain original | — |
-| AWEN Peer-Reviewed Reproduction Docket.md | 4317 | Verified in GitHub; eligible for Library removal | `4a85e25ae93dd96b1c2b2566c0733ae0baa3f40e` / `archive/chatgpt-library/AWEN Peer-Reviewed Reproduction Docket.md` |
-| AWEN Strategic Directive and First Evidence Audit.md | 9085 | Verified in GitHub; eligible for Library removal | `e8f771b7304ca59543b60b5e4b160a6bd4584ebe` / `archive/chatgpt-library/AWEN Strategic Directive and First Evidence Audit.md` |
+| AWEN Peer-Reviewed Reproduction Docket.md | 4317 | Verified in GitHub; original moved to Library trash | `4a85e25ae93dd96b1c2b2566c0733ae0baa3f40e` / `archive/chatgpt-library/AWEN Peer-Reviewed Reproduction Docket.md` |
+| AWEN Strategic Directive and First Evidence Audit.md | 9085 | Verified in GitHub; original moved to Library trash | `e8f771b7304ca59543b60b5e4b160a6bd4584ebe` / `archive/chatgpt-library/AWEN Strategic Directive and First Evidence Audit.md` |
 | AWEN-Strategic-Audit-Replay-and-Engineering-Handoff.tar.gz | 531278 | Pending — retain original | — |
 | AWEN-PHY-032BN-Output-Boundary-DUT-Challenge-Protocol.tar.gz | 7402 | Pending — retain original | — |
 | AWEN-PHY-032BL-Reference-Pass-DUT-Instability-t160.tar.gz | 4374059 | Pending — retain original | — |
