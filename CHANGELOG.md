@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compiler: the PACE reference descriptor `pace_like_128()` now has DAC 8, ADC 8 and 7 effective bits (was 10, 10, 8),
+  matching hua2025; the accuracy autotune on it selects three bit slices for F16. ADC energy unchanged (D-067, Marc).
 - Spec: silicon strip-waveguide loss, effective area, TPA and carrier lifetime (gilmolina2018), a thermo-optic
   hysteresis bound (xue2025) and A100 kernel launch latency (siefert2023); two more defaults compared (D-065).
   Unsourced 11 to 9. Data only.

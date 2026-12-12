@@ -699,3 +699,16 @@ elmas2025 random-walk rates at the PACE clock and the descriptor's 20 GS/s, comp
 See research/experiments/limits-mapping-rules/PREREGISTRATION.md.
 Rejected: including free-carrier absorption without a stored cross section; treating the input-fiber random walk as a
 measured on-chip phase noise. Registration and run are separate PRs. Reversible: a new registration.
+
+## D-067 · PACE reference descriptor precision: DAC 8, ADC 8, effective 7 bits; ADC energy later
+Decided by: Marc, 2026-12-12 ("Bits now, energy later"), on the #138 proposal.
+`DeviceCapabilities::pace_like_128()` takes the PACE precisions: `dac_bits` 10 to 8 (hua2025 weight DAC,
+`dac.weight_dac_bits`), `adc_bits` 10 to 8 (hua2025 8-bit readout, `adc.pace_comparator_resolution`, D-060) and
+`effective_bits` 8 to 7 (floor of the measured 7.61-bit system ENOB; the field holds whole bits). Consequences: on this
+reference descriptor the cost model's estimated error rises and the accuracy autotune selects three bit slices for F16
+instead of two (the one test expectation changed). `adc_energy_pj_per_sample` stays 4.0 pJ (`differs_from_assumption`)
+until a measured 6-8 bit, multi-GS/s ADC is read in its paper and stored; #138's 6.35 pJ came from a 10-bit, 0.5 GS/s
+design. The JSON descriptor `awen-compiler/capabilities/pace_like_128.json` still states 10/10/8 and is updated in a
+follow-up with its integrity fields. #138 is closed as superseded.
+Rejected: C (fractional effective bits, a public API change); taking 6.35 pJ as an ADC floor for a lower-resolution,
+faster converter. Reversible: a new decision.
