@@ -59,7 +59,7 @@ Original files are eligible for removal only after the complete original byte st
 | AWEN-PHY-032BM-Bounded-Background-Drift-Envelope.tar.gz | 5105 | Pending — retain original | — |
 | AWEN-PHY-032BL-Late-Reference-Extension-Protocol.tar.gz | 6635 | Pending — retain original | — |
 | AWEN-PHY-032BK-Qualified-Simulated-Reference-t130.tar.gz | 13028878 | Pending — retain original | — |
-| awen-032bk-state-t130.part.007 | 65011712 | Pending — retain original | — |
+| awen-032bk-state-t130.part.007 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `538320cf6ecb0cac9f62078282def675243e65605d5b8edfdad45869973b6068`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.007 |
 | awen-032bk-state-t130.part.006 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.000 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.009 | 65011712 | Pending — retain original | — |
