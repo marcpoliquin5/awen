@@ -688,3 +688,14 @@ launch latency 1.77-1.83 us (`host_link.gpu_kernel_launch_latency_a100`). The HA
 the cost model's scheduling latency (250 ns) now compare against them. Not stored: a thermo-optic phase-noise value
 from a preprint with unstated units; SNSPD absolute latency (not yet characterized, per Allmaras et al. 2019) and
 time-tagger latency (no readable source). Reversible: data entries with notes.
+
+## D-066 · Register power-limit and per-sample phase-noise rules (E-050)
+Decided by: agent, 2026-12-12 ET (registered before any run), under Marc's request to keep going on the remaining
+defaults. R4a: the input power where silicon strip TPA loss equals linear loss (P = alpha_lin A_eff / beta, from the
+gilmolina2018 inputs, free carriers excluded, an upper bound); R4b: detector saturation times 64-way fan-out and path
+loss; the device limit is their minimum, compared with the HAL's 50 mW power defaults. R5: sigma_rw * sqrt(T) from the
+elmas2025 random-walk rates at the PACE clock and the descriptor's 20 GS/s, compared with its 1e-5 rad phase noise.
+15 L0 values; inputs read at `d633f28` (head of #352). Central values computed by hand while writing and disclosed.
+See research/experiments/limits-mapping-rules/PREREGISTRATION.md.
+Rejected: including free-carrier absorption without a stored cross section; treating the input-fiber random walk as a
+measured on-chip phase noise. Registration and run are separate PRs. Reversible: a new registration.
