@@ -208,6 +208,26 @@ sources:
     doi: 10.1145/3624062.3624203
     type: measured
     note: "checked 2026-12-12 on Crossref; full text (read by an AWEN research agent), Tables 6-7, Comm|Scope v0.12.0, 100 runs: empty zero-argument kernel launch latency 1.77 +/- 0.01 us (Perlmutter, A100) and 1.83 +/- 0.00 us (Polaris, A100); 4.13-4.84 us on V100 systems; 1.51 us on MI250X."
+  kull2018:
+    citation: "L. Kull et al., A 24-72-GS/s 8-b Time-Interleaved SAR ADC With 2.0-3.3-pJ/Conversion and >30 dB SNDR at Nyquist in 14-nm CMOS FinFET, IEEE JSSC 53(12) (2018)"
+    doi: 10.1109/JSSC.2018.2859757
+    type: measured
+    note: "checked 2026-12-12 on Crossref; title and abstract: 8-b, 64 asynchronous SAR sub-ADCs including a reference DAC and buffer; 2.0 pJ/conversion at 48 GS/s and 3.3 pJ/conversion at 72 GS/s (authors' figures); >39 dB SNDR at low input frequency, 30 dB at Nyquist; 14 nm FinFET."
+  tao2026:
+    citation: "Tao et al., An 8-bit 4.8-GS/s Four-Channel Time-Interleaved SAR ADC With Ping-Pong Comparators Using Global-Dither-Based Timing-Skew Calibration and Bit-Distribution-Based Offset Calibration, IEEE JSSC (2026)"
+    doi: 10.1109/JSSC.2026.3677867
+    type: measured
+    note: "checked 2026-12-12 on Crossref; abstract: 8-bit 4.8 GS/s, 28 nm, 44.3 dB SNDR and 58.2 dB SFDR at Nyquist, 10.4 mW (the research agent read this as including the input buffer and calibration engine), Walden FoM 16.2 fJ/conv-step."
+  lyu2020:
+    citation: "Y. Lyu, F. Tavernier, A 4-GS/s 39.9-dB SNDR 11.7-mW Hybrid Voltage-Time Two-Step ADC With Feedforward Ring Oscillator-Based TDCs, IEEE JSSC 55(7) (2020)"
+    doi: 10.1109/JSSC.2020.2987699
+    type: measured
+    note: "checked 2026-12-12 on Crossref; title and abstract: 4 GS/s, 39.9 dB SNDR at Nyquist, 11.7 mW, 28 nm; 7-bit nominal per Table I of the authors' copy (read by an AWEN research agent), whose power breakdown excludes clock generation and I/O."
+  yonar2023:
+    citation: "Yonar et al., An 8b 1.0-to-1.25 GS/s Time-Based ADC With Bipolar VTC and Sense Amplifier Latch Interpolated Gated Ring Oscillator TDC, IEEE Solid-State Circuits Letters 6, 193-196 (2023)"
+    doi: 10.1109/LSSC.2023.3293273
+    type: measured
+    note: "checked 2026-12-12 on Crossref; abstract: 8-bit, 5 nm, 1 GS/s at 0.7 V and 1.25 GS/s at 0.8 V, Walden FoM 16.6 and 20.3 fJ/conv-step; full text (ETH accepted version, read by an AWEN research agent): 1.18 mW at 1 GS/s and 1.9 mW at 1.25 GS/s, ENOB 6.16 and 6.23 from the output spectra."
 
 parameters:
   laser:
@@ -356,6 +376,25 @@ parameters:
   adc:
     pace_comparator_resolution: {low: null, typical: 8, high: null, unit: bits, source: hua2025,
       notes: "8-bit readout of PACE: the threshold-tunable comparator, adjustable with 8-bit precision, can operate as an 8-bit ADC at a lower speed (Supplementary Information Section A); in the 1 GHz loop it makes 1-bit decisions. A design resolution of one measured system, not a measured ENOB (the system ENOB is system.pace_enob, 7.61) (D-060)."}
+    # Measured 7-8 bit ADCs at 1.25-72 GS/s (D-071). Separate points, not a curve, and NOT read by the energy
+    # accounting (energy_accounting.py reads only published_designs); using them there needs a registration.
+    gsps_low_resolution_designs:
+      kind: points
+      unit: pJ
+      source: [yonar2023, lyu2020, tao2026, kull2018]
+      source_type: estimate
+      points:
+        - {source: yonar2023, nominal_bits: 8, enob_bits: 6.23, sample_rate_GSps: 1.25, process_nm: 5,
+           energy_per_conversion_pJ: 1.52, derivation: "power / sample rate = 1.9 mW / 1.25 GS/s"}
+        - {source: lyu2020, nominal_bits: 7, enob_bits: 6.33, sample_rate_GSps: 4.0, process_nm: 28,
+           energy_per_conversion_pJ: 2.925, derivation: "power / sample rate = 11.7 mW / 4 GS/s; ENOB = (39.9 - 1.76) / 6.02"}
+        - {source: tao2026, nominal_bits: 8, enob_bits: 7.07, sample_rate_GSps: 4.8, process_nm: 28,
+           energy_per_conversion_pJ: 2.167, derivation: "power / sample rate = 10.4 mW / 4.8 GS/s; ENOB = (44.3 - 1.76) / 6.02"}
+        - {source: kull2018, nominal_bits: 8, enob_bits: 4.69, sample_rate_GSps: 48.0, process_nm: 14,
+           energy_per_conversion_pJ: 2.0, derivation: "authors' 2.0 pJ/conversion at 48 GS/s; ENOB = (30 - 1.76) / 6.02 at Nyquist"}
+        - {source: kull2018, nominal_bits: 8, enob_bits: 4.69, sample_rate_GSps: 72.0, process_nm: 14,
+           energy_per_conversion_pJ: 3.3, derivation: "authors' 3.3 pJ/conversion at 72 GS/s; ENOB at Nyquist as above"}
+      notes: "standalone CMOS ADCs (no TIA or driver), what each power includes differs (see source notes); measured 7-8 bit designs at 1.25-72 GS/s span about 1.5-3.3 pJ per conversion (D-071). Not the PACE comparator readout."
     # Two published designs, NOT a curve of energy per conversion vs bits: energy also depends on
     # sample rate, process node and architecture, so do not interpolate between them.
     published_designs:

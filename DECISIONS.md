@@ -740,3 +740,15 @@ Consequence: the Python capability negotiation (`awen_py.capabilities`), which d
 rejects a request for 8 effective bits on this descriptor with `precision_insufficient`; the Rust negotiation, which
 allows bit slicing, is unchanged in outcome. The reference-eligibility test now requests 7 bits, and a new test checks
 the 8-bit rejection. Reversible: a new decision.
+
+## D-071 · Store measured 7-8 bit, multi-GS/s ADC points for the descriptor's ADC energy
+Decided by: agent, 2026-12-12 ET, at Marc's request to keep going on the ADC energy (D-067 left it for later).
+Data only. New `adc.gsps_low_resolution_designs` points, each checked on Crossref with its title and abstract:
+yonar2023 (8 b, 1.25 GS/s, 5 nm, 1.52 pJ), lyu2020 (7 b, 4 GS/s, 28 nm, 2.93 pJ), tao2026 (8 b, 4.8 GS/s, 28 nm,
+2.17 pJ, power including input buffer and calibration) and kull2018 (8 b, 48 and 72 GS/s, 14 nm, 2.0 and 3.3 pJ, the
+authors' figures). The PACE descriptor's ADC energy (4.0 pJ) now compares against these instead of the two
+10-bit designs. Kept separate from `adc.published_designs` on purpose: the E-036 to E-040 energy accounting reads
+that group, and adding these would lower its ADC envelope from 6.35 pJ to about 1.5 pJ without a registration. The
+descriptor value itself is Marc's choice (D-067). Not stored: designs read from their titles only (Wang & Kuo 2023,
+Kull 2013 and 2014) and a value derived from a figure of merit (Liu 2022).
+Reversible: data entries with notes.

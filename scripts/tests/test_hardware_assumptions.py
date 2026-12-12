@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 95
+    assert len(ALL_PARAMS) == 96
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -459,3 +459,18 @@ def test_d069_limits_mapping_entries_equal_the_stored_e050_result():
     assert lm["device_optical_power_limit"]["typical"] == round(result["central"]["hal.power_handling_mw"], 1)
     assert lm["per_sample_phase_noise"]["typical"] == pytest.approx(result["central"]["descriptor.phase_noise_radians"], rel=1e-3)
     assert all(e["source_type"] == "estimate" and "E-050" in e["notes"] for e in lm.values())
+
+
+def test_d071_gsps_adc_points_are_separate_and_match_their_derivations():
+    adc = DATA["parameters"]["adc"]
+    g = adc["gsps_low_resolution_designs"]
+    assert g["kind"] == "points" and not {"low", "typical", "high"} & set(g)
+    by = {(pt["source"], pt["sample_rate_GSps"]): pt for pt in g["points"]}
+    assert by[("yonar2023", 1.25)]["energy_per_conversion_pJ"] == pytest.approx(1.9 / 1.25, rel=1e-3)
+    assert by[("lyu2020", 4.0)]["energy_per_conversion_pJ"] == pytest.approx(11.7 / 4.0, rel=1e-3)
+    assert by[("tao2026", 4.8)]["energy_per_conversion_pJ"] == pytest.approx(10.4 / 4.8, rel=1e-3)
+    assert (by[("kull2018", 48.0)]["energy_per_conversion_pJ"], by[("kull2018", 72.0)]["energy_per_conversion_pJ"]) == (2.0, 3.3)
+    for pt in g["points"]:
+        assert 7 <= pt["nominal_bits"] <= 8 and pt["sample_rate_GSps"] >= 1.0
+    # the energy accounting reads published_designs only; it keeps its two original points
+    assert {pt["source"] for pt in adc["published_designs"]["points"]} == {"ramkaj2020", "lagos2021"}
