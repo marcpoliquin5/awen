@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Models: `awen_models.noise_mapping_retrain` (E-049, `awen.noise-mapping-retrain.v1`) and its registered run: pass;
+  retraining under the E-047 noise recovers +38.7 pp at 1000 photons/MAC and about 88% at 3000, while 94% or more
+  still needs about 10,000 photons/MAC. Results in `awen-models/results/noise-mapping-retrain/`. L1; no default changed.
 - Models: `awen_models.noise_mapping_accuracy` (E-048, `awen.noise-mapping-accuracy.v1`) and its registered run:
   pass; with the E-047 thermal-noise value MNIST accuracy at 300 photons/MAC falls 24.5 to 61.5 pp across the
   three E-041 regimes and the accuracy curve moves to roughly ten times more photons; crosstalk at -26.73 dB has
