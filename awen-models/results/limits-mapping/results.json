@@ -1,0 +1,147 @@
+{
+  "central": {
+    "descriptor.phase_noise_radians": 1.7677669529663689e-06,
+    "hal.max_sustained_power_mw": 236.39873621405536,
+    "hal.power_handling_mw": 236.39873621405536
+  },
+  "code_defaults": {
+    "descriptor.phase_noise_radians": 1e-05,
+    "hal.max_sustained_power_mw": 50.0,
+    "hal.power_handling_mw": 50.0
+  },
+  "command": "python -m awen_models.limits_mapping --registration e050 --out results/limits-mapping/results.json",
+  "environment": {
+    "commit": "18780bae8c9e93183463388c774c529ea9e0c58b",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "pyyaml": "6.0.4"
+  },
+  "evidence_level": "L0",
+  "failures": [],
+  "input_sha256": {
+    "assumptions": "782c38b38cfa858464d840a9eefe353c2615720a0337a85c9cae55afa162edf6",
+    "capability": "d60ff9a27e69e249fe73959afd26055a84622259a9bf16d5b555bf1555744d68",
+    "hal": "08e81a3e950e9ac7bb05decbe691cdc50a02cad6b1fef70fa581e6a56f3d0cb6",
+    "inventory": "b016d565d1f23713cd27e7bc85df2a9c9cf2bb14a81741512a572964f5c64a46"
+  },
+  "inventory_defaults": {
+    "descriptor.phase_noise_radians": 1e-05,
+    "hal.max_sustained_power_mw": 50.0,
+    "hal.power_handling_mw": 50.0
+  },
+  "note": "L0 closed-form estimates from published points of different chips; not one device, not measured.",
+  "predictions": {
+    "P1": {
+      "kept": true
+    },
+    "P2": {
+      "kept": true
+    },
+    "P3": {
+      "kept": true
+    },
+    "P4": {
+      "kept": true
+    }
+  },
+  "registration": "e050",
+  "rev": "d633f286c6652700156fb5d92bd98763d9cbd3b0",
+  "schema": "awen.limits-mapping-rules.v1",
+  "values": [
+    {
+      "beta_cm_per_gw": 1.4,
+      "rule": "R4a",
+      "tpa_corner": "low",
+      "value_w": 0.25328436022934503
+    },
+    {
+      "beta_cm_per_gw": 1.5,
+      "rule": "R4a",
+      "tpa_corner": "typical",
+      "value_w": 0.23639873621405535
+    },
+    {
+      "beta_cm_per_gw": 1.6,
+      "rule": "R4a",
+      "tpa_corner": "high",
+      "value_w": 0.2216238152006769
+    },
+    {
+      "loss_db": 7.5,
+      "rule": "R4b",
+      "value_w": 2.159390688730941
+    },
+    {
+      "loss_db": 10.0,
+      "rule": "R4b",
+      "value_w": 3.84
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 7.5,
+      "rule": "device_limit",
+      "tpa_corner": "low",
+      "value_w": 0.25328436022934503
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 10.0,
+      "rule": "device_limit",
+      "tpa_corner": "low",
+      "value_w": 0.25328436022934503
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 7.5,
+      "rule": "device_limit",
+      "tpa_corner": "typical",
+      "value_w": 0.23639873621405535
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 10.0,
+      "rule": "device_limit",
+      "tpa_corner": "typical",
+      "value_w": 0.23639873621405535
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 7.5,
+      "rule": "device_limit",
+      "tpa_corner": "high",
+      "value_w": 0.2216238152006769
+    },
+    {
+      "limited_by": "waveguide_tpa",
+      "loss_db": 10.0,
+      "rule": "device_limit",
+      "tpa_corner": "high",
+      "value_w": 0.2216238152006769
+    },
+    {
+      "rule": "R5",
+      "sample_period_s": 1e-09,
+      "sigma_rw_rad_per_sqrt_s": 0.15,
+      "value_rad": 4.743416490252569e-06
+    },
+    {
+      "rule": "R5",
+      "sample_period_s": 5e-11,
+      "sigma_rw_rad_per_sqrt_s": 0.15,
+      "value_rad": 1.0606601717798212e-06
+    },
+    {
+      "rule": "R5",
+      "sample_period_s": 1e-09,
+      "sigma_rw_rad_per_sqrt_s": 0.25,
+      "value_rad": 7.905694150420949e-06
+    },
+    {
+      "rule": "R5",
+      "sample_period_s": 5e-11,
+      "sigma_rw_rad_per_sqrt_s": 0.25,
+      "value_rad": 1.7677669529663689e-06
+    }
+  ],
+  "verdict": "pass"
+}

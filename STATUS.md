@@ -1,6 +1,6 @@
 # AWEN status
 
-Updated 2026-12-11 ET. Heater unit correction #334 merged after its full gate passed: 66.9 mW*us = 66.9 nJ, not pJ.
+Updated 2026-12-12 ET. Heater unit correction #334 merged after its full gate passed: 66.9 mW*us = 66.9 nJ, not pJ.
 E-046 passes all 1,620 corrected scenarios; the original dominance predicate is not kept (18/54 pairs fail).
 E-044 remains with an explicit source-error notice ([corrected heater result](awen-models/results/continuous-heater-hold-corrected/README.md)).
 E-045 completed 36 GPU trials / 14,625 samples; mechanical pass, but counter/power disagreement leaves absolute
@@ -15,11 +15,8 @@ Older merge/gate history and `0235668` / `14385b9` truth-table provenance: [hist
 
 ## Current phase
 
-**Phase 0 (audit and truth layer), session 1 under v2.** Most of the Phase 1-2
-engineering already exists from the earlier directive (see the truth table), but
-several earlier agent decisions now need Marc's ratification
-([DECISIONS.md](DECISIONS.md), D-007 to D-012), so Phase 0 is not done until they
-are settled. `awen-spec/hardware_assumptions.yaml` v0 is merged (#126, #130). Since #134/#135 `awen-compiler`
+**Phase 2 (framework plug-ins and AWEN-Photon validation).** Follow the [phase tracker](https://github.com/marcpoliquin5/awen/issues/321).
+Phase 0 ratification remains open ([DECISIONS.md](DECISIONS.md), D-007 to D-012). `awen-spec/hardware_assumptions.yaml` v0 is merged (#126, #130). Since #134/#135 `awen-compiler`
 loads it and can apply it opt-in to the noise model and cost estimates (defaults unchanged); the device literals still
 hard-coded in `awen-compiler`, `awen-runtime`, awen-mlir and `awen-models` are listed in `awen-spec/hardcoded_device_defaults.yaml`.
 
@@ -58,7 +55,7 @@ command shown.
 | Studio (local web app) | `awen-studio` | L1 (wraps simulators) | 13 passed + 1 skipped, measured @ 0235668: `cd awen-studio && pytest -q` |
 | Benchmark harness with sealed evidence records | `awen-models/awen_models/bench.py` | measured (CPU) / L1 | `benchmarks/results/` |
 | Hardware assumptions file | `awen-spec/hardware_assumptions.yaml` | L0 (spec data) | v0 merged #126 (`840f5c5`); section 9 follow-up merged #130 (`132d4d9`); loader `awen_compiler::assumptions` merged #134 (`243acef`); opt-in `with_assumptions` for the noise contract and cost inputs, with before/after outputs in `awen-compiler/results/assumptions-wiring/`, merged #135 (`950a859`); phase-shifter insertion loss (harris2014, per heater, not an MZI or path loss) merged #286 (`2af62e1`); Ge photodetector bandwidth and dark current (chen2016; opt-in typical corner applies 67 GHz) merged #288 (`e8488c9`); per-MZI extinction ratio (demarinis2021; not mapped, not a crosstalk) merged #290 (`43fee8a`); laser RIN upper bound (vaskasi2022, high corner only, equals the built-in value) and linewidth points merged #292 (`f8385da`); photodetector quantum efficiency (estimate from the chen2016 responsivity, not mapped) merged #295 (`80d1210`) |
-| Inventory of hard-coded device defaults, checked in CI | `awen-spec/hardcoded_device_defaults.yaml`, `scripts/hardcoded_defaults.py` | L0 (spec data) | 236 entries (compiler 145 in 36 functions, runtime 66 in 28 functions, awen-mlir 2, awen-models 8, awen-systems 5, awen-qphotonic 3, awen-lab 3, awen-studio 1, awen-ecosystem 3; 149 unsourced, 27 numeric guards, 48 definitional, 10 differ from the assumption set, 2 match, as of `80d1210`); scanned forms and the not-covered list are in [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 2); `python scripts/hardcoded_defaults.py --check` |
+| Inventory of hard-coded device defaults, checked in CI | `awen-spec/hardcoded_device_defaults.yaml`, `scripts/hardcoded_defaults.py` | L0 (spec data) | 236 entries (compiler 145 in 36 functions, runtime 66 in 28 functions, awen-mlir 2, awen-models 8, awen-systems 5, awen-qphotonic 3, awen-lab 3, awen-studio 1, awen-ecosystem 3; 149 unsourced, 27 numeric guards, 48 definitional, 10 differ from the assumption set, 2 match, as of `80d1210`; since D-055 to D-069: 237 entries, 4 unsourced, 99 design choices, 52 differ, 5 match); scanned forms and the not-covered list are in [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 2); `python scripts/hardcoded_defaults.py --check` |
 
 Count commands (run at `0235668`):
 
@@ -112,8 +109,8 @@ C2: sed -n '/fn all_kernel_kinds/,/^}/p' awen-compiler/src/awenblas/kernels.rs |
 - Release artifacts have no cryptographic signatures, only `SHA256SUMS`.
 - Device energies and noise defaults are still hard-coded: 236 inventoried entries across the Rust crates, awen-mlir and
   the Python packages (counts in the truth table), all listed in `awen-spec/hardcoded_device_defaults.yaml`. The compiler
-  can read `hardware_assumptions.yaml` opt-in (#135), but the defaults themselves are unchanged. 133 of the 211 compiler
-  and runtime entries have no checked value in the assumption set yet, so wiring them needs sourced values first, never
+  can read `hardware_assumptions.yaml` opt-in (#135), but the defaults themselves are unchanged. 4 of the 212 compiler
+  and runtime entries have no checked value in the assumption set yet (81 are design choices, D-055/D-057), so wiring them needs sourced values first, never
   guesses. Per-package detail: [docs/history/status-2026-11-09.md](docs/history/status-2026-11-09.md) (section 5).
 
 ## In progress (draft, not merged)
@@ -139,9 +136,8 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
    base/data decisions. Passing software checks does not settle physical performance or model quality.
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
-   - values for the unsourced default-contract terms: total path loss, phase sigma, thermal noise, crosstalk, ADC bits;
-   - a measured electronic baseline (MLPerf Inference: Power, not TDP / peak FLOPS) to unlock the crossover
-     registration that E-040 deferred;
+   - Claude sourced or mapped the default-contract noise terms in E-047 through E-050. The opt-in contract keeps the default noise profile available; device calibration remains open.
+   - Duet owns the measured electronic baseline ([#331](https://github.com/marcpoliquin5/awen/pull/331)) and the matched-workload crossover registration that E-040 deferred;
    - continuous holding is now opt-in via E-046; physical residency/rate calibration and trustworthy GPU/system instrumentation remain open.
 3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-049; the PACE descriptor draft #138; landing
    the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and

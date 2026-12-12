@@ -10,6 +10,54 @@
   values and idle flags remain. CPU regression suite: 615 pass, 27 conditional skips.
   No physics default, historical output or whole-system energy claim changes.
 
+- Spec: measured 7-8 bit ADCs at 1.25-72 GS/s (1.5-3.3 pJ per conversion) stored as
+  `adc.gsps_low_resolution_designs`, separate from the points the energy accounting reads (D-071).
+- Compiler: `capabilities/pace_like_128.json` now states DAC 8, ADC 8 and 7 effective bits, matching
+  `pace_like_128()` (D-070, completing D-067). Python negotiation now rejects 8-bit requests on it.
+- Models: `awen_models.limits_mapping` (E-050) and its registered run: pass, P1-P4 kept. Spec: device optical power
+  limit 236.4 mW and per-sample phase noise 1.77e-6 rad stored as estimates; three defaults compared (D-069).
+  Unsourced 7 to 4.
+- Spec: the PACE descriptor DAC energy and the cost-model modulator energy now compare against the stored measured
+  DAC and ring-modulator points (D-068, correcting D-057). Unsourced 9 to 7. No value changed.
+- Compiler: the PACE reference descriptor `pace_like_128()` now has DAC 8, ADC 8 and 7 effective bits (was 10, 10, 8),
+  matching hua2025; the accuracy autotune on it selects three bit slices for F16. ADC energy unchanged (D-067, Marc).
+- Spec: silicon strip-waveguide loss, effective area, TPA and carrier lifetime (gilmolina2018), a thermo-optic
+  hysteresis bound (xue2025) and A100 kernel launch latency (siefert2023); two more defaults compared (D-065).
+  Unsourced 11 to 9. Data only.
+- Compiler/native: opt-in E-047 noise mapping, `PhotonicNoiseContract::with_noise_mapping` and
+  `awen_native.sourced_contract()` (thermal noise 706.5 electrons, crosstalk -26.73 dB at the typical corner, with an
+  assumption report). Defaults unchanged; default-contract figures are labelled optimistic in `docs/EVIDENCE.md`
+  (D-064, Marc: option B now, C later).
+- Models: `awen_models.noise_mapping_retrain` (E-049, `awen.noise-mapping-retrain.v1`) and its registered run: pass;
+  retraining under the E-047 noise recovers +38.7 pp at 1000 photons/MAC and about 88% at 3000, while 94% or more
+  still needs about 10,000 photons/MAC. Results in `awen-models/results/noise-mapping-retrain/`. L1; no default changed.
+- Models: `awen_models.noise_mapping_accuracy` (E-048, `awen.noise-mapping-accuracy.v1`) and its registered run:
+  pass; with the E-047 thermal-noise value MNIST accuracy at 300 photons/MAC falls 24.5 to 61.5 pp across the
+  three E-041 regimes and the accuracy curve moves to roughly ten times more photons; crosstalk at -26.73 dB has
+  no measurable effect. Results in `awen-models/results/noise-mapping-accuracy/`. L1; no default changed.
+- Models: `awen_models.noise_mapping` (E-047, `awen.noise-mapping-rules.v1`) and its registered run: pass, P1-P4
+  kept, results in `awen-models/results/noise-mapping/`. Spec: the E-047 central values stored as
+  `noise_mapping.*` estimates; six noise defaults now compare against them (D-061). Unsourced 17 to 11.
+- Spec: PACE 8-bit readout resolution (hua2025 SI), Ge detector saturation 6 mW (byrd2017) and silicon TPA
+  0.8 cm/GW (dinu2003); the noise contract's 8-bit ADC now matches a stored value (D-060). Unsourced 19 to 17.
+- Spec: PACE measured loop latency (5 ns, 1-26 ns configurable) and a 120 mW total laser bound (hua2025),
+  silicon ring Q about 6000 and a 32.2 GHz linewidth estimate (huang2020); four more defaults compared
+  (D-058). Unsourced 23 to 19. Data only.
+- Spec: 49 more device defaults resolved (D-057): 29 relabeled `design_choice` and one `definitional` with the
+  kind stated; new sourced or estimated entries for phase spread after calibration, heater crosstalk and
+  end-to-end loss (bandyopadhyay2024), 45 nm digital energies (horowitz2014, estimates), OpenMP launch
+  overhead (wang2021omp), telecom quantum memories (saglamyurek2015, jiang2023), TIA energy per bit, laser
+  coherence time and thermo-optic phase per kelvin (AWEN estimates). Unsourced 72 to 23. Data only.
+- Spec: eight measured sources in `awen-spec/hardware_assumptions.yaml` (D-056): per-MZI insertion loss
+  (bandyopadhyay2024), GPU launch overhead and PCIe small-read latency (zhang2020, neugebauer2018), TIA input
+  noise and power (takahashi2023, new `receiver` group), SNSPD efficiency, dark count, jitter and maximum
+  count rate (reddy2020, marsili2013, craiciu2023, new `single_photon_detector` group) and silicon dn/dT
+  (frey2006). Seven inventory entries now compare against them. Data only; no mapping or result changed.
+- Spec: status `design_choice` in `awen-spec/hardcoded_device_defaults.yaml` for 70 defaults that AWEN sets
+  rather than measures (tile sizes, operating point and band, budgets and thresholds, policy bounds, dataset
+  parameter, heuristics, pre-measurement initial values, fallbacks, the synthetic calibration fixture), checked by
+  `scripts/hardcoded_defaults.py` (no assumption allowed; notes name the kind). D-055. 79 device values stay
+  `unsourced`. No code value or result changed.
 - Data correction: Harris2014 Table I reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ.
   Correct the published pi-reconfiguration estimate to 66,900 pJ with dimensional
   regression coverage. Historical E-031 to E-040 files and E-044 legacy comparisons

@@ -20,7 +20,8 @@ packages outside tests):
   ``tile_k: int = Field(64, ...)``), and
 * every listed entry must still exist in the code (no stale entries), and
 * each entry's status must agree with hardware_assumptions.yaml (``unsourced`` only when
-  the assumption set has no value for it).
+  the assumption set has no value for it; ``design_choice`` names no assumption at all and its
+  notes start with ``design choice (<kind>):``).
 
 Usage: python scripts/hardcoded_defaults.py [--check]   (prints the inventory table)
 """
@@ -66,7 +67,7 @@ CPP_SUFFIXES = (".cpp", ".h", ".hpp")
 # softmax/sampling temperature in the Python model code (generate, distillation), not a device value;
 # a device temperature carries a unit suffix (for example `temperature_k`) and is still matched.
 PY_EXTRA_FIELD = re.compile(r"(wavelength|(^|_)tile_)")
-STATUSES = {"unsourced", "matches_assumption", "differs_from_assumption", "definitional", "numeric_guard"}
+STATUSES = {"unsourced", "matches_assumption", "differs_from_assumption", "definitional", "numeric_guard", "design_choice"}
 
 
 def parse_number(raw: str) -> float:
@@ -276,6 +277,11 @@ def check(root: Path = ROOT) -> list[str]:
         except KeyError:
             problems.append(f"{key}: assumption {target!r} is not a parameter in {ASSUMPTIONS.name}")
             continue
+        if entry.get("status") == "design_choice":
+            if target:
+                problems.append(f"{key}: design_choice names assumption {target!r}; a device value is not a design choice")
+            if not str(entry.get("notes") or "").startswith("design choice ("):
+                problems.append(f"{key}: design_choice notes must start with 'design choice (<kind>):'")
         if entry.get("status") in {"unsourced", "definitional"} and values:
             problems.append(f"{key}: marked {entry['status']} but {target} has values {values}")
         if entry.get("status") in {"matches_assumption", "differs_from_assumption"}:

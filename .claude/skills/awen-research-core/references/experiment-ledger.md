@@ -31,7 +31,7 @@ Full rows: `EXPERIMENTS.md` on main.
 | E-027 | modulator from timurdogan2014 (0.91 / 3.65 fJ) | per basis |
 | E-028/029 | host bytes; memory bytes (streamed vs resident) | counts |
 | E-030 | HBM2 3.97 pJ/bit (oconnor2017) | streamed 97.6 nJ-3.25 uJ/token |
-| E-031 | weight hold harris2014 P_pi*tau 66.9 pJ | 47 nJ-6.0 uJ/token |
+| E-031 | weight hold harris2014 P_pi*tau, recorded as 66.9 pJ (a 1000x unit error; 66,900 pJ after D-053, #334) | 47 nJ-6.0 uJ/token, source-error notice; corrected grid is E-046 |
 | E-032 | laser diamantopoulos2021 0.17/0.34 pJ/bit | 0.19-0.37 nJ/token |
 | E-033 | thermal zortman2012 180 fJ/bit | 0.196 nJ/token |
 | E-034 | control sun2016 148 fJ/bit | 0.161 nJ/token |
@@ -42,12 +42,23 @@ Full rows: `EXPERIMENTS.md` on main.
 Takeaway: at tiny-model scale, converters, weight hold, memory and host transfer dominate by 3-6 orders of
 magnitude over the light. That gap is AWEN's central research target.
 
-## Registered, not run
+## Run since 2026-12-10 (stored results on main unless noted)
 
-- **E-040** (D-046, PR #310, 2026-12-09): energy per lowered MAC vs width d 64-8192, tile_k {16,64,128,256,1024},
-  P {1,128,2048}, ADC rule {host_partial_sums, hypothetical single_readout}; 240 points; prediction P1: d=8192
-  within 10% of its width asymptote. Engine `awen_models.width_scaling` not written. No electronic baseline
-  (a later registration should use MLPerf Inference: Power).
+- **E-040** (D-046; engine #313, run in Docker on Linux, CPU): pass, all 240 points and 12 compiler captures; P1 kept
+  (d=8192 within 10% of the width asymptote in all 60 cases, max ratio 1.0700); repeat byte-identical.
+  `awen-models/results/energy-per-mac-width/`. No electronic baseline yet (MLPerf Inference: Power in draft #331).
+- **E-041** (D-047): three-seed MNIST noise-training replication: P1 kept, +46.17 pp primary gain
+  (paired t 95% CI [40.41, 51.92] pp). L1 under the illustrative contract, not hardware transfer.
+- **E-042 / E-043** (D-048 / D-049): three-seed GPU replications of E-003 / E-008: gated +0.09145 nats/char
+  (CI [0.07102, 0.11189]); recursive +0.10505 (CI [0.09800, 0.11210]) at 3.699x the baseline MACs. Closes the
+  third-seed gap for E-003/E-005/E-008.
+- **D-053**: harris2014 P_pi*tau is 66.9 mW*us = 66,900 pJ, not 66.9 pJ. E-031 to E-040 used the wrong
+  heater point; their heater terms carry a source-error notice.
+- **E-044 / E-045 / E-046** (D-051 / D-052 / D-054): continuous heater hold, laptop GPU telemetry, corrected
+  heater grid. Run in PR #336 (not merged when written): E-046 P1/P3 kept, P2 not kept; E-045 GPU energy
+  flagged unvalidated (counter vs integrated power disagree).
+- **D-055 / D-056** (#337, #338): `design_choice` status for 70 defaults AWEN sets; eight measured sources
+  (MZI loss 0.22 dB, GPU launch overhead, PCIe latency, TIA noise, SNSPD values, silicon dn/dT).
 
 ## Multiplexing / fractal track (drafts, not on main)
 

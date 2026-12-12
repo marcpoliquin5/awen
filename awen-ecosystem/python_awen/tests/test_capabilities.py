@@ -29,9 +29,15 @@ class CapabilityContractTests(unittest.TestCase):
         )
 
     def test_reference_profile_is_eligible(self):
-        negotiation = self.snapshot().negotiate_gemm((256, 256, 256), "f16", 8)
+        # D-067: the PACE reference descriptor has 7 effective bits (floor of the measured 7.61)
+        negotiation = self.snapshot().negotiate_gemm((256, 256, 256), "f16", 7)
         self.assertTrue(negotiation.eligible)
         self.assertEqual(negotiation.diagnostics, ())
+
+    def test_reference_profile_rejects_more_precision_than_it_has(self):
+        negotiation = self.snapshot().negotiate_gemm((256, 256, 256), "f16", 8)
+        self.assertFalse(negotiation.eligible)
+        self.assertIn("precision_insufficient", [d.code for d in negotiation.diagnostics])
 
     def test_version_skew_is_rejected(self):
         value = load("pace_like_128.json")
