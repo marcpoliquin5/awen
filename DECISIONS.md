@@ -647,3 +647,16 @@ See research/experiments/noise-mapping-accuracy/PREREGISTRATION.md.
 Rejected: retraining under the new contract in the same experiment (a different question); changing a default
 before its accuracy effect is known; using the PACE-like descriptor fractions, which this harness does not read.
 Registration and run are separate PRs. Reversible: a new registration.
+
+## D-063 · Register noise-aware retraining under the E-047 contract (E-049)
+Decided by: agent, 2026-12-12 ET (registered before any run), at Marc's request ("Yes, register it").
+Follow-up (a) of E-047 and E-048. Train three new regimes noise-aware under C3 (thermal 706.5 electrons,
+crosstalk -26.73 dB) at 300, 1000 and 3000 photons/MAC, retrain the three E-041 regimes as anchors, and evaluate
+all 18 networks under C0 and C3 at the eight E-041 photon points (288 noisy plus 18 ideal accuracies, seeds 1-3).
+Primary contrast: under C3 at 1000 photons/MAC, e047-aware-1000 minus noise-aware-1000. Anchor: the E-041-protocol
+regimes reproduce the stored E-048 accuracies within 0.001. Predictions P1 to P4 are forecasts; only the
+training-noise algebra was done while writing. No default changes. Inputs read at `440869d`.
+See research/experiments/noise-mapping-retrain/PREREGISTRATION.md.
+Rejected: searching training points after seeing results; modeling crosstalk in the training surrogate in the same
+experiment (a code change, and E-048 found it inert); changing a default before this result.
+Registration and run are separate PRs. Reversible: a new registration.
