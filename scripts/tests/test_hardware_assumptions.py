@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 93
+    assert len(ALL_PARAMS) == 95
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -449,3 +449,13 @@ def test_d065_waveguide_hysteresis_and_dispatch():
     for name, doi in (("gilmolina2018", "10.1063/1.5023589"), ("xue2025", "10.1364/OE.570940"),
                       ("siefert2023", "10.1145/3624062.3624203")):
         assert DATA["sources"][name]["doi"] == doi and DATA["sources"][name]["type"] == "measured"
+
+
+def test_d069_limits_mapping_entries_equal_the_stored_e050_result():
+    import json
+    result = json.loads((PATH.parents[1] / "awen-models/results/limits-mapping/results.json").read_text(encoding="utf-8"))
+    assert result["verdict"] == "pass" and result["registration"] == "e050"
+    lm = DATA["parameters"]["limits_mapping"]
+    assert lm["device_optical_power_limit"]["typical"] == round(result["central"]["hal.power_handling_mw"], 1)
+    assert lm["per_sample_phase_noise"]["typical"] == pytest.approx(result["central"]["descriptor.phase_noise_radians"], rel=1e-3)
+    assert all(e["source_type"] == "estimate" and "E-050" in e["notes"] for e in lm.values())

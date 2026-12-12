@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Models: `awen_models.limits_mapping` (E-050) and its registered run: pass, P1-P4 kept. Spec: device optical power
+  limit 236.4 mW and per-sample phase noise 1.77e-6 rad stored as estimates; three defaults compared (D-069).
+  Unsourced 7 to 4.
 - Spec: the PACE descriptor DAC energy and the cost-model modulator energy now compare against the stored measured
   DAC and ring-modulator points (D-068, correcting D-057). Unsourced 9 to 7. No value changed.
 - Compiler: the PACE reference descriptor `pace_like_128()` now has DAC 8, ADC 8 and 7 effective bits (was 10, 10, 8),

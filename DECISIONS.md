@@ -721,3 +721,12 @@ are separate points, not a curve), but the measured points are stored: DAC 5.2, 
 descriptor's DAC energy (2.0 pJ) and the cost model's modulator energy (1.0 pJ) now compare against those points
 (`differs_from_assumption`), as the host-transfer energy already does. No value or mapping changes.
 Reversible: inventory edits with notes.
+
+## D-069 · Store the E-050 limits and compare three defaults (7 unsourced to 4)
+Decided by: agent, 2026-12-12 ET, after the registered E-050 run (pass, P1 to P4 kept, byte-identical on repeat).
+Stored as `limits_mapping.*` L0 estimates: device optical power limit 236.4 mW (221.6-253.3), waveguide-limited
+(detector saturation allows 2.2-3.8 W), and per-sample phase noise 1.77e-6 rad (1.06e-6 to 7.91e-6). The HAL power
+handling and maximum sustained power (50 mW) and the PACE descriptor's phase noise (1e-5 rad) now compare against them.
+No code default changes. The four still unsourced are GPU energy per MAC (two entries; needs #331's measured MLPerf
+baseline and a registered MACs-per-token rule) and the quantum simulator's detection and electronics latencies (no
+measured value found; SNSPD absolute latency is not yet characterized). Reversible: data entries with notes.
