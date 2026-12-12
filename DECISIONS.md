@@ -676,3 +676,15 @@ crosstalk (-20 dB) and the PACE-like descriptor fractions; they keep their defau
 with no opt-in API yet. Evidence: E-047, E-048, E-049.
 Rejected: A (stored results stop reproducing; promotes a mixed-source L0 estimate to a default); D (inherits the
 optimism without warning). Reversible: a new decision.
+
+## D-065 · Waveguide nonlinearity inputs, a hysteresis bound and A100 dispatch latency (11 unsourced to 9)
+Decided by: agent, 2026-12-12 ET, under Marc's request to keep going on the remaining defaults.
+Data only. gilmolina2018 (full text, checked): a 450 x 220 nm SOI strip at 1550 nm with 1.4 dB/cm loss, A_eff about
+0.11 um2 (computed by the authors), measured TPA (1.5 +/- 0.1) cm/GW and an 800 ps carrier lifetime (from Aldaya
+et al. 2017), stored as `waveguide.*` inputs for a registered power-limit rule. xue2025: thermo-optic index
+stability |delta n_eff| < 4e-6 after a long hold, converted with the paper's own ratio to an upper bound of 0.025 rad
+(`phase_shifter.hysteresis_bound`, an AWEN estimate; a hold, not an up/down sweep). siefert2023: A100 empty-kernel
+launch latency 1.77-1.83 us (`host_link.gpu_kernel_launch_latency_a100`). The HAL hysteresis default (0.01 rad) and
+the cost model's scheduling latency (250 ns) now compare against them. Not stored: a thermo-optic phase-noise value
+from a preprint with unstated units; SNSPD absolute latency (not yet characterized, per Allmaras et al. 2019) and
+time-tagger latency (no readable source). Reversible: data entries with notes.

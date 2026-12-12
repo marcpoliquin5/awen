@@ -102,7 +102,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 87
+    assert len(ALL_PARAMS) == 93
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -434,3 +434,18 @@ def test_d061_noise_mapping_entries_equal_the_stored_e047_result():
         assert nm[f"pace_like_{name}_noise_fraction"]["typical"] == pytest.approx(
             c[f"descriptor.{name}_noise_fraction"]["typical"], rel=1e-3)
     assert all(e["source_type"] == "estimate" and "E-047" in e["notes"] for e in nm.values())
+
+
+def test_d065_waveguide_hysteresis_and_dispatch():
+    p = DATA["parameters"]
+    w = p["waveguide"]
+    assert (w["strip_propagation_loss"]["typical"], w["strip_effective_area"]["typical"],
+            w["strip_tpa_coefficient"]["typical"], w["free_carrier_lifetime"]["typical"]) == (1.4, 0.11, 1.5, 0.8)
+    assert all(e["source"] == "gilmolina2018" for e in w.values())
+    h = p["phase_shifter"]["hysteresis_bound"]
+    assert h["high"] == pytest.approx(4e-6 * 32.10 / 5.18e-3, abs=5e-4) and h["source_type"] == "estimate"
+    g = p["host_link"]["gpu_kernel_launch_latency_a100"]
+    assert (g["low"], g["high"], g["source"]) == (1770.0, 1830.0, "siefert2023")
+    for name, doi in (("gilmolina2018", "10.1063/1.5023589"), ("xue2025", "10.1364/OE.570940"),
+                      ("siefert2023", "10.1145/3624062.3624203")):
+        assert DATA["sources"][name]["doi"] == doi and DATA["sources"][name]["type"] == "measured"
