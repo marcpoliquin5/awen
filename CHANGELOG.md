@@ -2,6 +2,41 @@
 
 ## Unreleased
 
+- Models: `awen_models.noise_mapping_retrain` (E-049, `awen.noise-mapping-retrain.v1`) and its registered run: pass;
+  retraining under the E-047 noise recovers +38.7 pp at 1000 photons/MAC and about 88% at 3000, while 94% or more
+  still needs about 10,000 photons/MAC. Results in `awen-models/results/noise-mapping-retrain/`. L1; no default changed.
+- Models: `awen_models.noise_mapping_accuracy` (E-048, `awen.noise-mapping-accuracy.v1`) and its registered run:
+  pass; with the E-047 thermal-noise value MNIST accuracy at 300 photons/MAC falls 24.5 to 61.5 pp across the
+  three E-041 regimes and the accuracy curve moves to roughly ten times more photons; crosstalk at -26.73 dB has
+  no measurable effect. Results in `awen-models/results/noise-mapping-accuracy/`. L1; no default changed.
+- Models: `awen_models.noise_mapping` (E-047, `awen.noise-mapping-rules.v1`) and its registered run: pass, P1-P4
+  kept, results in `awen-models/results/noise-mapping/`. Spec: the E-047 central values stored as
+  `noise_mapping.*` estimates; six noise defaults now compare against them (D-061). Unsourced 17 to 11.
+- Spec: PACE 8-bit readout resolution (hua2025 SI), Ge detector saturation 6 mW (byrd2017) and silicon TPA
+  0.8 cm/GW (dinu2003); the noise contract's 8-bit ADC now matches a stored value (D-060). Unsourced 19 to 17.
+- Spec: PACE measured loop latency (5 ns, 1-26 ns configurable) and a 120 mW total laser bound (hua2025),
+  silicon ring Q about 6000 and a 32.2 GHz linewidth estimate (huang2020); four more defaults compared
+  (D-058). Unsourced 23 to 19. Data only.
+- Spec: 49 more device defaults resolved (D-057): 29 relabeled `design_choice` and one `definitional` with the
+  kind stated; new sourced or estimated entries for phase spread after calibration, heater crosstalk and
+  end-to-end loss (bandyopadhyay2024), 45 nm digital energies (horowitz2014, estimates), OpenMP launch
+  overhead (wang2021omp), telecom quantum memories (saglamyurek2015, jiang2023), TIA energy per bit, laser
+  coherence time and thermo-optic phase per kelvin (AWEN estimates). Unsourced 72 to 23. Data only.
+- Spec: eight measured sources in `awen-spec/hardware_assumptions.yaml` (D-056): per-MZI insertion loss
+  (bandyopadhyay2024), GPU launch overhead and PCIe small-read latency (zhang2020, neugebauer2018), TIA input
+  noise and power (takahashi2023, new `receiver` group), SNSPD efficiency, dark count, jitter and maximum
+  count rate (reddy2020, marsili2013, craiciu2023, new `single_photon_detector` group) and silicon dn/dT
+  (frey2006). Seven inventory entries now compare against them. Data only; no mapping or result changed.
+- Spec: status `design_choice` in `awen-spec/hardcoded_device_defaults.yaml` for 70 defaults that AWEN sets
+  rather than measures (tile sizes, operating point and band, budgets and thresholds, policy bounds, dataset
+  parameter, heuristics, pre-measurement initial values, fallbacks, the synthetic calibration fixture), checked by
+  `scripts/hardcoded_defaults.py` (no assumption allowed; notes name the kind). D-055. 79 device values stay
+  `unsourced`. No code value or result changed.
+- Data correction: Harris2014 Table I reports 66.9 mW*us = 66.9 nJ, not 66.9 pJ.
+  Correct the published pi-reconfiguration estimate to 66,900 pJ with dimensional
+  regression coverage. Historical E-031 to E-040 files and E-044 legacy comparisons
+  retain the erroneous source input; corrected reruns need a separate registration.
+
 - Models/research: optional CUDA execution for nonlinear/efficiency ablations, completed-work timing,
   final-checkpoint profiling option and preserved hardware metadata when merging saved GPU records;
   CPU remains the default. E-042/E-043 rerun all three seeds (12 + 30 networks, 63,000 updates),

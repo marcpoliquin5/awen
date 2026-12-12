@@ -6,7 +6,7 @@ import pytest
 import yaml  # required: CI pins pyyaml==6.0.3; a missing yaml must fail, not skip
 
 PATH = Path(__file__).resolve().parents[2] / "awen-spec" / "hardware_assumptions.yaml"
-DATA = yaml.safe_load(PATH.read_text())
+DATA = yaml.safe_load(PATH.read_text(encoding="utf-8"))
 
 
 def leaves(node, prefix=""):
@@ -108,7 +108,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 51
+    assert len(ALL_PARAMS) == 88
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -163,7 +163,10 @@ def test_phase_shifter_harris2014_values_and_published_pi_energy():
     pt = p["points"][0]
     assert pt["basis"] == "pi_reconfiguration_P_times_tau"
     assert pt["power_per_pi_mW"] == 24.77 and pt["reconfiguration_time_us"] == 2.69
-    assert pt["energy_per_pi_pJ"] == 66.9
+    # Table I's product is mW*us: milli * micro = nano, not pico.
+    assert pt["energy_per_pi_pJ"] == 66.9 * 1e-3 * 1e-6 / 1e-12
+    assert pt["energy_per_pi_pJ"] == pytest.approx(
+        pt["power_per_pi_mW"] * pt["reconfiguration_time_us"] * 1000, rel=.01)
     assert "Table I" in pt["derivation"] and "66.9" in pt["derivation"]
     assert DATA["sources"]["harris2014"]["doi"] == "10.1364/OE.22.010487"
     assert "24.77" in DATA["sources"]["harris2014"]["note"]
@@ -177,7 +180,7 @@ def test_phase_shifter_harris2014_insertion_loss_is_per_device_not_mzi_or_path()
     assert "21 devices" in loss["notes"] and "not an MZI insertion loss" in loss["notes"]
     assert "0.23 ± 0.13 dB" in DATA["sources"]["harris2014"]["note"]
     # a per-heater loss is not the MZI loss nor the contract's total laser-to-detector loss
-    assert DATA["parameters"]["mzi"]["insertion_loss"]["typical"] is None
+    assert DATA["parameters"]["mzi"]["insertion_loss"]["source"] == "bandyopadhyay2024"
 
 
 def test_mzi_demarinis2021_extinction_ratio_is_not_a_crosstalk():
@@ -192,9 +195,8 @@ def test_mzi_demarinis2021_extinction_ratio_is_not_a_crosstalk():
     assert "Applied Sciences 11(13), 6232 (2021)" in src["citation"]
     for quoted in ("26.8 dB", "42.5 dB", "22.9 dB", "sigma = 4.2 dB", "approximately 0.7 dB"):
         assert quoted in src["note"], quoted
-    # the contract's tile-level crosstalk and the MZI loss stay unsourced (D-043)
-    for name in ("crosstalk", "insertion_loss"):
-        assert (mzi[name]["low"], mzi[name]["typical"], mzi[name]["high"]) == (None, None, None), name
+    # the contract's tile-level crosstalk stays unsourced (D-043); the MZI loss is bandyopadhyay2024 (D-056)
+    assert (mzi["crosstalk"]["low"], mzi["crosstalk"]["typical"], mzi["crosstalk"]["high"]) == (None, None, None)
     assert "D-043" in mzi["crosstalk"]["notes"]
 
 
@@ -342,6 +344,102 @@ def test_photodetector_quantum_efficiency_is_an_estimate_from_chen2016_responsiv
     assert "mean 0.74 A/W (1550 nm)" in note and "sd 0.05 A/W" in note
     # the measured responsivity entry and its source are untouched
     assert pd["responsivity"]["typical"] == 1.0 and pd["responsivity"]["source"] == "hua2025"
+
+
+
+def test_d056_sourced_values():
+    p = DATA["parameters"]
+    corners = lambda e: (e["low"], e["typical"], e["high"])
+    loss = p["mzi"]["insertion_loss"]
+    assert corners(loss) == (0.17, 0.22, 0.27) and loss["unit"] == "dB" and loss["source"] == "bandyopadhyay2024"
+    assert loss["low"] == pytest.approx(0.22 - 0.05) and loss["high"] == pytest.approx(0.22 + 0.05)
+    assert "Per MZI, not a total path loss" in loss["notes"]
+    assert corners(p["host_link"]["gpu_kernel_launch_overhead"]) == (1063.0, 1081.0, 1258.0)
+    assert corners(p["host_link"]["pcie_small_read_latency"]) == (520.0, 547.0, 947.0)
+    assert corners(p["receiver"]["tia_input_noise_current"]) == (None, 2.83, None)
+    assert p["receiver"]["tia_power_per_channel"]["typical"] == pytest.approx(85.0 / 4)
+    spd = p["single_photon_detector"]
+    assert (spd["system_detection_efficiency"]["typical"], spd["dark_count_rate"]["typical"],
+            spd["timing_jitter"]["typical"], spd["max_count_rate"]["typical"]) == (0.98, 0.01, 150.0, 1.5e6)
+    assert spd["max_count_rate"]["unit"] == "kHz"
+    dndt = p["thermal"]["silicon_thermo_optic_coefficient"]
+    assert dndt["typical"] == 1.87e-4 and dndt["unit"] == "1/K" and dndt["source"] == "frey2006"
+    for name, doi in (("bandyopadhyay2024", "10.1038/s41566-024-01567-z"), ("takahashi2023", "10.1587/elex.20.20230339"),
+                      ("zhang2020", "10.1109/IPDPS47924.2020.00057"), ("neugebauer2018", "10.1145/3230543.3230560"),
+                      ("reddy2020", "10.1364/OPTICA.400751"), ("marsili2013", "10.1038/nphoton.2013.13"),
+                      ("craiciu2023", "10.1364/OPTICA.478960"), ("frey2006", "10.1117/12.672850")):
+        src = DATA["sources"][name]
+        assert src["doi"] == doi and src["type"] == "measured" and "checked 2026-12-11" in src["note"], name
+    for name in ("insertion_loss", "gpu_kernel_launch_overhead", "pcie_small_read_latency", "tia_input_noise_current",
+                 "tia_power_per_channel", "silicon_thermo_optic_coefficient"):
+        entry = next(e for group in p.values() if isinstance(group, dict) for k, e in group.items() if k == name)
+        assert "D-056" in entry["notes"], name
+
+
+
+def test_d057_values_and_estimates():
+    import math
+    p = DATA["parameters"]
+    pe = p["mzi"]["phase_error_after_calibration"]
+    assert (pe["typical"], pe["high"]) == (0.00942, 0.0471) and pe["unit"] == "rad"
+    assert pe["typical"] == pytest.approx(0.003 * math.pi, abs=1e-5) and pe["high"] == pytest.approx(0.015 * math.pi, abs=1e-4)
+    assert p["phase_shifter"]["thermal_crosstalk_nearest"]["typical"] == 0.00735
+    tk = p["phase_shifter"]["thermo_optic_phase_per_kelvin"]
+    assert tk["source_type"] == "estimate" and tk["high"] == pytest.approx(2 * math.pi * 61.6e-6 * 1.87e-4 / 1.55e-6, abs=1e-4)
+    ct = p["laser"]["coherence_time"]
+    assert ct["source_type"] == "estimate"
+    assert ct["low"] == pytest.approx(1e6 / (math.pi * 440e3), abs=1e-3) and ct["high"] == pytest.approx(1e6 / (math.pi * 28e3), abs=1e-2)
+    assert p["system"]["end_to_end_optical_loss"]["typical"] == 10.0
+    assert p["receiver"]["tia_energy_per_bit"]["typical"] == pytest.approx(85.0 / 4 / 25)
+    d = p["digital"]
+    assert (d["int8_add_energy"]["typical"], d["int32_add_energy"]["typical"], d["int8_mult_energy"]["typical"],
+            d["fp16_add_energy"]["typical"], d["fp16_mult_energy"]["typical"], d["cpu_instruction_energy"]["typical"]) == (
+        0.03, 0.1, 0.2, 0.4, 1.1, 70.0)
+    assert (d["dram_access_energy_64bit"]["low"], d["dram_access_energy_64bit"]["high"]) == (1300.0, 2600.0)
+    assert all(e["source"] == "horowitz2014" and e["source_type"] == "estimate" for e in d.values())
+    src = DATA["sources"]["horowitz2014"]
+    assert src["doi"] == "10.1109/ISSCC.2014.6757323" and src["type"] == "estimate" and "not measurements" in src["note"]
+
+
+
+def test_d058_pace_and_ring_values():
+    p = DATA["parameters"]
+    lat = p["system"]["pace_loop_latency"]
+    assert (lat["typical"], lat["high"], lat["source"]) == (5.0, 26.0, "hua2025") and "3 ns" in lat["notes"]
+    bound = p["laser"]["pace_total_power_bound"]
+    assert bound["high"] == 4 * 30.0 and bound["source_type"] == "estimate"
+    q = p["microring"]["quality_factor"]
+    assert (q["typical"], q["source"]) == (6000.0, "huang2020")
+    lw = p["microring"]["resonance_linewidth"]
+    assert lw["source_type"] == "estimate" and lw["typical"] == pytest.approx(299792458 / 1.55e-6 / 6000 / 1e9, abs=0.05)
+    assert DATA["sources"]["huang2020"]["doi"] == "10.1063/1.5144121"
+
+
+
+def test_d060_adc_bits_and_power_limit_inputs():
+    p = DATA["parameters"]
+    adc = p["adc"]["pace_comparator_resolution"]
+    assert (adc["typical"], adc["unit"], adc["source"]) == (8, "bits", "hua2025")
+    assert "8-bit analog-to-digital converter" in DATA["sources"]["hua2025"]["note"]
+    assert p["photodetector"]["saturation_power"]["typical"] == 6.0
+    assert p["thermal"]["silicon_tpa_coefficient"]["typical"] == 0.8
+    assert DATA["sources"]["byrd2017"]["doi"] == "10.1364/OL.42.000851"
+    assert DATA["sources"]["dinu2003"]["doi"] == "10.1063/1.1571665"
+
+
+def test_d061_noise_mapping_entries_equal_the_stored_e047_result():
+    import json
+    result = json.loads((PATH.parents[1] / "awen-models/results/noise-mapping/results.json").read_text(encoding="utf-8"))
+    assert result["verdict"] == "pass" and result["registration"] == "e047"
+    c = result["central"]
+    nm = DATA["parameters"]["noise_mapping"]
+    assert nm["thermal_noise_electrons"]["typical"] == round(c["contract.thermal_noise_electrons"]["typical"], 1)
+    for corner in ("low", "typical", "high"):
+        assert nm["adjacent_crosstalk"][corner] == round(c["contract.crosstalk_db"][corner], 2)
+    for name in ("shot", "thermal", "detector"):
+        assert nm[f"pace_like_{name}_noise_fraction"]["typical"] == pytest.approx(
+            c[f"descriptor.{name}_noise_fraction"]["typical"], rel=1e-3)
+    assert all(e["source_type"] == "estimate" and "E-047" in e["notes"] for e in nm.values())
 
 
 def test_electronic_baseline_mlperf_v50_power_point():

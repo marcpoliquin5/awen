@@ -318,8 +318,8 @@ def test_e031_applies_published_weight_hold_energy_per_weight_dac(doc):
     pts = doc["parameters"]["phase_shifter"]["published_designs"]["points"]
     assert len(hold["designs"]) == len(pts) == 1
     design = hold["designs"][0]
-    assert design["source"] == "harris2014" and design["value"] == 66.9 and design["unit"] == "pJ"
-    assert design["per_token_J"] == pytest.approx(POINT["per_token"]["dac_weight"] * 66.9e-12)
+    assert design["source"] == "harris2014" and design["value"] == 66900.0 and design["unit"] == "pJ"
+    assert design["per_token_J"] == pytest.approx(POINT["per_token"]["dac_weight"] * 66.9e-9)
     assert check(account(doc, POINT, TERMS_E031)) == []
 
 
