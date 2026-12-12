@@ -193,6 +193,21 @@ sources:
     doi: 10.1063/1.1571665
     type: measured
     note: "checked 2026-12-11 on Crossref; abstract: two-photon absorption coefficient of bulk silicon about 0.8 cm/GW at 1.54 µm (femtosecond Z-scan), Kerr n2 about 4e-14 cm2/W. No error bar in the abstract."
+  gilmolina2018:
+    citation: "A. Gil-Molina, I. Aldaya, J. L. Pita, L. H. Gabrielli, H. L. Fragnito, P. Dainese, Optical free-carrier generation in silicon nano-waveguides at 1550 nm, Applied Physics Letters 112, 251104 (2018)"
+    doi: 10.1063/1.5023589
+    type: measured
+    note: "checked 2026-12-12 on Crossref and in the full text: 450 x 220 nm silica-clad SOI strip waveguide (imec/Europractice), 1550 nm. Propagation loss 1.4 dB/cm by low-power transmission over 2.4, 5.9 and 30 mm (p. 251104-2); effective area A_eff about 0.11 um2 computed from the mode Poynting vector (p. 251104-3); measured TPA coefficient (1.5 +/- 0.1) cm/GW, above the bulk 0.4-1.2 cm/GW; carrier lifetime 800 ps as reported for this waveguide by Aldaya et al., Optica 4, 1219 (2017), doi 10.1364/optica.4.001219."
+  xue2025:
+    citation: "T. Xue, H. Wahn, A. Stalmashonak, J. K. S. Poon, W. D. Sacher, In situ thermal trimming of waveguides in a standard active silicon photonics platform, Optics Express 33(21), 43542 (2025)"
+    doi: 10.1364/OE.570940
+    type: measured
+    note: "checked 2026-12-12 on Crossref; full text (read by an AWEN research agent), Sec. 3 and Fig. 3(a): |delta n_eff| < 4e-6 after 181.5 min held at P_2pi (about 3.3 mW) in a SiN waveguide inside a suspended TiN heater, 1550 nm; the authors describe the heaters as thermo-optic phase shifters without hysteresis. A one-direction hold, not an up/down sweep."
+  siefert2023:
+    citation: "C. M. Siefert, C. Pearson, S. L. Olivier, A. Prokopenko, J. J. Hu, T. J. Fuller, Latency and Bandwidth Microbenchmarks of US Department of Energy Systems in the June 2023 Top 500 List, Proc. SC '23 Workshops, 1298-1305 (2023)"
+    doi: 10.1145/3624062.3624203
+    type: measured
+    note: "checked 2026-12-12 on Crossref; full text (read by an AWEN research agent), Tables 6-7, Comm|Scope v0.12.0, 100 runs: empty zero-argument kernel launch latency 1.77 +/- 0.01 us (Perlmutter, A100) and 1.83 +/- 0.00 us (Polaris, A100); 4.13-4.84 us on V100 systems; 1.51 us on MI250X."
 
 parameters:
   laser:
@@ -276,6 +291,8 @@ parameters:
         multi-level symbol, so neither basis is the energy of a photonic MAC input symbol; the two bases bracket
         binary operation only. `energy_per_symbol` stays null.
   phase_shifter:
+    hysteresis_bound: {low: null, typical: null, high: 0.025, unit: rad, source: xue2025, source_type: estimate,
+      notes: "AWEN conversion (D-065), an upper bound: the measured |delta n_eff| < 4e-6 after 181.5 min at P_2pi, times the paper's own ratio 32.10 rad per 5.18e-3 of delta n_eff, gives |delta phi| < 0.025 rad. SiN in a suspended TiN heater, a hold rather than an up/down sweep."}
     thermal_crosstalk_nearest: {low: null, typical: 0.00735, high: null, unit: rad/rad, source: bandyopadhyay2024,
       notes: "measured |M12| = 7.35 mrad of static-phase shift on channel 1 per rad programmed on channel 2 (Supp. Fig. S4a, linear fit, read from the rendered figure); one neighbouring pair on one chip (D-057)."}
     thermo_optic_phase_per_kelvin: {low: null, typical: null, high: 0.0467, unit: rad/K, source: frey2006, source_type: estimate,
@@ -517,6 +534,8 @@ parameters:
       notes: "measured launch overhead (latency not related to kernel execution), Table I: 1081 ns traditional launch (typical), 1063 ns cooperative (low), 1258 ns cooperative multi-device (high). One GPU generation (V100) and driver (CUDA 10.0); the null-kernel total latency is 8888 ns. Not an end-to-end PyTorch dispatch cost (D-056)."}
     cpu_fork_join_overhead: {low: null, typical: 1800.0, high: null, unit: ns, source: wang2021omp,
       notes: "measured extra cost of opening an OpenMP parallel region beyond the barrier, GCC 8.3.0 on a 64-core ARMv8 CPU, flat from 8 to 64 threads (Sec. III.A.2(b)). ARM; a task-launch cost for a parallel CPU kernel, not a single function call (D-057)."}
+    gpu_kernel_launch_latency_a100: {low: 1770.0, typical: null, high: 1830.0, unit: ns, source: siefert2023,
+      notes: "measured launch latency of an empty kernel on two A100 systems (Perlmutter 1.77 us, Polaris 1.83 us; Tables 6-7). Host-to-accelerator dispatch on a GPU; no photonic or FPGA runtime measurement was found (D-065)."}
     pcie_small_read_latency: {low: 520.0, typical: 547.0, high: 947.0, unit: ns, source: neugebauer2018,
       notes: "measured 64 B device-initiated DMA read latency over PCIe Gen3, minimum / median / maximum of 2 million transactions (Section 5, Fig. 6), warm caches. A device-to-host read, not a GPU copy (D-056)."}
 
@@ -563,6 +582,17 @@ parameters:
       notes: "E-047 R3 at IL 10 dB: R1 electrons at 1 GS/s / N_fs. 1.36e-3 at IL 7.5 dB."}
     pace_like_detector_noise_fraction: {low: null, typical: 3.307e-6, high: null, unit: fraction, source: chen2016, source_type: estimate,
       notes: "E-047 R3 at IL 10 dB: dark-current shot noise sqrt(I_dark T / q) / N_fs with I_dark 2.4 nA (chen2016), T 1 ns. 1.86e-6 at IL 7.5 dB. With the shot and thermal fractions it implies 7.81 bits ENOB against PACE's measured 7.61."}
+
+  # A standard silicon strip waveguide at 1550 nm (one chip), inputs for optical power-limit rules.
+  waveguide:
+    strip_propagation_loss: {low: null, typical: 1.4, high: null, unit: dB/cm, source: gilmolina2018,
+      notes: "measured 1.4 dB/cm for a 450 x 220 nm silica-clad strip by low-power transmission over three lengths (D-065)."}
+    strip_effective_area: {low: null, typical: 0.11, high: null, unit: um2, source: gilmolina2018,
+      notes: "A_eff about 0.11 um2, computed by the authors from the mode Poynting vector for the same waveguide; use with the TPA coefficient from the same paper (D-065)."}
+    strip_tpa_coefficient: {low: 1.4, typical: 1.5, high: 1.6, unit: cm/GW, source: gilmolina2018,
+      notes: "measured effective TPA coefficient (1.5 +/- 0.1) cm/GW in the same waveguide, above bulk silicon (dinu2003, 0.8 cm/GW) (D-065)."}
+    free_carrier_lifetime: {low: null, typical: 0.8, high: null, unit: ns, source: gilmolina2018,
+      notes: "800 ps used for this waveguide, as reported by Aldaya et al. 2017 (pump-probe; lifetime rises to about 300 ns at late times) (D-065)."}
 
   # Digital arithmetic and memory energies, one 45 nm process (published rough estimates, not measurements).
   digital:

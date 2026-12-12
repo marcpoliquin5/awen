@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Spec: silicon strip-waveguide loss, effective area, TPA and carrier lifetime (gilmolina2018), a thermo-optic
+  hysteresis bound (xue2025) and A100 kernel launch latency (siefert2023); two more defaults compared (D-065).
+  Unsourced 11 to 9. Data only.
 - Compiler/native: opt-in E-047 noise mapping, `PhotonicNoiseContract::with_noise_mapping` and
   `awen_native.sourced_contract()` (thermal noise 706.5 electrons, crosstalk -26.73 dB at the typical corner, with an
   assumption report). Defaults unchanged; default-contract figures are labelled optimistic in `docs/EVIDENCE.md`
