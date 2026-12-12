@@ -712,3 +712,12 @@ design. The JSON descriptor `awen-compiler/capabilities/pace_like_128.json` stil
 follow-up with its integrity fields. #138 is closed as superseded.
 Rejected: C (fractional effective bits, a public API change); taking 6.35 pJ as an ADC floor for a lower-resolution,
 faster converter. Reversible: a new decision.
+
+## D-068 · Compare the DAC and modulator energy defaults with the stored published designs (9 unsourced to 7)
+Decided by: agent, 2026-12-12 ET. Corrects D-057, which said these two waited on Marc's decision on #138; #138 never
+covered them. `dac.energy_per_conversion` and `modulator.energy_per_symbol` stay null on purpose (the stored designs
+are separate points, not a curve), but the measured points are stored: DAC 5.2, 5.71 and 16.875 pJ per conversion
+(sedighi2012, kim2016, palmers2010) and silicon ring modulator 0.91 and 3.65 fJ per symbol (timurdogan2014). The PACE
+descriptor's DAC energy (2.0 pJ) and the cost model's modulator energy (1.0 pJ) now compare against those points
+(`differs_from_assumption`), as the host-transfer energy already does. No value or mapping changes.
+Reversible: inventory edits with notes.

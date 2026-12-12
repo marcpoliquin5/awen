@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Spec: the PACE descriptor DAC energy and the cost-model modulator energy now compare against the stored measured
+  DAC and ring-modulator points (D-068, correcting D-057). Unsourced 9 to 7. No value changed.
 - Compiler: the PACE reference descriptor `pace_like_128()` now has DAC 8, ADC 8 and 7 effective bits (was 10, 10, 8),
   matching hua2025; the accuracy autotune on it selects three bit slices for F16. ADC energy unchanged (D-067, Marc).
 - Spec: silicon strip-waveguide loss, effective area, TPA and carrier lifetime (gilmolina2018), a thermo-optic
