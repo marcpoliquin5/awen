@@ -730,3 +730,13 @@ handling and maximum sustained power (50 mW) and the PACE descriptor's phase noi
 No code default changes. The four still unsourced are GPU energy per MAC (two entries; needs #331's measured MLPerf
 baseline and a registered MACs-per-token rule) and the quantum simulator's detection and electronics latencies (no
 measured value found; SNSPD absolute latency is not yet characterized). Reversible: data entries with notes.
+
+## D-070 · The PACE descriptor JSON follows D-067 (DAC 8, ADC 8, effective 7 bits)
+Decided by: agent, 2026-12-12 ET, at Marc's request ("Yes, update JSON"), completing D-067.
+`awen-compiler/capabilities/pace_like_128.json` takes the same precisions as `DeviceCapabilities::pace_like_128()`.
+No integrity field changes: the topology fingerprint covers backend id, core size, channels, wavelengths and physical
+design, and the calibration fingerprint is a fixed profile identifier; no stored result pins the file's hash.
+Consequence: the Python capability negotiation (`awen_py.capabilities`), which does not consider bit slicing, now
+rejects a request for 8 effective bits on this descriptor with `precision_insufficient`; the Rust negotiation, which
+allows bit slicing, is unchanged in outcome. The reference-eligibility test now requests 7 bits, and a new test checks
+the 8-bit rejection. Reversible: a new decision.
