@@ -137,7 +137,7 @@ CI note (2026-11-01, #201): the MLIR install step now has its own 15-min limit a
 2. **Sourcing** (lane L3, data PRs, one value each, registered use before any run):
    - a verified on-chip phase-shifter drift rate (lead: Chaboyer et al., OE 25(26) 33056, 2017, full text unread);
    - Claude sourced or mapped the default-contract noise terms in E-047 through E-050. The opt-in contract keeps the default noise profile available; device calibration remains open.
-   - Duet owns the measured electronic baseline ([#331](https://github.com/marcpoliquin5/awen/pull/331)) and the matched-workload crossover registration that E-040 deferred;
+   - D-050 stores one measured MLPerf Inference v5.0 Power system point ([#331](https://github.com/marcpoliquin5/awen/pull/331)). Duet owns the matched-workload crossover registration;
    - continuous holding is now opt-in via E-046; physical residency/rate calibration and trustworthy GPU/system instrumentation remain open.
 3. **Marc's decisions:** D-007 to D-012; the agent decisions D-018 to D-049; the PACE descriptor draft #138; landing
    the H1-H4 research drafts (#136/#144, #137/#148/#150, #153, #161). Superseded or redundant PRs to close: #302 and

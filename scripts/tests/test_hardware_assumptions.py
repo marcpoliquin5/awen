@@ -1,6 +1,7 @@
 """awen-spec/hardware_assumptions.yaml: structure, sources and the derived estimates."""
 
 from pathlib import Path
+import re
 
 import pytest
 import yaml  # required: CI pins pyyaml==6.0.3; a missing yaml must fail, not skip
@@ -25,7 +26,17 @@ def test_version_and_sources():
     assert DATA["version"] == "awen.hardware-assumptions.v0"
     for name, src in DATA["sources"].items():
         assert src["type"] in {"measured", "vendor", "estimate"}, name
-        assert src["doi"].startswith("10."), name
+        if "doi" in src:
+            assert src["doi"].startswith("10."), name
+        else:
+            # MLCommons source records must resolve to a fixed repository revision.
+            match = re.fullmatch(
+                r"https://github\.com/mlcommons/inference_results_v(\d+\.\d+)/tree/([0-9a-f]{40})/.+",
+                src["url"],
+            )
+            assert match and match[2] == src["commit"], name
+            assert re.fullmatch(re.escape(match[1]) + r"-\d{4}", src["result_id"]), name
+            assert src["type"] == "measured", name
 
 
 @pytest.mark.parametrize("name,p", PARAMS, ids=[n for n, _ in PARAMS])
@@ -102,7 +113,7 @@ MODULATOR_TYPES = {"tfln_mzm", "silicon_ring", "silicon_mzm", "silicon_unspecifi
 
 
 def test_parameter_count():
-    assert len(ALL_PARAMS) == 96
+    assert len(ALL_PARAMS) == 97
 
 
 def test_modulator_entries_have_device_type_and_separate_bandwidth():
@@ -474,3 +485,20 @@ def test_d071_gsps_adc_points_are_separate_and_match_their_derivations():
         assert 7 <= pt["nominal_bits"] <= 8 and pt["sample_rate_GSps"] >= 1.0
     # the energy accounting reads published_designs only; it keeps its two original points
     assert {pt["source"] for pt in adc["published_designs"]["points"]} == {"ramkaj2020", "lagos2021"}
+
+
+def test_electronic_baseline_mlperf_v50_power_point():
+    p = DATA["parameters"]["electronic_baseline"]["published_designs"]
+    assert p["kind"] == "points" and p["type"] == "mlperf_inference_power_system" and p["unit"] == "J/token"
+    assert p["source_type"] == "measured" and set(p["source"]) == {pt["source"] for pt in p["points"]} == {"mlperf_v50_0023"}
+    assert len(p["points"]) == 1
+    pt = p["points"][0]
+    assert (pt["benchmark"], pt["scenario"], pt["division"]) == ("llama2-70b-99", "Offline", "closed")
+    assert pt["wall_power_W"] == 4952.0463662791 and pt["tokens_per_s"] == 18084.9 and pt["samples_per_s"] == 62.5134
+    assert pt["energy_per_token_J"] == pytest.approx(pt["wall_power_W"] / pt["tokens_per_s"], rel=1e-7)
+    assert pt["energy_per_sample_J"] == pytest.approx(pt["wall_power_W"] / pt["samples_per_s"], rel=1e-7)
+    src = DATA["sources"]["mlperf_v50_0023"]
+    assert src["result_id"] == "5.0-0023" and src["type"] == "measured"
+    assert "4952.0464" in src["note"] and "2,752" in src["note"]
+    notes = p["notes"].lower()
+    assert "wall power" in notes and "not a per-mac" in notes

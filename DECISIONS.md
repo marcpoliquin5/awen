@@ -477,6 +477,19 @@ variant to the E-008 replication; selecting an external teacher or pretrained ba
 interpreting MAC counts/fake quantization as measured energy or GPU-kernel savings.
 Registration and full run are separate PRs. Reversible: a new registration.
 
+## D-050 · Measured electronic system baseline from MLPerf Inference v5.0 Power (data only)
+Decided by: agent (Duet coordinator), 2026-12-11 ET (data only; no experiment registered or run; no default changed).
+Path item "measured electronic baseline (MLPerf Inference: Power, not TDP or peak FLOPS)" from Marc's
+coordinator brief. Adds `electronic_baseline.published_designs` with one point: MLPerf Inference v5.0
+result 5.0-0023 (Fujitsu, 8x H100-NVL, llama2-70b-99 Offline, closed), 4952.0464 W mean wall power recomputed
+from the raw analyzer log at the pinned results commit, 18084.9 tokens/s, 0.27382 J/token. It is the only
+closed-division v5.0 result with power. Sources gain one documented form: a benchmark results record with a
+pinned MLCommons commit and result ID instead of a DOI (the source test checks both forms).
+Marc approved this source form and the inclusion of result 5.0-0023 in #331 on 2026-12-12 ET.
+Rejected: TDP, peak FLOPS or vendor efficiency claims (benchmark-claims rule); converting to energy per MAC
+here (needs a registered MACs-per-token rule; that is the E-040 crossover registration); results without
+power or from the open division. Reversible: remove the entry.
+
 ## D-051 · Continuous heater holding with explicit residency (E-044)
 Decided by: agent, 2026-12-11 ET, before implementation or run, under Marc's explicit request.
 Use the existing harris2014 P_pi measurement in an opt-in continuous-hold component,

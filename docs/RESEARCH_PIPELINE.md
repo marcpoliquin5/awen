@@ -72,8 +72,8 @@ details.
 |---|---|---|---|
 | Noise-aware training keeps accuracy under shot noise | E-005, E-041 (three seeds, +46.17 pp at 300 photons/MAC) | L1 | kept |
 | Accuracy under thermal noise and crosstalk from stored device values | E-047 mapping, E-048 accuracy, E-049 retraining | L0, L1 | E-048 kept 2 of 4 predictions, E-049 kept 3 of 4; standard networks need far more photons per MAC under these values |
-| System energy per lowered MAC versus width, accumulation length and reuse | E-040 | L0, L1 | P1 kept: width saturates at the readout and reuse asymptote under the simulator readout rule; no electronic baseline yet |
-| A measured electronic system baseline (MLPerf Inference: Power) | data PR #331, not on `main` | measured, electronic | pending |
+| System energy per lowered MAC versus width, accumulation length and reuse | E-040 | L0, L1 | P1 kept for the historical input set. E-046 corrects the heater term for selected baselines. A matched-workload crossover remains open. |
+| A measured electronic system baseline (MLPerf Inference: Power) | [D-050, MLPerf v5.0 result 5.0-0023](https://github.com/marcpoliquin5/awen/pull/331) | measured system power and throughput | 0.27382216 J per generated token for Fujitsu’s Llama 2 70B Offline submission. Duet owns the matched-workload comparison. |
 | Continuous heater holding versus reprogramming | [E-046 corrected grid](../awen-models/results/continuous-heater-hold-corrected/README.md) | L0, L1 | 1,620 scenarios passed the checks. Holding exceeds the corrected upper bound in 36 of the 54 tested pairs at the registered operating point. |
 | GPU-device energy telemetry for laptop workloads | [E-045 recorded 36 trials](../benchmarks/results/laptop-energy-e045/README.md) | electronic telemetry | The cumulative counter and integrated power disagree. Absolute energy remains unvalidated. |
 | Structured meshes, structured weights and stacked multiplexing (H1-H4) | registrations on `main`; full runs on draft PRs | L0, L1 | drafts: H1 and H2 killed, H3 not kept, H4 kept |
