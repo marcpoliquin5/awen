@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compiler: `capabilities/pace_like_128.json` now states DAC 8, ADC 8 and 7 effective bits, matching
+  `pace_like_128()` (D-070, completing D-067). Python negotiation now rejects 8-bit requests on it.
 - Models: `awen_models.limits_mapping` (E-050) and its registered run: pass, P1-P4 kept. Spec: device optical power
   limit 236.4 mW and per-sample phase noise 1.77e-6 rad stored as estimates; three defaults compared (D-069).
   Unsourced 7 to 4.
