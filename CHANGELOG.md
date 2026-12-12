@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Models/research: opt-in `residency_hold_v1` adds explicitly timed continuous heater
+  holding separately from transient programming. E-046 passes 1,620 corrected-source
+  scenarios: P1/P3 kept, P2 not kept; the original E-044 source-error record remains.
+  E-045 preserves 36 GPU trials / 14,625 samples; mechanical pass, but counter/power
+  disagreement leaves absolute GPU energy unvalidated. All six negative incremental
+  values and idle flags remain. CPU regression suite: 615 pass, 27 conditional skips.
+  No physics default, historical output or whole-system energy claim changes.
+
 - Compiler: the PACE reference descriptor ADC energy is 2.17 pJ per sample (was 4.0), the measured tao2026 8-bit
   4.8 GS/s ADC, in `pace_like_128()` and its JSON (D-072, Marc).
 - Spec: measured 7-8 bit ADCs at 1.25-72 GS/s (1.5-3.3 pJ per conversion) stored as

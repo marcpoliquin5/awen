@@ -1,0 +1,12 @@
+{
+  "verdict": "pass",
+  "points": 1620,
+  "calculator_power_W": 201.3,
+  "formula_power_W": 201.33056,
+  "relative_formatted_difference": 0.0001517901703546043,
+  "allowed_relative_difference": 0.001,
+  "legacy_inputs_unchanged": true,
+  "fixed_residence_inverse_position_groups": 24,
+  "fixed_residence_inverse_position_pass": true,
+  "zero_energy_anchors": 891
+}

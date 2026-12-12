@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-11T20:26:06.3348996Z",
+  "gpu_power_limit_query": "nvidia-smi --query-gpu=name,driver_version,power.limit,power.max_limit,power.default_limit,power.min_limit --format=csv",
+  "gpu_power_limit_csv": [
+    "name, driver_version, power.limit [W], power.max_limit [W], power.default_limit [W], power.min_limit [W]",
+    "NVIDIA GeForce RTX 5070 Ti Laptop GPU, 621.47, [N/A], 115.00 W, 70.00 W, 5.00 W"
+  ],
+  "battery": {
+    "PowerOnline": true,
+    "Charging": false,
+    "Discharging": false,
+    "Voltage": 17520,
+    "ChargeRate": 0,
+    "DischargeRate": 0,
+    "RemainingCapacity": 74118
+  },
+  "cpu_rapl_energy_uj_paths": [],
+  "cpu_rapl_scope": "No energy_uj in Docker /sys/class/powercap or /sys/devices/virtual/powercap",
+  "usage": "Capability checks only; reported power-limit settings are not used to compute joules"
+}

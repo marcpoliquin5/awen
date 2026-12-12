@@ -1,0 +1,14 @@
+{
+  "label": "estimate (energy_budget.py)",
+  "results": {
+    "MZIs": 8128,
+    "phase_shifters": 16256,
+    "avg_phase / pi": 0.5,
+    "P_pi": "24.77 mW",
+    "continuous_hold_power": "201.3 W"
+  },
+  "notes": [
+    "thermo-optic hold power is continuous while the weights are held; non-volatile shifters avoid it",
+    "one unitary only: an SVD weight matrix uses two meshes plus a diagonal"
+  ]
+}

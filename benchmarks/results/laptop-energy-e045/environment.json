@@ -1,0 +1,396 @@
+{
+  "boundary": "GPU-device telemetry; vendor-defined sensor coverage/calibration; no wall/CPU energy",
+  "host": {
+    "NVML": "13.621.47",
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "driver": "621.47",
+    "library_path": "C:\\Windows\\System32\\nvml.dll",
+    "library_sha256": "9177529cea8392483ddce3d79a997baeec40b882f32e80fedc050ec99cf6a60b",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "uuid_sha256": "7451c80d5e333fe406f6e675307ff74bc65364de74b333253903f422c374939a",
+    "uuid_sha256_scheme": "canonical_16_UUID_bytes"
+  },
+  "provenance": {
+    "implementation_commit": "1cceab8d15223eb3ff0766a99e96cfa87fec6cfb",
+    "new_code_sha256": {
+      "awen-models/awen_models/heater_hold.py": "23f9824b3b86e56aded02b26349bbb6eaed68f84655601ba5fa2c3593c8ee0d5",
+      "awen-models/tests/test_heater_hold.py": "506be062249cdb617c1e1c2dfb648384b9e13bc8919d2da219f09c09f8c5941a",
+      "research/experiments/hold-and-laptop-energy/laptop_energy.py": "b7fb23c30763b026c30a2de16080eaf233e1dd7362300710b53e6edf3ab572f9",
+      "research/experiments/hold-and-laptop-energy/plot_results.py": "b0d9aba51042743851c99be83d36bf8d6c8689e538564d62e3d8701d470203db",
+      "research/experiments/hold-and-laptop-energy/protocol.py": "3e4702d3975063ca5e345aed922e5e6aa3606bb8f8ffb677ec91921fb9cf3f01",
+      "research/experiments/hold-and-laptop-energy/validate.py": "5bd3eb733bd12523a123a93fad66e5245f33545294af14a2c321d0dbb7efdef0",
+      "research/experiments/hold-and-laptop-energy/worker.py": "2218f7ded872baebfb340baebf8dd247661e5e989d3b53e393c26aa4b523ab8f",
+      "research/tests/test_laptop_energy.py": "aa8b7a3a9664efdf4ec09562d618a21d900f783a72c148e481622c44b29bd200"
+    },
+    "pins": [
+      {
+        "path": "awen-spec/hardware_assumptions.yaml",
+        "sha256": "cbe352199cf219c07457e686c3155e28e35cf3f44ef4912a77b4f5a834a0b8c2"
+      },
+      {
+        "path": "awen-models/results/energy-per-mac-width/results.json",
+        "sha256": "e7c9d9b674c9b090fb8ddb1e04bb56f5a66eb97a4a210225274a2f25109452a3"
+      },
+      {
+        "path": "awen-models/results/energy-per-token-total/results.json",
+        "sha256": "0f78b7a14dc76f870c0ea7d4108053034a12abd0d3b81a23fcd57bee7f7b7e4b"
+      },
+      {
+        "path": "awen-models/awen_models/energy_accounting.py",
+        "sha256": "0862a3dfe3ac9e457524a13b6618a4794a4c66cdbfb955cfb8e93e8522a3c64a"
+      },
+      {
+        "path": "awen-models/awen_models/width_scaling.py",
+        "sha256": "62e7c8489288c3c7a06c93e80480645b449e04999034f1d7f4f9c664eb8b070c"
+      },
+      {
+        "path": ".claude/skills/awen-research-core/scripts/energy_budget.py",
+        "sha256": "a15d4fb4c183c8ba005a62e6fbad201f63eb42ded742c41bf505f030abfb6df4"
+      },
+      {
+        "path": "requirements/cpu-py312.txt",
+        "sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc"
+      },
+      {
+        "path": "requirements/cu129-py312.txt",
+        "sha256": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+      },
+      {
+        "path": "awen-models/awen_models/model.py",
+        "sha256": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9"
+      },
+      {
+        "path": "awen-models/awen_models/config.py",
+        "sha256": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22"
+      },
+      {
+        "path": "awen-models/awen_models/checkpoint.py",
+        "sha256": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74"
+      },
+      {
+        "path": "awen-models/awen_models/tokenizer.py",
+        "sha256": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918"
+      },
+      {
+        "path": "awen-models/awen_models/data.py",
+        "sha256": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122"
+      },
+      {
+        "path": "awen-models/awen_models/checkpoints/awen-mini/model.safetensors",
+        "sha256": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003"
+      },
+      {
+        "path": "awen-models/awen_models/checkpoints/awen-mini/config.json",
+        "sha256": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1"
+      },
+      {
+        "path": "awen-models/awen_models/checkpoints/awen-mini/tokenizer.json",
+        "sha256": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890"
+      },
+      {
+        "path": "awen-models/awen_models/checkpoints/awen-mini/metadata.json",
+        "sha256": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af"
+      }
+    ],
+    "registration_commit": "c973c474c3b973cde181104f3b5c6ae1456744bc"
+  },
+  "requested_period_s": 0.1,
+  "worker": {
+    "checkpoint_metadata": {
+      "config": {
+        "bias": true,
+        "block_size": 128,
+        "dropout": 0.1,
+        "extra": {},
+        "ffn": "gelu",
+        "ffn_hidden": 512,
+        "ffn_rank": 32,
+        "n_embd": 128,
+        "n_head": 4,
+        "n_layer": 5,
+        "shared_layers": false,
+        "vocab_size": 65
+      },
+      "dataset": {
+        "characters": 1115394,
+        "license": "Public domain text (Shakespeare); file from the MIT-licensed karpathy/char-rnn repository",
+        "name": "tiny-shakespeare",
+        "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+        "url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+      },
+      "evidence": "measured on the hardware recorded above",
+      "final": {
+        "elapsed_s": 2167.39,
+        "step": 6000,
+        "train_loss": 1.19569,
+        "val_loss": 1.48017
+      },
+      "hardware": {
+        "cpu_count": 8,
+        "cpu_model": "Intel(R) Xeon(R) Processor",
+        "device": "cpu",
+        "platform": "Linux-6.12.94+-x86_64-with-glibc2.41",
+        "processor": "x86_64",
+        "python": "3.13.5",
+        "torch": "2.14.1+cpu",
+        "torch_threads": 6
+      },
+      "model": "awen-mini",
+      "parameters": 1016320,
+      "selected_checkpoint": {
+        "elapsed_s": 2087.73,
+        "rule": "lowest validation loss at an evaluation step",
+        "step": 5750,
+        "train_loss": 1.19917,
+        "val_loss": 1.47945
+      },
+      "settings": {
+        "batch_size": 64,
+        "device": "auto",
+        "eval_batches": 20,
+        "eval_interval": 250,
+        "grad_clip": 1.0,
+        "keep_best": true,
+        "learning_rate": 0.001,
+        "min_learning_rate": 0.0001,
+        "seed": 1337,
+        "steps": 6000,
+        "threads": 6,
+        "val_fraction": 0.1,
+        "warmup_steps": 100,
+        "weight_decay": 0.1
+      },
+      "split": {
+        "method": "contiguous; last 10% is validation",
+        "train_tokens": 1003854,
+        "val_tokens": 111540
+      },
+      "train_tokens_per_s": 22677.9,
+      "train_tokens_processed": 49152000,
+      "train_wall_time_s": 2167.4
+    },
+    "cuda": "12.9",
+    "dataset": {
+      "characters": 1115394,
+      "license": "Public domain text (Shakespeare); file from the MIT-licensed karpathy/char-rnn repository",
+      "name": "tiny-shakespeare",
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "url": "https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt"
+    },
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "environment": {
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "MKL_NUM_THREADS": "2",
+      "NVIDIA_TF32_OVERRIDE": "0",
+      "OMP_NUM_THREADS": "2"
+    },
+    "event": "hello",
+    "installed_pins": {
+      "awen-models/awen_models/checkpoint.py": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74",
+      "awen-models/awen_models/checkpoints/awen-mini/config.json": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1",
+      "awen-models/awen_models/checkpoints/awen-mini/metadata.json": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af",
+      "awen-models/awen_models/checkpoints/awen-mini/model.safetensors": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003",
+      "awen-models/awen_models/checkpoints/awen-mini/tokenizer.json": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890",
+      "awen-models/awen_models/config.py": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22",
+      "awen-models/awen_models/data.py": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122",
+      "awen-models/awen_models/energy_accounting.py": "0862a3dfe3ac9e457524a13b6618a4794a4c66cdbfb955cfb8e93e8522a3c64a",
+      "awen-models/awen_models/model.py": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9",
+      "awen-models/awen_models/tokenizer.py": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918",
+      "awen-models/awen_models/width_scaling.py": "62e7c8489288c3c7a06c93e80480645b449e04999034f1d7f4f9c664eb8b070c"
+    },
+    "numerics": {
+      "allow_bf16_reduced_precision_reduction": false,
+      "allow_fp16_reduced_precision_reduction": false,
+      "allow_tf32": false,
+      "deterministic_algorithms": true,
+      "matmul_precision": "highest"
+    },
+    "parameters": 1016320,
+    "pip_freeze": [
+      "annotated-doc==0.0.5",
+      "annotated-types==0.8.0",
+      "anyio==4.15.1",
+      "attrs==26.1.0",
+      "awen-models @ file:///work/awen/awen-models",
+      "awen-native @ file:///opt/build/awen/awen-native",
+      "awen_py @ file:///work/awen/awen-ecosystem/python_awen",
+      "certifi==2026.10.23",
+      "click==8.5.0",
+      "contourpy==1.4.0",
+      "cuda-bindings==12.9.10",
+      "cuda-pathfinder==1.8.4",
+      "cuda-toolkit==12.9.1",
+      "cycler==0.12.1",
+      "fastapi==0.162.0",
+      "filelock==4.5.0",
+      "flatbuffers==25.12.19",
+      "fonttools==4.68.0",
+      "fsspec==2026.9.0",
+      "h11==0.16.0",
+      "hf-xet==1.7.1",
+      "httpcore==1.0.9",
+      "httpcore2==2.16.0",
+      "httpx==0.28.1",
+      "httpx2==2.16.0",
+      "huggingface_hub==2.3.0",
+      "idna==3.20",
+      "iniconfig==2.3.1",
+      "jax==0.11.2",
+      "jaxlib==0.11.2",
+      "Jinja2==3.1.6",
+      "jsonschema==4.26.0",
+      "jsonschema-specifications==2025.9.1",
+      "kiwisolver==1.5.1",
+      "markdown-it-py==4.2.0",
+      "MarkupSafe==3.0.4",
+      "matplotlib==3.11.2",
+      "mdurl==0.1.2",
+      "ml_dtypes==0.6.0",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.5.4",
+      "nvidia-cublas-cu12==12.9.1.4",
+      "nvidia-cuda-cupti-cu12==12.9.79",
+      "nvidia-cuda-nvrtc-cu12==12.9.86",
+      "nvidia-cuda-runtime-cu12==12.9.79",
+      "nvidia-cudnn-cu12==9.20.0.48",
+      "nvidia-cufft-cu12==11.4.1.4",
+      "nvidia-cufile-cu12==1.14.1.1",
+      "nvidia-curand-cu12==10.3.10.19",
+      "nvidia-cusolver-cu12==11.7.5.82",
+      "nvidia-cusparse-cu12==12.5.10.65",
+      "nvidia-cusparselt-cu12==0.8.1",
+      "nvidia-nccl-cu12==2.29.7",
+      "nvidia-nvjitlink-cu12==12.9.86",
+      "nvidia-nvshmem-cu12==3.4.5",
+      "nvidia-nvtx-cu12==12.9.79",
+      "onnx==1.23.2",
+      "opentelemetry-api==1.45.2",
+      "opt_einsum==3.4.0",
+      "packaging==26.3",
+      "pillow==13.0.0",
+      "pluggy==1.7.0",
+      "protobuf==7.36.2",
+      "pydantic==2.14.1",
+      "pydantic_core==2.50.1",
+      "Pygments==2.21.0",
+      "pyparsing==3.3.3",
+      "pytest==9.2.0",
+      "python-dateutil==3.0.0",
+      "PyYAML==6.0.3",
+      "referencing==0.37.0",
+      "regex==2026.9.29",
+      "rich==15.0.0",
+      "rpds-py==2026.9.1",
+      "safetensors==0.8.0",
+      "scipy==1.18.1",
+      "setuptools==84.2.1",
+      "shellingham==1.5.4",
+      "six==1.17.0",
+      "starlette==1.10.0",
+      "sympy==1.14.0",
+      "tokenizers==0.23.3",
+      "torch==2.13.0+cu129",
+      "tqdm==4.70.1",
+      "transformers==5.21.0",
+      "triton==3.7.1",
+      "truststore==0.10.5",
+      "typer==0.27.3",
+      "typing-inspection==0.4.4",
+      "typing_extensions==4.16.0",
+      "tzdata==2026.6",
+      "uvicorn==0.54.0"
+    ],
+    "provenance": {
+      "implementation_commit": "1cceab8d15223eb3ff0766a99e96cfa87fec6cfb",
+      "new_code_sha256": {
+        "awen-models/awen_models/heater_hold.py": "23f9824b3b86e56aded02b26349bbb6eaed68f84655601ba5fa2c3593c8ee0d5",
+        "awen-models/tests/test_heater_hold.py": "506be062249cdb617c1e1c2dfb648384b9e13bc8919d2da219f09c09f8c5941a",
+        "research/experiments/hold-and-laptop-energy/laptop_energy.py": "b7fb23c30763b026c30a2de16080eaf233e1dd7362300710b53e6edf3ab572f9",
+        "research/experiments/hold-and-laptop-energy/plot_results.py": "b0d9aba51042743851c99be83d36bf8d6c8689e538564d62e3d8701d470203db",
+        "research/experiments/hold-and-laptop-energy/protocol.py": "3e4702d3975063ca5e345aed922e5e6aa3606bb8f8ffb677ec91921fb9cf3f01",
+        "research/experiments/hold-and-laptop-energy/validate.py": "5bd3eb733bd12523a123a93fad66e5245f33545294af14a2c321d0dbb7efdef0",
+        "research/experiments/hold-and-laptop-energy/worker.py": "2218f7ded872baebfb340baebf8dd247661e5e989d3b53e393c26aa4b523ab8f",
+        "research/tests/test_laptop_energy.py": "aa8b7a3a9664efdf4ec09562d618a21d900f783a72c148e481622c44b29bd200"
+      },
+      "pins": [
+        {
+          "path": "awen-spec/hardware_assumptions.yaml",
+          "sha256": "cbe352199cf219c07457e686c3155e28e35cf3f44ef4912a77b4f5a834a0b8c2"
+        },
+        {
+          "path": "awen-models/results/energy-per-mac-width/results.json",
+          "sha256": "e7c9d9b674c9b090fb8ddb1e04bb56f5a66eb97a4a210225274a2f25109452a3"
+        },
+        {
+          "path": "awen-models/results/energy-per-token-total/results.json",
+          "sha256": "0f78b7a14dc76f870c0ea7d4108053034a12abd0d3b81a23fcd57bee7f7b7e4b"
+        },
+        {
+          "path": "awen-models/awen_models/energy_accounting.py",
+          "sha256": "0862a3dfe3ac9e457524a13b6618a4794a4c66cdbfb955cfb8e93e8522a3c64a"
+        },
+        {
+          "path": "awen-models/awen_models/width_scaling.py",
+          "sha256": "62e7c8489288c3c7a06c93e80480645b449e04999034f1d7f4f9c664eb8b070c"
+        },
+        {
+          "path": ".claude/skills/awen-research-core/scripts/energy_budget.py",
+          "sha256": "a15d4fb4c183c8ba005a62e6fbad201f63eb42ded742c41bf505f030abfb6df4"
+        },
+        {
+          "path": "requirements/cpu-py312.txt",
+          "sha256": "b29fc80b944aa6b09efca437168fb0ec702d36f0995014fd1adf23bc092207bc"
+        },
+        {
+          "path": "requirements/cu129-py312.txt",
+          "sha256": "05e1e78e8196936d9fbf9a5ef6d3da8ae35f213466efc80fabf1e546384602eb"
+        },
+        {
+          "path": "awen-models/awen_models/model.py",
+          "sha256": "c1fa4f659ca2868a9027f702bcc8abd3b29455c55c8b2c6994f201058ce2e1b9"
+        },
+        {
+          "path": "awen-models/awen_models/config.py",
+          "sha256": "ec1e565bfdae05609e7406ad4c73cc6bf4872b1fc273d52ef748a0801be5db22"
+        },
+        {
+          "path": "awen-models/awen_models/checkpoint.py",
+          "sha256": "b16fa8684ce636247ebb7990fab65a8c1cc9b5d0a068c4fcf8f8d6e92933eb74"
+        },
+        {
+          "path": "awen-models/awen_models/tokenizer.py",
+          "sha256": "18e5e35bc7a5f454eaa0564d2d9bb65b003ee6782642232474e649119303f918"
+        },
+        {
+          "path": "awen-models/awen_models/data.py",
+          "sha256": "4686eb3a42a2b102e3dbc0d12a741307a17bd9c882829e6d2860a119a337d122"
+        },
+        {
+          "path": "awen-models/awen_models/checkpoints/awen-mini/model.safetensors",
+          "sha256": "3a4e2158c139e86a0905cfc40d063001f09565f09af3e04253840f063a04b003"
+        },
+        {
+          "path": "awen-models/awen_models/checkpoints/awen-mini/config.json",
+          "sha256": "486493eecad7bdb0ce381f58da83ae58d2bb2b867b35e99c2e667e06e74824b1"
+        },
+        {
+          "path": "awen-models/awen_models/checkpoints/awen-mini/tokenizer.json",
+          "sha256": "b4d3b8e097a874fa60df3e02855946aa972e6c8cc681abfb9da6663e3a835890"
+        },
+        {
+          "path": "awen-models/awen_models/checkpoints/awen-mini/metadata.json",
+          "sha256": "113ca6acf198efcb5205fad6e35053a6543447048455892f6dc05a6055b939af"
+        }
+      ],
+      "registration_commit": "c973c474c3b973cde181104f3b5c6ae1456744bc"
+    },
+    "python": "3.12.16 (main, Nov 24 2026, 05:00:45) [GCC 12.2.0]",
+    "torch": "2.13.0+cu129",
+    "uuid_sha256": "7451c80d5e333fe406f6e675307ff74bc65364de74b333253903f422c374939a",
+    "uuid_sha256_scheme": "canonical_16_UUID_bytes"
+  }
+}
