@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Models: `awen_models.noise_mapping_accuracy` (E-048, `awen.noise-mapping-accuracy.v1`) and its registered run:
+  pass; with the E-047 thermal-noise value MNIST accuracy at 300 photons/MAC falls 24.5 to 61.5 pp across the
+  three E-041 regimes and the accuracy curve moves to roughly ten times more photons; crosstalk at -26.73 dB has
+  no measurable effect. Results in `awen-models/results/noise-mapping-accuracy/`. L1; no default changed.
 - Models: `awen_models.noise_mapping` (E-047, `awen.noise-mapping-rules.v1`) and its registered run: pass, P1-P4
   kept, results in `awen-models/results/noise-mapping/`. Spec: the E-047 central values stored as
   `noise_mapping.*` estimates; six noise defaults now compare against them (D-061). Unsourced 17 to 11.
