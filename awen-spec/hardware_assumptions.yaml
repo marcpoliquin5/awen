@@ -594,6 +594,14 @@ parameters:
     free_carrier_lifetime: {low: null, typical: 0.8, high: null, unit: ns, source: gilmolina2018,
       notes: "800 ps used for this waveguide, as reported by Aldaya et al. 2017 (pump-probe; lifetime rises to about 300 ns at late times) (D-065)."}
 
+  # E-050 (D-069): closed-form limits from stored values, L0 estimates. Rules and inputs are registered in
+  # research/experiments/limits-mapping-rules/PREREGISTRATION.md; values from awen-models/results/limits-mapping/.
+  limits_mapping:
+    device_optical_power_limit: {low: 221.6, typical: 236.4, high: 253.3, unit: mW, source: gilmolina2018, source_type: estimate,
+      notes: "E-050 R4: min of the waveguide TPA limit alpha_lin A_eff / beta (1.4 dB/cm, 0.11 um2, beta 1.6 / 1.5 / 1.4 cm/GW for low / typical / high) and the detector-saturation limit 6 mW x 64 x 10^(IL/10) (2159-3840 mW); waveguide-limited everywhere. Free-carrier absorption excluded, so an upper bound."}
+    per_sample_phase_noise: {low: 1.061e-6, typical: 1.768e-6, high: 7.906e-6, unit: rad, source: elmas2025, source_type: estimate,
+      notes: "E-050 R5: sigma_rw sqrt(T) with sigma_rw 0.15-0.25 rad/sqrt(s) (elmas2025 input-fiber random walk) and T 50 ps (the reference descriptor's 20 GS/s, typical) to 1 ns (high). A scale estimate, not a measured on-chip phase noise."}
+
   # Digital arithmetic and memory energies, one 45 nm process (published rough estimates, not measurements).
   digital:
     int8_add_energy: {low: null, typical: 0.03, high: null, unit: pJ, source: horowitz2014, source_type: estimate,
