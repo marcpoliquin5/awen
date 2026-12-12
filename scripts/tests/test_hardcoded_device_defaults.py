@@ -49,12 +49,12 @@ def test_inventory_summary():
                                                   "awen-lab", "awen-studio"))
     assert len(INVENTORY["entries"]) == 237
     assert Counter(e["status"] for e in INVENTORY["entries"]) == {
-        "unsourced": 9,
+        "unsourced": 7,
         "design_choice": 99,
         "numeric_guard": 28,
         "definitional": 49,
         "differs_from_assumption": 49,
-        "matches_assumption": 3,
+        "matches_assumption": 5,
     }
     assert sum(e["field"].startswith("expr:") for e in INVENTORY["entries"]) == 38 + 27
     assert sum(b["file"].startswith("awen-runtime/") for b in INVENTORY["blocks"]) == 29
@@ -83,8 +83,8 @@ def test_removed_literal_is_reported_stale(tmp_path):
 def test_status_must_agree_with_assumption_values(tmp_path):
     root = copy_tree(tmp_path)
     inv = root / "awen-spec/hardcoded_device_defaults.yaml"
-    edit(inv, "field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: matches_assumption",
-         "field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: unsourced")
+    edit(inv, "block: noise_contract_default, field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: matches_assumption",
+         "block: noise_contract_default, field: dac_bits, value: 8, unit: bits, assumption: dac.weight_dac_bits, status: unsourced")
     assert any("marked unsourced" in p for p in hd.check(root))
 
 

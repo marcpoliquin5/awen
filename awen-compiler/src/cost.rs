@@ -2129,7 +2129,8 @@ mod tests {
             .expect("objective tune")
         });
 
-        assert_eq!(results[2].selected.plan.bit_slices, 2);
+        // D-067: the reference descriptor has 7 effective bits, so F16 accuracy needs three slices
+        assert_eq!(results[2].selected.plan.bit_slices, 3);
         assert_eq!(results[0].selected.plan.bit_slices, 1);
         assert_eq!(results[3].selected.plan.bit_slices, 1);
         assert!(results.iter().all(|result| !result.alternatives.is_empty()));

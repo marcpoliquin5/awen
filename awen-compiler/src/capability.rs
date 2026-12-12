@@ -261,9 +261,9 @@ impl DeviceCapabilities {
             supported_wavelengths_nm: (0..16).map(|index| 1530.0 + index as f64 * 1.6).collect(),
             modulation_rate_gbaud: 20.0,
             coherence_mode: CoherenceMode::Both,
-            adc_bits: 10,
-            dac_bits: 10,
-            effective_bits: 8,
+            adc_bits: 8,
+            dac_bits: 8,
+            effective_bits: 7,
             bit_slicing_modes: vec![BitSlicingMode::None, BitSlicingMode::TwosComplement],
             saturation_mode: SaturationMode::Clamp,
             input_dynamic_range: DynamicRange {

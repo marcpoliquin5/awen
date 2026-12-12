@@ -699,3 +699,25 @@ elmas2025 random-walk rates at the PACE clock and the descriptor's 20 GS/s, comp
 See research/experiments/limits-mapping-rules/PREREGISTRATION.md.
 Rejected: including free-carrier absorption without a stored cross section; treating the input-fiber random walk as a
 measured on-chip phase noise. Registration and run are separate PRs. Reversible: a new registration.
+
+## D-067 · PACE reference descriptor precision: DAC 8, ADC 8, effective 7 bits; ADC energy later
+Decided by: Marc, 2026-12-12 ("Bits now, energy later"), on the #138 proposal.
+`DeviceCapabilities::pace_like_128()` takes the PACE precisions: `dac_bits` 10 to 8 (hua2025 weight DAC,
+`dac.weight_dac_bits`), `adc_bits` 10 to 8 (hua2025 8-bit readout, `adc.pace_comparator_resolution`, D-060) and
+`effective_bits` 8 to 7 (floor of the measured 7.61-bit system ENOB; the field holds whole bits). Consequences: on this
+reference descriptor the cost model's estimated error rises and the accuracy autotune selects three bit slices for F16
+instead of two (the one test expectation changed). `adc_energy_pj_per_sample` stays 4.0 pJ (`differs_from_assumption`)
+until a measured 6-8 bit, multi-GS/s ADC is read in its paper and stored; #138's 6.35 pJ came from a 10-bit, 0.5 GS/s
+design. The JSON descriptor `awen-compiler/capabilities/pace_like_128.json` still states 10/10/8 and is updated in a
+follow-up with its integrity fields. #138 is closed as superseded.
+Rejected: C (fractional effective bits, a public API change); taking 6.35 pJ as an ADC floor for a lower-resolution,
+faster converter. Reversible: a new decision.
+
+## D-068 · Compare the DAC and modulator energy defaults with the stored published designs (9 unsourced to 7)
+Decided by: agent, 2026-12-12 ET. Corrects D-057, which said these two waited on Marc's decision on #138; #138 never
+covered them. `dac.energy_per_conversion` and `modulator.energy_per_symbol` stay null on purpose (the stored designs
+are separate points, not a curve), but the measured points are stored: DAC 5.2, 5.71 and 16.875 pJ per conversion
+(sedighi2012, kim2016, palmers2010) and silicon ring modulator 0.91 and 3.65 fJ per symbol (timurdogan2014). The PACE
+descriptor's DAC energy (2.0 pJ) and the cost model's modulator energy (1.0 pJ) now compare against those points
+(`differs_from_assumption`), as the host-transfer energy already does. No value or mapping changes.
+Reversible: inventory edits with notes.
