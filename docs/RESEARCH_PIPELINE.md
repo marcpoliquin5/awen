@@ -74,8 +74,8 @@ details.
 | Accuracy under thermal noise and crosstalk from stored device values | E-047 mapping, E-048 accuracy, E-049 retraining | L0, L1 | E-048 kept 2 of 4 predictions, E-049 kept 3 of 4; standard networks need far more photons per MAC under these values |
 | System energy per lowered MAC versus width, accumulation length and reuse | E-040 | L0, L1 | P1 kept: width saturates at the readout and reuse asymptote under the simulator readout rule; no electronic baseline yet |
 | A measured electronic system baseline (MLPerf Inference: Power) | data PR #331, not on `main` | measured, electronic | pending |
-| Continuous heater holding versus reprogramming | E-044, E-046 registered; runs in PR #336 | L0, L1 | pending |
-| GPU-device energy telemetry as an electronic reference | E-045 registered; run in PR #336 reports its two counters disagree | measured, electronic | absolute energy unvalidated |
+| Continuous heater holding versus reprogramming | [E-046 corrected grid](../awen-models/results/continuous-heater-hold-corrected/README.md) | L0, L1 | 1,620 scenarios passed the checks. Holding exceeds the corrected upper bound in 36 of the 54 tested pairs at the registered operating point. |
+| GPU-device energy telemetry for laptop workloads | [E-045 recorded 36 trials](../benchmarks/results/laptop-energy-e045/README.md) | electronic telemetry | The cumulative counter and integrated power disagree. Absolute energy remains unvalidated. |
 | Structured meshes, structured weights and stacked multiplexing (H1-H4) | registrations on `main`; full runs on draft PRs | L0, L1 | drafts: H1 and H2 killed, H3 not kept, H4 kept |
 | Wavelength multiplexing capacity (spacing, crosstalk, insertion loss, useful channels) | 100 GHz grid stored as a design choice; ring Q from huang2020 | none | not started |
 | Calibration-aware mixed precision and dynamic optical power | none | none | not started |
