@@ -64,14 +64,14 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032bk-state-t130.part.000 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.009 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.008 | 65011712 | Pending — retain original | — |
-| awen-032bk-state-t130.part.012 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `aa30c34b9153d7e5a03c3834242ff4545e7563116174ca1c75e40b6614292c73`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.012 |
+| awen-032bk-state-t130.part.012 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `aa30c34b9153d7e5a03c3834242ff4545e7563116174ca1c75e40b6614292c73`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.012 |
 | awen-032bk-state-t130.part.013 | 58667294 | Pending — retain original | — |
 | awen-032bk-state-t130.part.002 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `1ffc1abb0c15ab16d3f8a331617968a6f943e8ad105b3231052c789a6c275015`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.002 |
 | awen-032bk-state-t130.part.011 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.010 | 65011712 | Pending — retain original | — |
 | awen-032bk-state-t130.part.001 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `8d33ee1db982654f0bf7d6f9970b23ac459efcdd6c7d8eb8908aa75745acae70`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.001 |
 | awen-032bk-state-t130.part.004 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `07d13f23d60ebb31084e0ae7888751bee81ed4c4a75f11dc551a1ec68354b4be`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.004 |
-| awen-032bk-state-t130.part.003 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `425c76268376e97d607d81cfd6bfaf8785426eed869edf2294f49de03b6d8223`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.003 |
+| awen-032bk-state-t130.part.003 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `425c76268376e97d607d81cfd6bfaf8785426eed869edf2294f49de03b6d8223`; Google Drive / AWEN Scientific Archive / awen-032bk-state-t130.part.003 |
 | awen-032bk-state-t130.part.005 | 65011712 | Pending — retain original | — |
 | AWEN-PHY-032BK-Whole-Grid-Stretch-Reference-Protocol.tar.gz | 8852 | Pending — retain original | — |
 | AWEN-PHY-032BJ-Held-Plane-Backward-Coherence.tar.gz | 6882 | Pending — retain original | — |
@@ -118,26 +118,26 @@ Original files are eligible for removal only after the complete original byte st
 | awen-032be-state-t130.part.007 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.010 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.003 | 65011712 | Pending — retain original | — |
-| awen-032be-state-t130.part.001 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `8f4efb6dc4f64b6b0aa79e81566470e057d916a1768603f5a0c3461b623e224b`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.001 |
-| awen-032be-state-t130.part.002 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `5ca36f85e7b52134eac3aab0596b70e4d9d4c268a856d81eace784cbce3cca31`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.002 |
+| awen-032be-state-t130.part.001 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `8f4efb6dc4f64b6b0aa79e81566470e057d916a1768603f5a0c3461b623e224b`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.001 |
+| awen-032be-state-t130.part.002 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `5ca36f85e7b52134eac3aab0596b70e4d9d4c268a856d81eace784cbce3cca31`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.002 |
 | awen-032be-state-t130.part.005 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.006 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.004 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t130.part.008 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `c6fcefc2bca43f9f00533a531521238744c84bd91c68bad2c7f8512abb2fc36c`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.008 |
 | awen-032be-state-t130.part.011 | 24635006 | Pending — retain original | — |
 | awen-032be-state-t130.part.009 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `0a2cd67090aa8d117abcd5adb15528ddca098106a8a7027bc459a4a8bd89200c`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.009 |
-| awen-032be-state-t130.part.000 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `61c559236a6b616b8857f03f3d747ae8ed460c228981b4fb449aa230ccc1f424`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.000 |
+| awen-032be-state-t130.part.000 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `61c559236a6b616b8857f03f3d747ae8ed460c228981b4fb449aa230ccc1f424`; Google Drive / AWEN Scientific Archive / awen-032be-state-t130.part.000 |
 | AWEN-PHY-032BE-Durable-t45-Checkpoint-Index.tar.gz | 4367174 | Pending — retain original | — |
-| awen-032be-state-t45.part.009 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `01adb4a96d847c47784a2fb4a1049f45bf86dda3c8656735db8eff6eafbd9e13`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.009 |
+| awen-032be-state-t45.part.009 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `01adb4a96d847c47784a2fb4a1049f45bf86dda3c8656735db8eff6eafbd9e13`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.009 |
 | awen-032be-state-t45.part.011 | 23427676 | Pending — retain original | — |
 | awen-032be-state-t45.part.010 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `e7108ed0ef690d0d1c31dcbbdf9a09de640b33cb12803744665db2e7358603eb`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.010 |
-| awen-032be-state-t45.part.001 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `316bc2d49d931a57f005f0387c4c92c615915acce2dddb6e3727a85f7af21945`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.001 |
-| awen-032be-state-t45.part.002 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `2698268012e477fa4f9335e70a3c0c8c37fdb131f0891fa8919456ae40cbdb79`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.002 |
+| awen-032be-state-t45.part.001 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `316bc2d49d931a57f005f0387c4c92c615915acce2dddb6e3727a85f7af21945`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.001 |
+| awen-032be-state-t45.part.002 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `2698268012e477fa4f9335e70a3c0c8c37fdb131f0891fa8919456ae40cbdb79`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.002 |
 | awen-032be-state-t45.part.007 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `a723a64305519204acfbb84b53676d0df239655beb1a099cbe64339bd6d1aefa`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.007 |
 | awen-032be-state-t45.part.005 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `7f151ebe82b812858fe96118f96fa638fd417aec09debc1b524b381a388445ea`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.005 |
-| awen-032be-state-t45.part.003 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `4bc42439b4e9dbe7bfad03ec2474173d723b400dff7c8132ffd5a4c21fc59406`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.003 |
+| awen-032be-state-t45.part.003 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `4bc42439b4e9dbe7bfad03ec2474173d723b400dff7c8132ffd5a4c21fc59406`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.003 |
 | awen-032be-state-t45.part.008 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `e9bc20c34772e3ed3a600dcd4bd5d27361ac2afbf201d3498e46e5245e1affe4`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.008 |
-| awen-032be-state-t45.part.006 | 65011712 | SHA-256 verified in private Google Drive; eligible for Library removal | SHA-256 `7deed7f3164abcda57a019a0f3c5dfd138bf24580a7168c4d521831ed2546b8f`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.006 |
+| awen-032be-state-t45.part.006 | 65011712 | SHA-256 verified in private Google Drive; original moved to Library trash | SHA-256 `7deed7f3164abcda57a019a0f3c5dfd138bf24580a7168c4d521831ed2546b8f`; Google Drive / AWEN Scientific Archive / awen-032be-state-t45.part.006 |
 | awen-032be-state-t45.part.000 | 65011712 | Pending — retain original | — |
 | awen-032be-state-t45.part.004 | 65011712 | Pending — retain original | — |
 | AWEN-PHY-032BE-Full-DUT-Frozen-Protocol.tar.gz | 13220 | Pending — retain original | — |
