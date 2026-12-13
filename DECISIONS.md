@@ -775,3 +775,16 @@ includes its input buffer and calibration. The stored point is rounded to the sa
 TIA or driver is included. Consequence: the descriptor's cost estimates use a lower ADC energy. The energy
 accounting (E-036 to E-040) is unaffected: it reads `adc.published_designs`, not this descriptor.
 Rejected: kull2018 2.0 pJ (faster, but about 4.7 effective bits at Nyquist); keeping 4.0 pJ. Reversible: a new decision.
+
+## D-073 · Register wavelength-channel crosstalk of a ring filter bank (E-051)
+Decided by: agent (Duet coordinator), 2026-12-13 ET (registered before any run), under Marc's 2026-12-11 direction
+to treat wavelength multiplexing as a hypothesis. R6: single-pole Lorentzian drop-port transmission
+T(d) = 1 / (1 + (2 d / F)^2) with F the stored huang2020 linewidth (32.2 GHz, D-058) over a labelled Q sweep
+(x0.5 to x4), summed incoherently over neighbouring channels for N = 2 to 32 and an infinite-array closed form;
+spacings include the runtime scheduler's built-in 1550/1551 nm pair (124.70 GHz). Compared with the E-047 crosstalk
+(-26.73 dB) and the two crosstalk defaults. 176 L0 values; inputs read at `427ec1f`. Nearest-neighbour and
+infinite-array values computed by hand while writing and disclosed.
+See research/experiments/wdm-ring-crosstalk/PREREGISTRATION.md.
+Rejected: a channel count or throughput figure without a stored group index (free spectral range); insertion loss
+from a Q not labelled loaded or intrinsic; reading the scheduler's 100 GHz bandwidth field as its channel spacing.
+Registration and run are separate PRs. Reversible: a new registration.
