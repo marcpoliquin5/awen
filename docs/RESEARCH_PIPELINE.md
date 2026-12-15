@@ -77,7 +77,7 @@ details.
 | Continuous heater holding versus reprogramming | [E-046 corrected grid](../awen-models/results/continuous-heater-hold-corrected/README.md) | L0, L1 | 1,620 scenarios passed the checks. Holding exceeds the corrected upper bound in 36 of the 54 tested pairs at the registered operating point. |
 | GPU-device energy telemetry for laptop workloads | [E-045 recorded 36 trials](../benchmarks/results/laptop-energy-e045/README.md) | electronic telemetry | The cumulative counter and integrated power disagree. Absolute energy remains unvalidated. |
 | Structured meshes, structured weights and stacked multiplexing (H1-H4) | registrations on `main`; full runs on draft PRs | L0, L1 | drafts: H1 and H2 killed, H3 not kept, H4 kept |
-| Wavelength multiplexing capacity (spacing, crosstalk, insertion loss, useful channels) | 100 GHz grid stored as a design choice; ring Q from huang2020 | none | not started |
+| Wavelength multiplexing capacity (spacing, crosstalk, insertion loss, useful channels) | E-051 registered: ring drop-port crosstalk versus spacing from the stored huang2020 ring; channel count and insertion loss need more stored values | L0 | registered, not run |
 | Calibration-aware mixed precision and dynamic optical power | none | none | not started |
 | Native optical Fourier transforms, convolution and structured matrices | see H1-H4 | none | not started beyond H1-H4 |
 | Independent physics cross-validation with outside tools | `awen-physics` L0 references only; no adapters | L0 | not started |
