@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Quantum reference: experimental free-electron path / photon polarization pair preparation, compiler validation and isolated runtime math, exact Pauli coincidences and Python tomography/PPT and continuous-variable witness. L0 only; no new device default, hardware target, ISA/ABI or advantage claim. See [reference](docs/ELECTRON_PHOTON_REFERENCE.md) (#363).
+
 - Models/research: opt-in `residency_hold_v1` adds explicitly timed continuous heater
   holding separately from transient programming. E-046 passes 1,620 corrected-source
   scenarios: P1/P3 kept, P2 not kept; the original E-044 source-error record remains.
