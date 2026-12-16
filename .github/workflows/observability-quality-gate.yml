@@ -43,6 +43,27 @@ jobs:
           fail-on-severity: moderate
           deny-licenses: AGPL-3.0, GPL-3.0, SSPL-1.0
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            awen-ecosystem/python_awen/pyproject.toml
+            benchmarks/awen35b/smoke-requirements.txt
+
+      - name: Install Harbor for the benchmark smoke test
+        timeout-minutes: 5
+        run: |
+          python -m venv "$RUNNER_TEMP/awen-harbor"
+          "$RUNNER_TEMP/awen-harbor/bin/python" -m pip install \
+            --disable-pip-version-check -r benchmarks/awen35b/smoke-requirements.txt
+
+      - name: Test AWEN benchmark harness without a GPU
+        timeout-minutes: 5
+        run: |
+          "$RUNNER_TEMP/awen-harbor/bin/python" -m benchmarks.awen35b.smoke
+
       - name: Install pinned Rust toolchain (rust-toolchain.toml)
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master snapshot
         with:
@@ -115,13 +136,6 @@ jobs:
           grep -x "cgemm 5 5 -2 1" /tmp/awen-c-example.out
           grep -x "kinds-has-fft 1" /tmp/awen-c-example.out
           grep -x "reference-has-19-22-43-50 1 simulated-flag 1" /tmp/awen-c-example.out
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: awen-ecosystem/python_awen/pyproject.toml
 
       - name: Install minimum supported Python frameworks
         run: |

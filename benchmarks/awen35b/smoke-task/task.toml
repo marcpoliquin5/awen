@@ -1,0 +1,18 @@
+schema_version = "1.0"
+
+[task]
+name = "awen/benchmark-smoke"
+
+[agent]
+timeout_sec = 50
+
+[verifier]
+timeout_sec = 15
+
+[environment]
+docker_image = "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+build_timeout_sec = 65
+network_mode = "no-network"
+cpus = 1
+memory_mb = 256
+gpus = 0
