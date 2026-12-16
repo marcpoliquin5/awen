@@ -9,6 +9,7 @@ nothing here shows or claims a quantum advantage.
 
 | Module | What it computes | Checked against |
 | --- | --- | --- |
+| `electron_photon` | Joint electron-path/photon-polarization density matrices, Pauli coincidences, exact tomography, PPT and position/wavevector separability witness (L0) | Analytic Bell, product and Werner states, complex-state tomography round trips; [reference and limits](../docs/ELECTRON_PHOTON_REFERENCE.md) |
 | `permanent` | Matrix permanent by Ryser's formula (Gray code, O(2^n n)) | Sum over all n! permutations, n ≤ 6 |
 | `fock` | Fock-space transition amplitudes `<t|U|s>` for passive interferometers, exact output distributions, distinguishable-photon distributions, small-n boson sampling, HOM dip with partial distinguishability | Explicit creation-operator expansion; closed-form HOM coincidence `R² + T² − 2RTξ`; single-photon trajectory enumeration |
 | `gaussian` | Covariance formalism (ħ = 2, xxpp ordering): squeezers, two-mode squeezer, passive interferometers, displacement, pure loss, thermal and coherent states, purity, symplectic eigenvalues, vacuum probability, homodyne sampling and conditioning | Closed forms (e^{∓2r}, sinh²r, 1/cosh r, EPR variance 2e^{−2r}, conditional variance 1/cosh 2r); squeeze operator exponentiated in a 60-level Fock basis |

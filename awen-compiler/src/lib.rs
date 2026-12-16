@@ -15,6 +15,7 @@ pub mod capability;
 pub mod compiler;
 pub mod cost;
 pub mod dark_current;
+pub mod electron_photon;
 pub mod executable;
 pub mod ir;
 pub mod isa;

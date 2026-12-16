@@ -22,6 +22,7 @@ and versioned schemas remain authoritative where they are more specific.
 | Hardware description schemas and reference simulator drivers | Implemented, simulator only | `awen.hardware-description.v1`, `docs/VENDOR_INTEGRATION.md`; no vendor drivers |
 | Physics solvers | Partial, numerically validated | `awen-physics` (TMM/S-matrix, rings, 1-D FDTD, BPM, SHG, adjoint); 2-D FDTD, dispersion, thermo/electro-optic, external adapters open |
 | Quantum-photonic simulation | Implemented, simulation only | `awen-qphotonic`; no quantum advantage claimed or observed |
+| Free-electron–photon quantum reference | Experimental L0 math only | [Joint-state reference](ELECTRON_PHOTON_REFERENCE.md); typed compiler plan, isolated runtime, Python tomography and witness; no physical backend or advantage claim |
 | Memory and interconnect models | Implemented, modeled | `awen-systems`; three cited device values, the rest stated parameters |
 | Benchmarks, efficiency study, research ledger | Implemented, measured on CPU where stated | `awen-bench`, `awen-models` efficiency results, `research/` |
 | Lab Agent and Studio | Implemented, local and simulation only | `awen-lab`, `awen-studio`; every hardware action refused |
