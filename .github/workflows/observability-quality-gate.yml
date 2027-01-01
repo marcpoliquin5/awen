@@ -63,7 +63,7 @@ jobs:
             awen-native -> target
 
       - name: Install cargo-audit
-        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
         with:
           tool: cargo-audit@0.22.2
 
@@ -229,7 +229,7 @@ jobs:
         run: python scripts/check_dependency_licenses.py
 
       - name: Install cargo-deny and cargo-cyclonedx
-        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2
+        uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2
         with:
           tool: cargo-deny@0.20.2,cargo-cyclonedx@0.5.9
 
